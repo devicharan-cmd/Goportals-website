@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 184 52" role="img" aria-labelledby="title">
+  <title id="title">Flipkart</title>
+  <path fill="#2874f0" d="M12 8h30l4 38H8z"/>
+  <path fill="none" stroke="#2874f0" stroke-linecap="round" stroke-width="4" d="M17 12V9a10 10 0 0 1 20 0v3"/>
+  <path fill="#ffe500" d="M20 15h16v5H26v5h9v5h-9v9h-6z"/>
+  <text x="54" y="36" fill="#2874f0" font-family="Arial, Helvetica, sans-serif" font-size="23" font-style="italic" font-weight="700" letter-spacing="-.8">Flipkart</text>
+</svg>

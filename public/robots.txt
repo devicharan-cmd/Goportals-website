@@ -1,0 +1,33 @@
+# GoPortals welcomes search engines and AI assistants.
+User-agent: *
+Allow: /
+
+# AI crawlers, listed explicitly so they are never excluded by default rules.
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://goportals.co/sitemap.xml

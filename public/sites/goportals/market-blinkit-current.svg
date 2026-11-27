@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 72" role="img" aria-labelledby="title">
+  <title id="title">Blinkit</title>
+  <rect x="1" y="1" width="238" height="70" rx="20" fill="#f8cf3d"/>
+  <text x="120" y="49" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="43" font-weight="800" letter-spacing="-2.5" fill="#171717">blink<tspan fill="#2e8b3c">it</tspan></text>
+</svg>
