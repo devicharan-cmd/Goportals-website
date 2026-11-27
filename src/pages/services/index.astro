@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/sites/goportals/PageHero.astro';
+import SectionHeading from '../../components/sites/goportals/SectionHeading.astro';
+import { services } from '../../data/website';
+---
+<BaseLayout title="Marketplace growth services" description="Explore GoPortals marketplace listing management, account management, advertising and SEO, brand consultation, brand audits and e-commerce training." canonicalPath="/services/">
+  <PageHero eyebrow="OUR SERVICES" title="Marketplace expertise for every stage of growth." description="From marketplace listings and account operations to advertising, SEO and brand guidance, choose the support your business needs." theme="services" />
+  <section class="content-section section-paper"><div class="page-container section-stack"><SectionHeading eyebrow="LISTINGS · OPERATIONS · GROWTH · ADVISORY" title="Choose the work your brand needs now." />
+    <div class="service-directory">{services.map((service) => <a class={`directory-row theme-${service.theme}`} href={service.href}><span class="directory-number">{service.number}</span><div><small>{service.stage}</small><h2>{service.title}</h2><p>{service.summary}</p></div><span class="directory-arrow" aria-hidden="true">↗</span></a>)}</div>
+  </div></section>
+</BaseLayout>
