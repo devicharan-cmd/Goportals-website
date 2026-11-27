@@ -1,0 +1,7 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ServicePage from '../components/sites/goportals/ServicePage.astro';
+import { services } from '../data/website';
+const service = services.find((item) => item.id === 'brand-audit')!;
+---
+<BaseLayout title="Marketplace brand audit" description="Review marketplace accounts, listings, SEO and advertising to identify gaps and prioritize improvement opportunities." canonicalPath="/brand-audit/"><ServicePage service={service} /></BaseLayout>
