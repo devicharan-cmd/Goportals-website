@@ -1,0 +1,359 @@
+{
+  "source": "https://goportals.co/",
+  "inspected": "2026-11-17",
+  "assets": [
+    {
+      "source": "https://images.pexels.com/photos/7289723/pexels-photo-7289723.jpeg?auto=compress&cs=tinysrgb&w=1400",
+      "page": "https://www.pexels.com/photo/7289723/",
+      "license": "Pexels License (https://www.pexels.com/license/)",
+      "local": "/sites/goportals/challenge-launch.jpg",
+      "bytes": 189750,
+      "type": "image/jpeg",
+      "sha256": "91be1b71cc3fe01d44220180e52028bc2e150928d5290570ed9b79c906568244"
+    },
+    {
+      "source": "https://images.pexels.com/photos/7289710/pexels-photo-7289710.jpeg?auto=compress&cs=tinysrgb&w=1400",
+      "page": "https://www.pexels.com/photo/7289710/",
+      "license": "Pexels License (https://www.pexels.com/license/)",
+      "local": "/sites/goportals/challenge-operations.jpg",
+      "bytes": 158319,
+      "type": "image/jpeg",
+      "sha256": "caabc952affd318c00b357a7f6db5d06fc0e20d6379e4ed6f92ad505d8d0fd65"
+    },
+    {
+      "source": "https://images.unsplash.com/photo-1552664730-d307ca884978?w=1400&q=75&fm=jpg&fit=crop",
+      "license": "Unsplash License (https://unsplash.com/license)",
+      "local": "/sites/goportals/challenge-positioning.jpg",
+      "bytes": 131517,
+      "type": "image/jpeg",
+      "sha256": "2cee1998c40e2acbd29b1a33ead2a297f5df6e96960e2592a2f3a2575c4bd437"
+    },
+    {
+      "source": "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=1400&q=75&fm=jpg&fit=crop",
+      "license": "Unsplash License (https://unsplash.com/license)",
+      "local": "/sites/goportals/challenge-training.jpg",
+      "bytes": 308016,
+      "type": "image/jpeg",
+      "sha256": "aed0572c867b384e9b48d2c22b9846492bc2cc365c700ba417092be7453a49be"
+    },
+    {
+      "source": "https://images.pexels.com/photos/8938734/pexels-photo-8938734.jpeg?auto=compress&cs=tinysrgb&w=1400",
+      "page": "https://www.pexels.com/photo/8938734/",
+      "license": "Pexels License (https://www.pexels.com/license/)",
+      "local": "/sites/goportals/challenge-visibility.jpg",
+      "bytes": 82412,
+      "type": "image/jpeg",
+      "sha256": "5452454ae86ad69513e9e58d75d6f7ecbf815901d299b5752758745c1c5c831c"
+    },
+    {
+      "source": "https://goportals.co/wp-content/uploads/2024/06/Aesthetic-Nation.jpg",
+      "local": "/sites/goportals/client-aesthetic-nation.jpg",
+      "bytes": 6785,
+      "type": "image/jpeg",
+      "sha256": "ec5554c586c586fb9b544796fa2e597274ae488062c17a4b38da4d8b6a8563c5"
+    },
+    {
+      "source": "https://goportals.co/wp-content/uploads/2024/06/1-17.jpeg",
+      "local": "/sites/goportals/client-aqua-libra.jpg",
+      "bytes": 29608,
+      "type": "image/jpeg",
+      "sha256": "ad9ccf86250beecec342de0bffe82ac5f7af8f7943d9aa38d9f4cbedd9aa3cc3"
+    },
+    {
+      "source": "https://goportals.co/wp-content/uploads/2024/06/Bayla-Skin-1024x381.png",
+      "local": "/sites/goportals/client-bayla-skin.png",
+      "bytes": 63728,
+      "type": "image/png",
+      "width": 1024,
+      "height": 381,
+      "sha256": "366bc12b5f4abd50d187e9c5b369d2bf4f711ae29c2094186b95d8513fd99f01"
+    },
+    {
+      "source": "https://goportals.co/wp-content/uploads/2024/06/Briqre-1024x365.png",
+      "local": "/sites/goportals/client-briqre.png",
+      "bytes": 27428,
+      "type": "image/png",
+      "width": 1024,
+      "height": 365,
+      "sha256": "95d32f6efa0bb4e64226a72abd70e0d3b04ec212e8154d6fd645beed5eae107c"
+    },
+    {
+      "source": "https://goportals.co/wp-content/uploads/2024/06/dolfit.png",
+      "local": "/sites/goportals/client-dolfit.png",
+      "bytes": 247743,
+      "type": "image/png",
+      "width": 1000,
+      "height": 610,
+      "sha256": "d5cac95c675e2e64091d13b5c233940e2b1bc89a476dbb9f8b2b148587f655a4"
+    },
+    {
+      "source": "https://goportals.co/wp-content/uploads/2024/06/1-26-1024x440.jpeg",
+      "local": "/sites/goportals/client-kottonmantra.jpg",
+      "bytes": 21085,
+      "type": "image/jpeg",
+      "sha256": "b3e5c3b176fc0237437655fd5f9df1db97380978c8701176a50fb69b3dceea6b"
+    },
+    {
+      "source": "https://goportals.co/wp-content/uploads/2024/06/1-6-1024x296.jpeg",
+      "local": "/sites/goportals/client-marca-disati.jpg",
+      "bytes": 20778,
+      "type": "image/jpeg",
+      "sha256": "95bf518a1b790dfeb87f1527daa58c6ce9434dd330710b923e85715fb3c3f77f"
+    },
+    {
+      "source": "https://goportals.co/wp-content/uploads/2024/06/1-30-1024x275.jpeg",
+      "local": "/sites/goportals/client-rekhae-maniyar.jpg",
+      "bytes": 18022,
+      "type": "image/jpeg",
+      "sha256": "c1cea6d8e541f99edb58e91017518a882d1bdcb2f55a6ac210ffce350eb667b4"
+    },
+    {
+      "source": "https://goportals.co/wp-content/uploads/2024/06/SKINJUICES-1024x473.jpg",
+      "local": "/sites/goportals/client-skin-juices.jpg",
+      "bytes": 27570,
+      "type": "image/jpeg",
+      "sha256": "1dd15cd1799542546201a6e9183b97c33ffeb1a7d6f3a7875d437dacf13df57f"
+    },
+    {
+      "source": "https://goportals.co/wp-content/uploads/2024/07/Horizontal-Mark-1024x385.png",
+      "local": "/sites/goportals/client-tencha.png",
+      "bytes": 34670,
+      "type": "image/png",
+      "width": 1024,
+      "height": 385,
+      "sha256": "1e814e4cc07bc844adec40363c9708f6b35d5d0b3dbec25bc3ee87f7c9d39490"
+    },
+    {
+      "source": "https://goportals.co/wp-content/uploads/2024/06/Troovy.png",
+      "local": "/sites/goportals/client-troovy.png",
+      "bytes": 10511,
+      "type": "image/png",
+      "width": 222,
+      "height": 118,
+      "sha256": "f88aac8efbcf6fb52dd8ecfd6d5d5ff897c494210182c461d8808de44fae260e"
+    },
+    {
+      "source": "https://goportals.co/wp-content/uploads/2024/07/vensia-logo-1024x228-1.png",
+      "local": "/sites/goportals/client-vensia.png",
+      "bytes": 26681,
+      "type": "image/png",
+      "width": 1024,
+      "height": 228,
+      "sha256": "9a4592e7448222abeb2601bac2fc1f5ff93a56aef15a89debd78e76720728b08"
+    },
+    {
+      "source": "https://goportals.co/wp-content/uploads/2024/06/WhatsApp-Image-2024-06-14-at-16.36.51.png",
+      "local": "/sites/goportals/client-wakeup.png",
+      "bytes": 37505,
+      "type": "image/png",
+      "width": 300,
+      "height": 92,
+      "sha256": "36bb4760553d632439ae190c7623990b0dbea5a2d54c5057c6f1d1906a31db30"
+    },
+    {
+      "source": "https://goportals.co/wp-content/uploads/2024/06/wanderlooms.png",
+      "local": "/sites/goportals/client-wanderlooms.png",
+      "bytes": 73941,
+      "type": "image/png",
+      "width": 720,
+      "height": 594,
+      "sha256": "50e71fb9d2986b4fd79da301f7d5518a8160696e5a15c6ff1184dd548acb67b2"
+    },
+    {
+      "source": "https://images.pexels.com/photos/4440800/pexels-photo-4440800.jpeg?auto=compress&cs=tinysrgb&w=1000",
+      "page": "https://www.pexels.com/photo/4440800/",
+      "license": "Pexels License (https://www.pexels.com/license/)",
+      "local": "/sites/goportals/contact-labels.jpg",
+      "bytes": 178527,
+      "type": "image/jpeg",
+      "sha256": "32e7f39b726593f0157105c831bcd3558b4112a55c8ad8f518130994332ac4b9"
+    },
+    {
+      "source": "https://images.pexels.com/photos/7857542/pexels-photo-7857542.jpeg?auto=compress&cs=tinysrgb&w=1000",
+      "page": "https://www.pexels.com/photo/7857542/",
+      "license": "Pexels License (https://www.pexels.com/license/)",
+      "local": "/sites/goportals/contact-sellers.jpg",
+      "bytes": 61850,
+      "type": "image/jpeg",
+      "sha256": "ee51ac028a877ed527fa7634365c6e75d9105dc9c291c5ab9af90e3a491ee7e3"
+    },
+    {
+      "source": "https://images.pexels.com/photos/36812638/pexels-photo-36812638.jpeg?auto=compress&cs=tinysrgb&w=1000",
+      "page": "https://www.pexels.com/photo/36812638/",
+      "license": "Pexels License (https://www.pexels.com/license/)",
+      "local": "/sites/goportals/contact-shopper.jpg",
+      "bytes": 48083,
+      "type": "image/jpeg",
+      "sha256": "76b7e64a05cd927185f736b29c43caafc8951e635f4def7068924bea17815179"
+    },
+    {
+      "source": "https://goportals.co/wp-content/uploads/2024/07/WhatsApp-Image-2024-06-30-at-13.21.20-1.jpeg",
+      "local": "/sites/goportals/founder-amit.jpg",
+      "bytes": 93308,
+      "type": "image/jpeg",
+      "sha256": "449e4093874f8c8c6402710c665ab0db38be429e35bb18ac3379fa18f1072dc8"
+    },
+    {
+      "source": "https://goportals.co/wp-content/uploads/elementor/thumbs/de2f9185-99bd-4e59-8064-c25f45f09cac-transformed-qrwuov0ccbhnf8ny024mflk6anpgvvmlmce3aeckmc.jpg",
+      "local": "/sites/goportals/founder-sahil.jpg",
+      "bytes": 66014,
+      "type": "image/jpeg",
+      "sha256": "40581c487ae854de928653b16ac9e3b377942252ab4ed81d0b2cbbdb9376ad6c"
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/kanit/v17/nKKU-Go6G5tXcr4-ORWnVaFrNlJz.woff2",
+      "local": "/sites/goportals/kanit-300.woff2",
+      "bytes": 10440,
+      "type": "font/woff2",
+      "sha256": "d61a8b1f4e44fd37831f7479f6f38a65405e3e3c80251ded517a4b77f061fd6b"
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/kanit/v17/nKKZ-Go6G5tXcraVGwCKd6xB.woff2",
+      "local": "/sites/goportals/kanit-400.woff2",
+      "bytes": 10688,
+      "type": "font/woff2",
+      "sha256": "13ec464db8bcf2979accb5818fe39534c56c4b80764466440ace81ce706f0e6f"
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/kanit/v17/nKKU-Go6G5tXcr5mOBWnVaFrNlJz.woff2",
+      "local": "/sites/goportals/kanit-500.woff2",
+      "bytes": 10500,
+      "type": "font/woff2",
+      "sha256": "f3426315026aaf5ace0855572425dda3f81bf9dbb3f78703bf1a35e651cdeda4"
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/kanit/v17/nKKU-Go6G5tXcr5KPxWnVaFrNlJz.woff2",
+      "local": "/sites/goportals/kanit-600.woff2",
+      "bytes": 10752,
+      "type": "font/woff2",
+      "sha256": "03fb9ed80640ac2225e944957aa60fefa230bff703e6113aa08f901ec2265b15"
+    },
+    {
+      "source": "https://goportals.co/wp-content/uploads/2024/06/GO-PORTALS-LOGO-2048x383.png",
+      "local": "/sites/goportals/logo.png",
+      "bytes": 103742,
+      "type": "image/png",
+      "width": 1600,
+      "height": 299,
+      "sha256": "82ced96be8a95096e005df1ca0e92907e9a8a1c57aa5d78b93214667e7022b3c"
+    },
+    {
+      "source": "https://goportals.co/wp-content/uploads/2024/06/cropped-GOPORTALS-icon-scaled-1.jpg",
+      "local": "/sites/goportals/mark.jpg",
+      "bytes": 18085,
+      "type": "image/jpeg",
+      "sha256": "3bba14341972c0abbd212aa699b4f2e54a0a2590d9fe9eb906f9fa9d151d80f6"
+    },
+    {
+      "source": "https://goportals.co/wp-content/uploads/2024/07/df6bf1e56460cc26f20b99f85af896ae.jpg",
+      "local": "/sites/goportals/market-ajio.jpg",
+      "bytes": 4128,
+      "type": "image/jpeg",
+      "sha256": "ea0530aacf29543b845ff8648089accb2ffd9fafd4123fa4b3aac906e04a8d7e"
+    },
+    {
+      "source": "https://goportals.co/wp-content/uploads/2024/07/43bd3405368f7d44895badfa6b3b0c61.jpg",
+      "local": "/sites/goportals/market-amazon.jpg",
+      "bytes": 6750,
+      "type": "image/jpeg",
+      "sha256": "7ad398094b4be8c10001d07ecabb148555a1afab9b5871e436c4bfdfcc2c50a1"
+    },
+    {
+      "source": "https://goportals.co/wp-content/uploads/2024/07/BB.jpg",
+      "local": "/sites/goportals/market-bigbasket.jpg",
+      "bytes": 16170,
+      "type": "image/jpeg",
+      "sha256": "d0b9b8c7715b8fae8a60729713b8258b3ac1f49f8204db40a2170a46c9adb053"
+    },
+    {
+      "source": "https://goportals.co/wp-content/uploads/2024/07/1750b5ee08ddd049578b5667ce152390.jpg",
+      "local": "/sites/goportals/market-blinkit.jpg",
+      "bytes": 5806,
+      "type": "image/jpeg",
+      "sha256": "b8619455cf641076e1fc6537a031a8d4f796f7d60e8c198e43ec5cd86615bd78"
+    },
+    {
+      "source": "https://goportals.co/wp-content/uploads/2024/07/fd304fd136bf5b042a0f6dfd23a9b285.jpg",
+      "local": "/sites/goportals/market-flipkart.jpg",
+      "bytes": 15942,
+      "type": "image/jpeg",
+      "sha256": "a8023ffbfe137542bae18c2fd40f543adf8de8c17f71418eb794bd5fd57bf3ae"
+    },
+    {
+      "source": "https://goportals.co/wp-content/uploads/2024/07/154292f7cd1b18711456e60b022a4095.jpg",
+      "local": "/sites/goportals/market-jiomart.jpg",
+      "bytes": 10641,
+      "type": "image/jpeg",
+      "sha256": "a8e34f698df64547b6b76960865327dfe74861993e20dfd04b525107cab5c362"
+    },
+    {
+      "source": "https://goportals.co/wp-content/uploads/2024/07/7c2ed668416881d16615000622f6b0ad.jpg",
+      "local": "/sites/goportals/market-meesho.jpg",
+      "bytes": 9025,
+      "type": "image/jpeg",
+      "sha256": "a361f44124c7f44a68090462f40e9b6319ee4d851e6e8b4a81b2a5d85f20d591"
+    },
+    {
+      "source": "https://goportals.co/wp-content/uploads/2024/07/2c81329b6f086bb915f18dca20d91ba1.jpg",
+      "local": "/sites/goportals/market-myntra.jpg",
+      "bytes": 22772,
+      "type": "image/jpeg",
+      "sha256": "9193b609f12e92c648bc1f3682610375ad29d1738a75062ca39b1e702cda4dc0"
+    },
+    {
+      "source": "https://goportals.co/wp-content/uploads/2024/07/7d0afaeeb45e44f66be322f032c0449c.jpg",
+      "local": "/sites/goportals/market-nykaa-fashion.jpg",
+      "bytes": 11151,
+      "type": "image/jpeg",
+      "sha256": "0e65fad0321e7aaf9a928b744fbb8d78031c8f16a5cce72b057dd55a6d6d1125"
+    },
+    {
+      "source": "https://goportals.co/wp-content/uploads/2024/07/9bbed120d6c3cf718a755e531a366540.jpg",
+      "local": "/sites/goportals/market-snapdeal.jpg",
+      "bytes": 7931,
+      "type": "image/jpeg",
+      "sha256": "0cd0695ee40105d07d1832d617a930296ef225cd54e80f707e19dc16ba778b9e"
+    },
+    {
+      "source": "https://goportals.co/wp-content/uploads/2024/07/823bcee7bf34d35f84a4a70a1a0ef596.jpg",
+      "local": "/sites/goportals/market-tata-cliq.jpg",
+      "bytes": 5502,
+      "type": "image/jpeg",
+      "sha256": "7d86c3f431e85bd4d18bb5a1fb618b620bb47a2066920997289fa41fcf4a00ab"
+    },
+    {
+      "source": "https://images.pexels.com/photos/12725460/pexels-photo-12725460.jpeg?auto=compress&cs=tinysrgb&w=1000",
+      "page": "https://www.pexels.com/photo/12725460/",
+      "license": "Pexels License (https://www.pexels.com/license/)",
+      "local": "/sites/goportals/mosaic-delivery.jpg",
+      "bytes": 87852,
+      "type": "image/jpeg",
+      "sha256": "eb9e82611ba4b163db370f1345b446f9134d05ccd6a70bef0348c93c3c882479"
+    },
+    {
+      "source": "https://images.pexels.com/photos/7289732/pexels-photo-7289732.jpeg?auto=compress&cs=tinysrgb&w=1000",
+      "page": "https://www.pexels.com/photo/7289732/",
+      "license": "Pexels License (https://www.pexels.com/license/)",
+      "local": "/sites/goportals/mosaic-packing.jpg",
+      "bytes": 95062,
+      "type": "image/jpeg",
+      "sha256": "d6e024cfdc71b1b2737ba16f3e1f0dc82fe5f58decbd5184bcc3d22fd07f9c18"
+    },
+    {
+      "source": "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1000&q=75&fm=jpg&fit=crop",
+      "license": "Unsplash License (https://unsplash.com/license)",
+      "local": "/sites/goportals/mosaic-parcels.jpg",
+      "bytes": 242097,
+      "type": "image/jpeg",
+      "sha256": "d1b1431eba686a446ff7e8b2dd0209e73a3231b38b18391b2053816c205f5fa8"
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWubEbVmUiAr0klQmz24.woff2",
+      "local": "/sites/goportals/roboto-400.woff2",
+      "bytes": 16448,
+      "type": "font/woff2",
+      "sha256": "10f4e710cb20ecf284c262f0f4f7a9726157e7e4f90d6ef7d40bbed6240c7fca"
+    }
+  ],
+  "failures": []
+}
