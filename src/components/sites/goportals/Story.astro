@@ -1,0 +1,25 @@
+---
+import { founderQuote, founders } from '../../../data/goportals';
+import Arrow from './Arrow.astro';
+import SectionHeading from './SectionHeading.astro';
+---
+<section id="leaders" class="section-shell page-section story-section" aria-labelledby="story-title">
+  <div class="page-container section-stack">
+    <SectionHeading id="story-title" eyebrow="Who’s behind GoPortals?" title="We're founder-led and category-focused." />
+    <div class="story-panel">
+      <div class="story-copy">
+        <figure>
+          <blockquote>{founderQuote}</blockquote>
+          <figcaption>Team GoPortals</figcaption>
+        </figure>
+        <a href="#approach" class="text-link">See how we work <Arrow /></a>
+      </div>
+      <div class="founder-photo">
+        {founders.map((founder) => <a class="founder" href={founder.href} target="_blank" rel="noopener noreferrer">
+          <img class="founder-image" src={`/sites/goportals/${founder.image}`} width="903" height="1066" alt={`${founder.name}, ${founder.role} of GoPortals`} loading="lazy" />
+          <span class="founder-name"><strong>{founder.name}</strong>{founder.role}<span class="sr-only"> on LinkedIn (opens in a new tab)</span></span>
+        </a>)}
+      </div>
+    </div>
+  </div>
+</section>

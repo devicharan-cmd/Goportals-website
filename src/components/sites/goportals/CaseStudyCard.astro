@@ -1,0 +1,22 @@
+---
+import type { caseStudies } from '../../../data/website';
+
+interface Props { study: typeof caseStudies[number]; compact?: boolean }
+const { study, compact = false } = Astro.props;
+---
+<article class:list={['case-study-card', `case-${study.theme}`, { 'case-study-compact': compact }]}>
+  <div class="case-study-top">
+    <div><p class="eyebrow">{study.category} · {study.duration}</p><h3>{study.name}</h3></div>
+    <img src={`/sites/goportals/${study.file}`} alt={study.alt} width="160" height="80" loading="lazy" />
+  </div>
+  <div class="case-metric-row"><strong>{study.growth}</strong><span>monthly sales growth</span></div>
+  <figure class="sales-chart" aria-label={`${study.name} monthly sales grew from ${study.revenueBefore} to ${study.revenueAfter} in ${study.duration}`}>
+    <div class="chart-column"><div class="chart-bar chart-before"></div><strong>{study.revenueBefore}</strong><figcaption>Before</figcaption></div>
+    <span class="chart-arrow" aria-hidden="true">→</span>
+    <div class="chart-column chart-column-after"><div class="chart-bar chart-after"></div><strong>{study.revenueAfter}</strong><figcaption>After {study.duration}</figcaption></div>
+  </figure>
+  {!compact && <div class="case-study-details">
+    <div><h4>The challenge</h4><ul>{study.challenge.map((item) => <li>{item}</li>)}</ul></div>
+    <div><h4>What changed</h4><ul>{study.work.map((item) => <li>{item}</li>)}</ul></div>
+  </div>}
+</article>

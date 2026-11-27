@@ -1,0 +1,27 @@
+---
+import { contact, aiLinks } from '../../../data/goportals';
+import Button from './Button.astro';
+import Mosaic from './Mosaic.astro';
+---
+<section id="contact" class="section-shell page-section section-pattern contact-section" aria-labelledby="contact-title">
+  <img class="section-background" src="/sites/goportals/pattern-5.svg" alt="" aria-hidden="true" loading="lazy" />
+  <div class="page-container contact-grid">
+    <div class="contact-copy">
+      <h2 id="contact-title">I'm in!<br /><strong>Where do I start?</strong></h2>
+      <div class="contact-actions">
+        <Button href={contact.whatsapp} external>Book a free consultation</Button>
+        <Button href={contact.emailHref} arrow={false} outline>Email us</Button>
+      </div>
+    </div>
+    <Mosaic contact />
+  </div>
+</section>
+<section class="section-shell page-section ai-section" aria-labelledby="ai-title">
+  <div class="page-container ai-panel">
+    <div class="ai-heading">
+      <div><h2 id="ai-title">Still not sure if GoPortals is the right fit for you?</h2><p>Let Claude, ChatGPT, or Gemini do the thinking for you.<br />Click a button and see what your favorite AI says about GoPortals:</p></div>
+      <div class="ai-arrow"><img src="/sites/goportals/mark.jpg" width="180" height="180" alt="" loading="lazy" /></div>
+    </div>
+    <div class="ai-links">{aiLinks.map((link, index) => <a href={link.href} target="_blank" rel="noopener noreferrer" class:list={[`palette-${index + 1}`]}><img src={`/sites/goportals/${link.icon}`} width="36" height="36" alt="" loading="lazy" /><span>{link.label}</span><span class="sr-only"> (opens in a new tab)</span></a>)}</div>
+  </div>
+</section>

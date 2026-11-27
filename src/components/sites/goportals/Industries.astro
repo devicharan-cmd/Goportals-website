@@ -1,0 +1,23 @@
+---
+import { industries, marketplaces, quickCommerce } from '../../../data/goportals';
+import SectionHeading from './SectionHeading.astro';
+---
+<section id="industries" class="section-shell page-section section-pattern industries-section" aria-labelledby="industries-title">
+  <img class="section-background" src="/sites/goportals/pattern-4.svg" alt="" aria-hidden="true" loading="lazy" />
+  <div class="page-container section-stack">
+    <SectionHeading id="industries-title" title="What categories do we work with?" />
+    <div class="industries-grid">
+      {industries.map((industry, index) => <article class:list={['industry-card', `palette-${index + 1}`]}>
+        <div><img src={`/sites/goportals/${industry.icon}`} width="48" height="48" alt="" loading="lazy" /></div>
+        <h3>{industry.label}</h3>
+      </article>)}
+    </div>
+    <div id="marketplaces" class="partners-heading"><SectionHeading title="Where do we grow your brand?" /></div>
+    <div class="partners-panel">
+      <div class="partner-label" aria-hidden="true"><div class="partner-label-track motion-track">{Array.from({ length: 12 }, () => <span>Ecommerce marketplaces</span>)}</div></div>
+      <div class="platform-partners">{marketplaces.map((partner) => <div class="partner-logo"><img src={`/sites/goportals/${partner.file}`} alt={partner.name} width="130" height="60" loading="lazy" /></div>)}</div>
+      <div class="partner-label" aria-hidden="true"><div class="partner-label-track partner-label-reverse motion-track">{Array.from({ length: 12 }, () => <span>Quick commerce + more</span>)}</div></div>
+      <div class="tech-partners">{quickCommerce.map((partner) => <div class="partner-logo"><img src={`/sites/goportals/${partner.file}`} alt={partner.name} width="240" height="80" loading="lazy" /></div>)}</div>
+    </div>
+  </div>
+</section>

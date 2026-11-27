@@ -1,0 +1,24 @@
+---
+import { growth } from '../../../data/goportals';
+import SectionHeading from './SectionHeading.astro';
+import GrowthDashboard from './GrowthDashboard.astro';
+---
+<section id="growth" class="section-shell page-section finance-section" aria-labelledby="finance-title">
+  <div class="page-container section-stack">
+    <SectionHeading id="finance-title" eyebrow="How will you grow my sales?" title="We measure against orders and ROI, not activity." />
+    <div class="finance-panel" data-accordion>
+      <div class="finance-accordion">
+        {growth.map((item, index) => <div class="finance-item" data-accordion-item>
+          <h3><button class="finance-trigger" type="button" id={`finance-trigger-${index}`} aria-expanded={index === 0 ? 'true' : 'false'} aria-controls={`finance-content-${index}`}>
+            <img src={`/sites/goportals/${item.icon}`} width="64" height="64" alt="" loading="lazy" />
+            <span class="finance-title"><span>{item.title}</span><span class="chevron" aria-hidden="true"></span></span>
+          </button></h3>
+          <div class="finance-content" id={`finance-content-${index}`} role="region" aria-labelledby={`finance-trigger-${index}`} hidden={index !== 0}><p>{item.body}</p></div>
+        </div>)}
+      </div>
+      <div class="finance-images">
+        {growth.map((item, index) => <div class="growth-visual" data-accordion-image hidden={index !== 0}><GrowthDashboard variant={item.visual} label={item.label} /></div>)}
+      </div>
+    </div>
+  </div>
+</section>

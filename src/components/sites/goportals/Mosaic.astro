@@ -1,0 +1,20 @@
+---
+interface Props { contact?: boolean }
+const { contact = false } = Astro.props;
+---
+<div class:list={['mosaic', { 'mosaic-contact': contact }]} aria-hidden="true">
+  <div class="mosaic-tile tile-person-one"></div>
+  <div class="mosaic-tile tile-pattern-one puzzle-pattern"></div>
+  <div class="mosaic-tile tile-blue"></div>
+  <div class="mosaic-tile tile-cream"></div>
+  <div class="mosaic-tile tile-pattern-two puzzle-pattern"></div>
+  <div class="mosaic-tile tile-person-two"></div>
+  <div class="mosaic-tile tile-person-three"></div>
+  <div class="mosaic-tile tile-ice"></div>
+  <div class="mosaic-tile tile-pattern-three puzzle-pattern"></div>
+  <div class="mosaic-tile tile-pattern-four puzzle-pattern"></div>
+  <div class="mosaic-tile tile-pattern-five puzzle-pattern"></div>
+  <div class="mosaic-tile tile-pattern-six puzzle-pattern"></div>
+  <div class="mosaic-tile tile-yellow"></div>
+  {contact && <div class="mosaic-tile tile-pattern-seven puzzle-pattern"></div>}
+</div>

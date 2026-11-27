@@ -1,0 +1,32 @@
+---
+import Breadcrumbs from './Breadcrumbs.astro';
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  description: string;
+  image?: string;
+  imageAlt?: string;
+  visualLabel?: string;
+  theme?: string;
+  parent?: { label: string; href: string };
+}
+const { eyebrow, title, description, image, imageAlt = '', visualLabel, theme = 'default', parent } = Astro.props;
+---
+<section class:list={['page-hero', `theme-${theme}`]}>
+  <div class="page-container page-hero-grid">
+    <div class="page-hero-copy">
+      <Breadcrumbs current={title} parent={parent} />
+      <p class="eyebrow">{eyebrow}</p>
+      <h1>{title}</h1>
+      <p class="page-hero-description">{description}</p>
+      <div class="hero-actions"><a class="button button-arrow" href="/contact/">Talk through your next step <span class="button-icon" aria-hidden="true">↗</span></a><a class="underlined-link" href="/sale/">Explore client growth <span aria-hidden="true">→</span></a></div>
+    </div>
+    {image && <figure class="page-hero-visual">
+      <img src={`/sites/goportals/${image}`} alt={imageAlt} width="1200" height="900" fetchpriority="high" />
+      {visualLabel && <figcaption>{visualLabel}</figcaption>}
+      <span class="visual-index" aria-hidden="true">G / P</span>
+    </figure>}
+    {!image && <div class="page-hero-wordmark" aria-hidden="true"><img src="/sites/goportals/puzzle.svg" alt="" width="90" height="90" /><span>Go beyond<br />limit.</span></div>}
+  </div>
+</section>

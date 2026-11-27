@@ -1,0 +1,141 @@
+---
+// Illustrative marketplace dashboards for the growth accordion. Figures are sample data, labelled as such.
+interface Props { variant: 'audit' | 'ads' | 'pricing'; label: string }
+const { variant, label } = Astro.props;
+
+const ink = '#000';
+const muted = '#4a4a4a';
+const teal = '#055e80';
+const green = '#95c12b';
+const positive = '#3f6212';
+const line = '#d6e3e8';
+
+const titles = { audit: 'Brand audit', ads: 'Ads & organic growth', pricing: 'Pricing & promotions' } as const;
+const subtitles = { audit: 'All marketplaces · last 30 days', ads: 'Sponsored + organic · last 12 weeks', pricing: 'Price watch · live promotions' } as const;
+
+const health = [
+  { name: 'Amazon', score: 62 },
+  { name: 'Flipkart', score: 54 },
+  { name: 'Myntra', score: 71 },
+  { name: 'Meesho', score: 48 },
+];
+const gaps = [
+  { ok: false, title: '14 listings', detail: 'missing A+ content' },
+  { ok: false, title: '23 keywords', detail: 'not ranking on page one' },
+  { ok: false, title: '6 ad campaigns', detail: 'running above 40% ACoS' },
+  { ok: true, title: 'Brand store', detail: 'live and optimized' },
+];
+
+const kpis = [
+  { name: 'ROAS', value: '4.6x', delta: '+38%' },
+  { name: 'ACoS', value: '21%', delta: '−9 pts' },
+  { name: 'Orders', value: '1,284', delta: '+52%' },
+];
+const sponsored = [30, 34, 36, 40, 42, 46, 48, 52, 54, 58, 60, 64];
+const organic = [20, 22, 26, 30, 34, 40, 46, 52, 60, 68, 76, 86];
+const barScale = 1.3;
+const keywords = [
+  { term: 'cotton kurti for women', rank: '#3', delta: '▲ 12' },
+  { term: 'vitamin c face serum', rank: '#5', delta: '▲ 18' },
+  { term: 'memory foam pillow', rank: '#2', delta: '▲ 6' },
+];
+
+const prices = [
+  { product: 'Cotton kurti', channel: 'Myntra', ours: '₹799', rival: '₹829', status: 'Buy Box won', win: true },
+  { product: 'Vitamin C serum', channel: 'Amazon', ours: '₹549', rival: '₹539', status: 'Match ₹539', win: false },
+  { product: 'Memory foam pillow', channel: 'Flipkart', ours: '₹1,299', rival: '₹1,349', status: 'Buy Box won', win: true },
+];
+const deals = [
+  { tag: 'Lightning deal', channel: 'Amazon', detail: 'Ends in 4h 12m', lift: '3.1x orders' },
+  { tag: 'Festive sale', channel: 'Flipkart', detail: '48 SKUs registered', lift: '2.4x orders' },
+  { tag: '10% coupon', channel: 'Myntra', detail: '312 redeemed', lift: '1.8x orders' },
+];
+---
+<svg class="growth-dashboard" viewBox="0 0 712 496" preserveAspectRatio="xMidYMid meet" role="img" aria-label={label}>
+  <rect width="712" height="496" fill="#eaf6fa" />
+  <rect x="28" y="28" width="656" height="440" rx="18" fill="#fff" stroke={ink} />
+  <text x="52" y="60" font-size="20" font-weight="600" fill={ink}>{titles[variant]}</text>
+  <text x="52" y="78" font-size="12" fill={muted}>{subtitles[variant]}</text>
+  <rect x="572" y="44" width="92" height="24" rx="12" fill="#e3f2c0" />
+  <text x="618" y="60" font-size="11" font-weight="500" text-anchor="middle" fill={positive}>Sample data</text>
+  <line x1="28" y1="92" x2="684" y2="92" stroke={line} />
+
+  {variant === 'audit' && <g>
+    <text x="52" y="118" font-size="13" fill={muted}>Listing health score</text>
+    {health.map((row, i) => <g>
+      <text x="52" y={146 + i * 50} font-size="15" font-weight="500" fill={ink}>{row.name}</text>
+      <text x="340" y={146 + i * 50} font-size="14" font-weight="600" text-anchor="end" fill={row.score >= 70 ? positive : teal}>{row.score}/100</text>
+      <rect x="52" y={155 + i * 50} width="288" height="10" rx="5" fill="#eaf6fa" />
+      <rect x="52" y={155 + i * 50} width={(288 * row.score) / 100} height="10" rx="5" fill={row.score >= 70 ? green : teal} />
+    </g>)}
+    <rect x="52" y="352" width="288" height="96" rx="12" fill="#f6fbea" stroke={green} />
+    <text x="68" y="378" font-size="13" fill={muted}>Revenue upside found</text>
+    <text x="68" y="414" font-size="30" font-weight="600" fill={ink}>+₹4.2L / month</text>
+    <text x="68" y="434" font-size="11" fill={muted}>Estimated from closing listing and ad gaps</text>
+    <text x="384" y="118" font-size="13" fill={muted}>Gaps to fix first</text>
+    {gaps.map((gap, i) => <g>
+      <rect x="384" y={130 + i * 80} width="276" height="68" rx="12" fill="#fff" stroke={line} />
+      <circle cx="410" cy={164 + i * 80} r="13" fill={gap.ok ? green : '#ffed00'} />
+      <text x="410" y={169 + i * 80} font-size="14" font-weight="600" text-anchor="middle" fill={ink}>{gap.ok ? '✓' : '!'}</text>
+      <text x="434" y={159 + i * 80} font-size="15" font-weight="600" fill={ink}>{gap.title}</text>
+      <text x="434" y={178 + i * 80} font-size="12" fill={muted}>{gap.detail}</text>
+    </g>)}
+  </g>}
+
+  {variant === 'ads' && <g>
+    {kpis.map((kpi, i) => <g>
+      <rect x={52 + i * 208} y="108" width="192" height="76" rx="12" fill="#eaf6fa" />
+      <text x={68 + i * 208} y="132" font-size="13" fill={muted}>{kpi.name}</text>
+      <text x={228 + i * 208} y="132" font-size="13" font-weight="600" text-anchor="end" fill={positive}>{kpi.delta}</text>
+      <text x={68 + i * 208} y="168" font-size="28" font-weight="600" fill={ink}>{kpi.value}</text>
+    </g>)}
+    <text x="52" y="216" font-size="13" fill={muted}>Orders per week</text>
+    <rect x="240" y="206" width="10" height="10" rx="2" fill={teal} />
+    <text x="256" y="216" font-size="12" fill={muted}>Sponsored</text>
+    <rect x="330" y="206" width="10" height="10" rx="2" fill={green} />
+    <text x="346" y="216" font-size="12" fill={muted}>Organic</text>
+    <line x1="52" y1="444" x2="448" y2="444" stroke={line} />
+    {sponsored.map((value, i) => {
+      const x = 58 + i * 32.5;
+      const sponsoredHeight = value * barScale;
+      const organicHeight = organic[i] * barScale;
+      return <g>
+        <rect x={x} y={444 - sponsoredHeight} width="22" height={sponsoredHeight} fill={teal} />
+        <rect x={x} y={444 - sponsoredHeight - organicHeight} width="22" height={organicHeight} fill={green} />
+      </g>;
+    })}
+    <text x="476" y="216" font-size="13" fill={muted}>Organic keyword rank</text>
+    {keywords.map((keyword, i) => <g>
+      <rect x="476" y={230 + i * 74} width="184" height="64" rx="12" fill="#fff" stroke={line} />
+      <text x="490" y={252 + i * 74} font-size="12" fill={muted}>{keyword.term}</text>
+      <text x="490" y={282 + i * 74} font-size="22" font-weight="600" fill={teal}>{keyword.rank}</text>
+      <text x="646" y={282 + i * 74} font-size="13" font-weight="600" text-anchor="end" fill={positive}>{keyword.delta}</text>
+    </g>)}
+  </g>}
+
+  {variant === 'pricing' && <g>
+    <text x="52" y="120" font-size="12" fill={muted}>Product</text>
+    <text x="330" y="120" font-size="12" fill={muted}>Your price</text>
+    <text x="430" y="120" font-size="12" fill={muted}>Lowest rival</text>
+    <text x="660" y="120" font-size="12" text-anchor="end" fill={muted}>Status</text>
+    {prices.map((row, i) => <g>
+      <line x1="52" y1={132 + i * 52} x2="660" y2={132 + i * 52} stroke={line} />
+      <text x="52" y={156 + i * 52} font-size="15" font-weight="500" fill={ink}>{row.product}</text>
+      <text x="52" y={174 + i * 52} font-size="11" fill={muted}>{row.channel}</text>
+      <text x="330" y={163 + i * 52} font-size="15" font-weight="600" fill={ink}>{row.ours}</text>
+      <text x="430" y={163 + i * 52} font-size="15" fill={muted}>{row.rival}</text>
+      <rect x="548" y={146 + i * 52} width="112" height="26" rx="13" fill={row.win ? '#e3f2c0' : '#fff6b3'} />
+      <text x="604" y={163 + i * 52} font-size="12" font-weight="600" text-anchor="middle" fill={row.win ? positive : ink}>{row.status}</text>
+    </g>)}
+    <line x1="52" y1="288" x2="660" y2="288" stroke={line} />
+    <text x="52" y="318" font-size="13" fill={muted}>Live promotions</text>
+    {deals.map((deal, i) => <g>
+      <rect x={52 + i * 208} y="330" width="192" height="118" rx="12" fill="#eaf6fa" />
+      <rect x={66 + i * 208} y="344" width={deal.tag.length * 7 + 20} height="22" rx="11" fill={teal} />
+      <text x={76 + i * 208} y="359" font-size="11" font-weight="600" fill="#fff">{deal.tag}</text>
+      <text x={66 + i * 208} y="390" font-size="16" font-weight="600" fill={ink}>{deal.channel}</text>
+      <text x={66 + i * 208} y="408" font-size="12" fill={muted}>{deal.detail}</text>
+      <text x={66 + i * 208} y="434" font-size="17" font-weight="600" fill={positive}>{deal.lift}</text>
+    </g>)}
+  </g>}
+</svg>

@@ -1,0 +1,22 @@
+---
+import { marketplaces } from '../../../data/website';
+import SectionHeading from './SectionHeading.astro';
+---
+<section class="marketplace-section content-section section-dark" id="marketplaces">
+  <div class="page-container section-stack">
+    <div class="marketplace-heading-row">
+      <SectionHeading eyebrow="WHERE WE SELL" title="17 platforms. One team runs them all." />
+      <p>Marketplace operations across India, quick commerce and selected international markets.</p>
+    </div>
+    <div class="marketplace-groups">
+      {marketplaces.map((group, groupIndex) => <section class:list={['market-group', `market-group-${groupIndex + 1}`]} aria-label={`${group.group} marketplaces`}>
+        <header><span>0{groupIndex + 1}</span><div><h3>{group.group}</h3><p>{group.deck}</p></div></header>
+        <ul class="market-logo-grid">{group.platforms.map((platform) => <li class:list={['market-logo-card', { 'has-logo': 'logo' in platform }]}>
+          {'logo' in platform && <img src={`/sites/goportals/${platform.logo}`} alt="" width="72" height="58" loading="lazy" />}
+          <span>{platform.name}</span>
+        </li>)}</ul>
+      </section>)}
+    </div>
+    <p class="marketplace-footnote">Amazon Global includes Amazon.com, Amazon.co.uk and Amazon.ae, with additional Amazon stores available on request.</p>
+  </div>
+</section>

@@ -1,0 +1,12 @@
+---
+import { founders } from '../../../data/website';
+
+interface Props { compact?: boolean; showPhone?: boolean }
+const { compact = false, showPhone = false } = Astro.props;
+---
+<div class:list={['founder-grid', { 'founder-grid-compact': compact }]}>
+  {founders.map((founder) => <article>
+    <img src={`/sites/goportals/${founder.image}`} alt={`${founder.name}, GoPortals co-founder`} width="600" height="720" loading="lazy" />
+    <div><p class="eyebrow">CO-FOUNDER</p><h3>{founder.name}</h3><a href={founder.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>{showPhone && <a href={founder.phoneHref}>{founder.phone}</a>}</div>
+  </article>)}
+</div>

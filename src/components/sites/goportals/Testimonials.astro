@@ -1,0 +1,25 @@
+---
+import { testimonials } from '../../../data/goportals';
+import Button from './Button.astro';
+import SectionHeading from './SectionHeading.astro';
+---
+<section id="results" class="page-section testimonials-section section-pattern" aria-labelledby="testimonials-title">
+  <img class="section-background" src="/sites/goportals/pattern-2.svg" alt="" aria-hidden="true" loading="lazy" />
+  <div class="section-shell"><div class="page-container testimonials-heading">
+    <SectionHeading id="testimonials-title" eyebrow="What results are clients getting?" title="Whatever the category or marketplace, we help brands scale on strong foundations." wide />
+    <Button href="#contact" arrow={false} small>Talk to our team</Button>
+  </div></div>
+  <div class="testimonials-window" role="region" aria-label="Client results" tabindex="0">
+    <div class="testimonials-track motion-track">
+      {[0, 1].map((copy) => <div class="testimonials-set" aria-hidden={copy === 1 ? 'true' : undefined}>
+        {testimonials.map((testimonial) => <article class="testimonial-card">
+          <div class="testimonial-content">
+            <blockquote>{testimonial.quote}</blockquote>
+            <div class="testimonial-person"><h3>{testimonial.role}</h3><p>{testimonial.category}</p></div>
+          </div>
+          <div class="testimonial-art" aria-hidden="true"><div><span></span><span></span></div><div></div><div></div><div></div></div>
+        </article>)}
+      </div>)}
+    </div>
+  </div>
+</section>

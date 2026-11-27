@@ -1,0 +1,11 @@
+---
+interface Card { readonly title: string; readonly body: string; readonly icon: string }
+interface Props { cards: readonly Card[]; compact?: boolean }
+const { cards, compact = false } = Astro.props;
+---
+<div class:list={['info-grid', { 'info-grid-compact': compact }]}>
+  {cards.map((card, index) => <article class:list={['info-card', `palette-${index + 1}`]}>
+    <div class="info-art" aria-hidden="true"><div><img src={`/sites/goportals/${card.icon}`} width="64" height="64" alt="" loading="lazy" /></div><div></div></div>
+    <div class="info-copy"><h3>{card.title}</h3><p>{card.body}</p></div>
+  </article>)}
+</div>

@@ -1,0 +1,28 @@
+---
+import { challenges } from '../../../data/goportals';
+import SectionHeading from './SectionHeading.astro';
+---
+<section id="challenges" class="section-shell page-section section-pattern challenges-section" aria-labelledby="challenges-title">
+  <img class="section-background" src="/sites/goportals/pattern-3.svg" alt="" aria-hidden="true" loading="lazy" />
+  <div class="page-container section-stack">
+    <SectionHeading id="challenges-title" title="What challenges are we built to solve for growing brands?" wide />
+    <div class="challenges" data-tabs>
+      <label class="mobile-challenge-label" for="challenge-select">Your challenge</label>
+      <select id="challenge-select" class="mobile-challenge-select" aria-label="Choose your ecommerce challenge">
+        {challenges.map((challenge, index) => <option value={index}>{challenge.tab}</option>)}
+      </select>
+      <div class="challenge-tabs" role="tablist" aria-label="Ecommerce challenges">
+        {challenges.map((challenge, index) => <button type="button" id={`challenge-tab-${index}`} role="tab" aria-controls={`challenge-panel-${index}`} aria-selected={index === 0 ? 'true' : 'false'} tabindex={index === 0 ? 0 : -1}>{challenge.tab}</button>)}
+      </div>
+      {challenges.map((challenge, index) => <div class="challenge-panel" id={`challenge-panel-${index}`} role="tabpanel" aria-labelledby={`challenge-tab-${index}`} tabindex="0" hidden={index !== 0}>
+        <div class="challenge-copy">
+          <img src={`/sites/goportals/${challenge.icon}`} width="64" height="64" alt="" loading="lazy" />
+          <h3>{challenge.title}</h3>
+          <p class="challenge-quote"><em>{challenge.quote}</em></p>
+          <p>{challenge.body}</p>
+        </div>
+        <div class="challenge-visual"><img class="challenge-image" src={`/sites/goportals/${challenge.image}`} width="688" height="580" alt={challenge.alt} loading="lazy" /></div>
+      </div>)}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,28 @@
+---
+import { services, siteContact, socialLinks } from '../../../data/website';
+---
+<footer class="site-footer">
+  <div class="footer-top page-container">
+    <div class="footer-lead">
+      <img src="/sites/goportals/logo.png" width="1600" height="299" alt="GoPortals" loading="lazy" />
+      <p>Sell everywhere your customers shop.</p>
+    </div>
+    <div class="footer-links">
+      <div><h2>Explore</h2><a href="/about/">About GoPortals</a><a href="/sale/">Case studies</a><a href="/blog/">Insights</a><a href="/ugc/">UGC</a></div>
+      <div><h2>Services</h2>{services.map((service) => <a href={service.href}>{service.shortTitle}</a>)}</div>
+      <div><h2>Get in touch</h2><a href={siteContact.emailHref}>{siteContact.email}</a><a href={siteContact.phoneHref}>{siteContact.phone}</a><span>{siteContact.city}</span>
+        <nav class="footer-socials" aria-label="Follow GoPortals">
+          {socialLinks.map((social) => <a class:list={['footer-social-icon', `social-${social.name.toLowerCase()}`]} href={social.href} target="_blank" rel="noopener noreferrer" aria-label={`GoPortals on ${social.name}`} title={social.name}>
+            {social.name === 'Facebook' && <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8.2h2.76l.41-3.2H13.5V7.56c0-.93.26-1.56 1.59-1.56h1.7V3.14A22.7 22.7 0 0 0 14.31 3c-2.45 0-4.13 1.5-4.13 4.26V9.6H7.4v3.2h2.78V21h3.32Z" /></svg>}
+            {social.name === 'Instagram' && <svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="instagram-gradient" x1="3" y1="21" x2="21" y2="3" gradientUnits="userSpaceOnUse"><stop stop-color="#feda75" /><stop offset=".45" stop-color="#fa7e1e" /><stop offset=".72" stop-color="#d62976" /><stop offset="1" stop-color="#4f5bd5" /></linearGradient></defs><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="url(#instagram-gradient)" stroke-width="2" /><circle cx="12" cy="12" r="4" fill="none" stroke="url(#instagram-gradient)" stroke-width="2" /><circle cx="17.6" cy="6.5" r="1.2" fill="#d62976" /></svg>}
+            {social.name === 'LinkedIn' && <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.61 0 4.28 2.37 4.28 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56c0 .95.79 1.72 1.77 1.72h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z" /></svg>}
+            {social.name === 'X' && <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.78 7.75L23.2 22h-6.25l-4.9-7.36L5.6 22H2.48l7.25-8.3L1.8 2h6.4l4.43 6.77L18.9 2Zm-1.1 17.86h1.73L7.28 4.03H5.43L17.8 19.86Z" /></svg>}
+          </a>)}
+        </nav>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom page-container">
+    <p>© {new Date().getFullYear()} GoPortals. All rights reserved.</p>
+  </div>
+</footer>

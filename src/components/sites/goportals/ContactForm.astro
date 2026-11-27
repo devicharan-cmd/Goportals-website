@@ -1,0 +1,18 @@
+<form class="contact-form" id="contact-form" data-contact-form novalidate>
+  <div class="form-heading"><p class="eyebrow">START WITH A CONVERSATION</p><h2>Tell us where you want to grow.</h2><p>Share a few details and we’ll show you what a first discussion can cover.</p></div>
+  <div class="form-grid">
+    <label>Your name<input name="name" autocomplete="name" required minlength="2" aria-describedby="name-error" /><span class="field-error" id="name-error"></span></label>
+    <label>Work email<input name="email" type="email" autocomplete="email" required aria-describedby="email-error" /><span class="field-error" id="email-error"></span></label>
+    <label>Phone number <span>(optional)</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" pattern="[+0-9 ()-]{8,}" aria-describedby="phone-error" /><span class="field-error" id="phone-error"></span></label>
+    <label>What would you like help with?
+      <select name="service" required aria-describedby="service-error">
+        <option value="" selected disabled>Select a service</option>
+        <option>Marketplace listing and catalogue management</option><option>Marketplace account management</option><option>Marketplace advertising and SEO</option><option>Brand consultation</option><option>Brand and marketplace audit</option><option>E-commerce training</option>
+      </select>
+      <span class="field-error" id="service-error"></span>
+    </label>
+    <label class="form-full">A little about your brand<textarea name="message" rows="4" minlength="10" required aria-describedby="message-error"></textarea><span class="field-error" id="message-error"></span></label>
+  </div>
+  <p class="form-privacy">This demo form does not send or save your information. Use WhatsApp, phone or email to contact the team.</p>
+  <div class="form-actions"><button class="button" type="submit">Submit enquiry <span aria-hidden="true">↗</span></button><p class="form-status" id="form-status" role="status" aria-live="polite"></p></div>
+</form>

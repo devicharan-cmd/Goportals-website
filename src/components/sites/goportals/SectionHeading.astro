@@ -1,0 +1,8 @@
+---
+interface Props { title: string; eyebrow?: string; wide?: boolean; id?: string }
+const { title, eyebrow, wide = false, id } = Astro.props;
+---
+<div class:list={['section-heading', { 'section-heading-wide': wide }]}>
+  {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+  <h2 id={id}>{title}</h2>
+</div>

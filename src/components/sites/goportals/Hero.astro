@@ -1,0 +1,29 @@
+---
+import { hero, clients } from '../../../data/goportals';
+import Button from './Button.astro';
+import Mosaic from './Mosaic.astro';
+---
+<section class="hero-section section-shell" aria-labelledby="hero-title">
+  <div class="page-container">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <h1 id="hero-title">{hero.intro} <strong>{hero.emphasis}</strong></h1>
+        <p>{hero.body}</p>
+        <Button href="#contact">Enquire now</Button>
+      </div>
+      <Mosaic />
+    </div>
+    <div class="clients-strip">
+      <p>Brands our team has grown</p>
+      <div class="clients-window" aria-label="Our clients">
+        <div class="clients-track motion-track">
+          {[0, 1].map((copy) => (
+            <div class="clients-set" aria-hidden={copy === 1 ? 'true' : undefined}>
+              {clients.map((client) => <div class="client-logo"><img src={`/sites/goportals/${client.file}`} alt={copy === 0 ? client.name : ''} width="120" height="60" /></div>)}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

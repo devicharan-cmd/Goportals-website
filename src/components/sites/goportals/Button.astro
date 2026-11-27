@@ -1,0 +1,16 @@
+---
+import Arrow from './Arrow.astro';
+interface Props {
+  href: string;
+  arrow?: boolean;
+  outline?: boolean;
+  small?: boolean;
+  tab?: number;
+  external?: boolean;
+}
+const { href, arrow = true, outline = false, small = false, tab, external = false } = Astro.props;
+---
+<a class:list={['button', { 'button-arrow': arrow, 'button-outline': outline, 'button-small': small }]} href={href} data-tab={tab} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>
+  <span><slot /></span>
+  {arrow && <span class="button-icon"><Arrow /></span>}
+</a>

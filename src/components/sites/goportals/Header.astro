@@ -1,0 +1,38 @@
+---
+import { primaryNavigation, services } from '../../../data/website';
+import Button from './Button.astro';
+
+const path = Astro.url.pathname;
+---
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="GoPortals home">
+      <img src="/sites/goportals/logo.png" width="1600" height="299" alt="GoPortals — Go beyond limit" fetchpriority="high" />
+    </a>
+    <nav id="main-navigation" class="main-navigation" aria-label="Main navigation">
+      <ul class="nav-list">
+        <li><a class="nav-link" href="/" aria-current={path === '/' ? 'page' : undefined}>Home</a></li>
+        <li><a class="nav-link" href="/about/" aria-current={path === '/about/' ? 'page' : undefined}>About</a></li>
+        <li>
+          <details class="nav-group nav-group-services">
+            <summary aria-controls="navigation-panel-services">Services<span class="chevron" aria-hidden="true"></span></summary>
+            <div class="nav-panel" id="navigation-panel-services">
+              <div class="nav-panel-heading"><span>Built around how you grow</span><a href="/services/">Explore all services <span aria-hidden="true">↗</span></a></div>
+              <div class="nav-service-grid">
+                {services.map((service) => <a href={service.href}><small>{service.stage} · {service.number}</small><span>{service.shortTitle}</span></a>)}
+              </div>
+            </div>
+          </details>
+        </li>
+        {primaryNavigation.filter((item) => !['Home', 'About'].includes(item.label)).map((item) => (
+          <li><a class="nav-link" href={item.href} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a></li>
+        ))}
+        <li class="nav-contact-mobile"><a class="nav-link" href="/contact/">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-contact"><Button href="/contact/" arrow={false} small>Talk to our team</Button></div>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>

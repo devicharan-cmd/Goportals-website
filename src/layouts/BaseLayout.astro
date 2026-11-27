@@ -1,0 +1,84 @@
+---
+import '../styles/global.css';
+import '../styles/redesign.css';
+import Header from '../components/sites/goportals/Header.astro';
+import Footer from '../components/sites/goportals/Footer.astro';
+import FloatingWhatsApp from '../components/sites/goportals/FloatingWhatsApp.astro';
+import FloatingBackToTop from '../components/sites/goportals/FloatingBackToTop.astro';
+import { services, siteContact } from '../data/website';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  ogImage?: string;
+}
+
+const { title, description, canonicalPath = Astro.url.pathname, ogImage = '/sites/goportals/logo.png' } = Astro.props;
+const site = 'https://goportals.co';
+const canonical = new URL(canonicalPath, site).toString();
+const fullTitle = `${title} | GoPortals`;
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': ['Organization', 'ProfessionalService'],
+      '@id': `${site}/#organization`,
+      name: 'GoPortals',
+      url: `${site}/`,
+      logo: `${site}/sites/goportals/logo.png`,
+      image: `${site}${ogImage}`,
+      slogan: 'Go beyond limit.',
+      description: 'E-commerce and quick-commerce growth partner helping brands launch, run and scale across marketplaces.',
+      email: siteContact.email,
+      telephone: '+91-85050-27350',
+      address: { '@type': 'PostalAddress', streetAddress: siteContact.streetAddress, addressLocality: 'Surat', addressRegion: 'Gujarat', addressCountry: 'IN' },
+      hasMap: siteContact.mapHref,
+      areaServed: ['India', 'United States', 'United Kingdom', 'United Arab Emirates'],
+      contactPoint: { '@type': 'ContactPoint', contactType: 'sales', telephone: '+91-85050-27350', email: siteContact.email },
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Marketplace growth services',
+        itemListElement: services.map((service) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: service.title, description: service.summary, url: `${site}${service.href}` } })),
+      },
+    },
+    { '@type': 'WebSite', '@id': `${site}/#website`, url: `${site}/`, name: 'GoPortals', publisher: { '@id': `${site}/#organization` }, inLanguage: 'en-IN' },
+    { '@type': 'WebPage', '@id': `${canonical}#webpage`, url: canonical, name: fullTitle, description, isPartOf: { '@id': `${site}/#website` }, inLanguage: 'en-IN' },
+  ],
+};
+---
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f5f6ef" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="GoPortals" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={`${site}${ogImage}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/sites/goportals/favicon.png?v=2" type="image/png" sizes="128x128" />
+    <link rel="apple-touch-icon" href="/sites/goportals/favicon.png" />
+    <link rel="preload" href="/sites/goportals/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/sites/goportals/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    <title>{fullTitle}</title>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <Header />
+    <main id="main-content"><slot /></main>
+    <Footer />
+    <FloatingWhatsApp />
+    <FloatingBackToTop />
+    <script>
+      import { initInteractions } from '../scripts/interactions';
+      initInteractions(document, window);
+    </script>
+  </body>
+</html>
