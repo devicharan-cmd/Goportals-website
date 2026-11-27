@@ -1,0 +1,236 @@
+/** Enhance the static Astro page. Returns a disposer for tests or future navigation. */
+export function initInteractions(doc: Document, win: Pick<Window, 'matchMedia' | 'scrollY' | 'addEventListener' | 'removeEventListener'>): () => void {
+  const cleanups: (() => void)[] = [];
+  const listen = (target: EventTarget, type: string, handler: EventListener) => {
+    target.addEventListener(type, handler);
+    cleanups.push(() => target.removeEventListener(type, handler));
+  };
+
+  const mobile = win.matchMedia('(max-width: 767px)');
+  const header = doc.querySelector<HTMLElement>('.site-header');
+  const navigation = doc.querySelector<HTMLElement>('#main-navigation');
+  const menuToggle = doc.querySelector<HTMLButtonElement>('.menu-toggle');
+  const groups = [...doc.querySelectorAll<HTMLDetailsElement>('.nav-group')];
+
+  const closeGroups = (except?: HTMLDetailsElement) => {
+    groups.forEach((group) => { if (group !== except) group.open = false; });
+  };
+  const setMenu = (open: boolean, restoreFocus = false) => {
+    menuToggle?.setAttribute('aria-expanded', String(open));
+    menuToggle?.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    navigation?.classList.toggle('is-open', open);
+    doc.body.classList.toggle('menu-is-open', open);
+    if (!open) closeGroups();
+    if (restoreFocus) menuToggle?.focus();
+  };
+
+  if (menuToggle) listen(menuToggle, 'click', () => {
+    setMenu(menuToggle.getAttribute('aria-expanded') !== 'true');
+  });
+
+  groups.forEach((group) => {
+    listen(group, 'pointerenter', () => {
+      if (!mobile.matches) { closeGroups(group); group.open = true; }
+    });
+    listen(group, 'pointerleave', () => {
+      if (!mobile.matches && !group.contains(doc.activeElement)) group.open = false;
+    });
+    const summary = group.querySelector('summary');
+    if (summary) listen(summary, 'click', () => closeGroups(group));
+    listen(group, 'focusout', (event) => {
+      if (!mobile.matches && !group.contains((event as FocusEvent).relatedTarget as Node | null)) group.open = false;
+    });
+  });
+
+  if (navigation) listen(navigation, 'click', (event) => {
+    const target = (event.target as Element).closest('a');
+    if (target) setMenu(false);
+  });
+  listen(doc, 'pointerdown', (event) => {
+    if (header && !header.contains(event.target as Node)) setMenu(false);
+  });
+  listen(doc, 'keydown', (event) => {
+    const keyboard = event as KeyboardEvent;
+    if (keyboard.key === 'Escape') {
+      if (menuToggle?.getAttribute('aria-expanded') === 'true') {
+        setMenu(false, true);
+      } else {
+        const openGroup = groups.find((group) => group.open);
+        closeGroups();
+        openGroup?.querySelector('summary')?.focus();
+      }
+    }
+    if (keyboard.key !== 'Tab' || menuToggle?.getAttribute('aria-expanded') !== 'true' || !header) return;
+    const focusable = [...header.querySelectorAll<HTMLElement>('a[href], summary, button')].filter((element) => {
+      const closedGroup = element.closest('details:not([open])');
+      return !closedGroup || element.tagName === 'SUMMARY';
+    });
+    const first = focusable[0];
+    const last = focusable.at(-1);
+    if (keyboard.shiftKey && doc.activeElement === first) { keyboard.preventDefault(); last?.focus(); }
+    else if (!keyboard.shiftKey && doc.activeElement === last) { keyboard.preventDefault(); first?.focus(); }
+  });
+  listen(mobile, 'change', () => setMenu(false));
+
+  const backToTop = doc.querySelector<HTMLAnchorElement>('.floating-back-to-top');
+  if (backToTop) {
+    const updateBackToTop = () => {
+      const visible = win.scrollY > 320;
+      backToTop.classList.toggle('is-visible', visible);
+      backToTop.setAttribute('aria-hidden', String(!visible));
+      backToTop.tabIndex = visible ? 0 : -1;
+    };
+    win.addEventListener('scroll', updateBackToTop, { passive: true });
+    cleanups.push(() => win.removeEventListener('scroll', updateBackToTop));
+    updateBackToTop();
+  }
+
+  doc.querySelectorAll<HTMLElement>('[data-case-carousel]').forEach((carousel) => {
+    const track = carousel.querySelector<HTMLElement>('[data-carousel-track]');
+    const slides = [...carousel.querySelectorAll<HTMLElement>('[data-carousel-slide]')];
+    const previous = carousel.parentElement?.querySelector<HTMLButtonElement>('[data-carousel-prev]');
+    const next = carousel.parentElement?.querySelector<HTMLButtonElement>('[data-carousel-next]');
+    const status = carousel.parentElement?.querySelector<HTMLElement>('[data-carousel-status]');
+    if (!track || slides.length < 2) return;
+    const activeIndex = () => slides.reduce((closest, slide, index) =>
+      Math.abs(slide.offsetLeft - track.scrollLeft) < Math.abs(slides[closest].offsetLeft - track.scrollLeft) ? index : closest, 0);
+    const update = () => {
+      if (status) status.textContent = `${activeIndex() + 1} / ${slides.length}`;
+    };
+    const move = (direction: number) => {
+      const index = (activeIndex() + direction + slides.length) % slides.length;
+      track.scrollTo({ left: slides[index].offsetLeft, behavior: win.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      update();
+    };
+    if (previous) listen(previous, 'click', () => move(-1));
+    if (next) listen(next, 'click', () => move(1));
+    listen(track, 'scroll', update);
+  });
+
+  doc.querySelectorAll<HTMLElement>('[data-tabs]').forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const select = root.querySelector<HTMLSelectElement>('select');
+    const activate = (index: number, focus = false) => {
+      if (!Number.isInteger(index) || !tabs[index]) return;
+      tabs.forEach((tab, tabIndex) => {
+        const selected = tabIndex === index;
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        const panel = doc.getElementById(tab.getAttribute('aria-controls') ?? '');
+        if (panel) panel.hidden = !selected;
+      });
+      if (select) select.value = String(index);
+      if (focus) tabs[index].focus();
+    };
+    tabs.forEach((tab, index) => {
+      listen(tab, 'click', () => activate(index));
+      listen(tab, 'keydown', (event) => {
+        const keyboard = event as KeyboardEvent;
+        let next: number;
+        if (keyboard.key === 'ArrowRight') next = (index + 1) % tabs.length;
+        else if (keyboard.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+        else if (keyboard.key === 'Home') next = 0;
+        else if (keyboard.key === 'End') next = tabs.length - 1;
+        else return;
+        keyboard.preventDefault();
+        activate(next, true);
+      });
+    });
+    if (select) listen(select, 'change', () => activate(Number(select.value)));
+    // In-page links such as "Learn more" on a service card open their matching tab; the browser still scrolls to the section.
+    doc.querySelectorAll<HTMLAnchorElement>('a[data-tab]').forEach((link) => {
+      const target = doc.getElementById(decodeURIComponent(link.hash.slice(1)));
+      if (target?.contains(root)) listen(link, 'click', () => activate(Number(link.dataset.tab)));
+    });
+  });
+
+  doc.querySelectorAll<HTMLElement>('[data-accordion]').forEach((root) => {
+    const triggers = [...root.querySelectorAll<HTMLButtonElement>('.finance-trigger')];
+    const images = [...root.querySelectorAll<HTMLElement>('[data-accordion-image]')];
+    triggers.forEach((trigger, index) => {
+      listen(trigger, 'click', () => {
+        const expand = trigger.getAttribute('aria-expanded') !== 'true';
+        triggers.forEach((other, otherIndex) => {
+          const expanded = expand && index === otherIndex;
+          other.setAttribute('aria-expanded', String(expanded));
+          const content = doc.getElementById(other.getAttribute('aria-controls') ?? '');
+          if (content) content.hidden = !expanded;
+        });
+        images.forEach((image, imageIndex) => { image.hidden = imageIndex !== index; });
+      });
+    });
+  });
+
+  const motionControl = doc.querySelector<HTMLButtonElement>('.motion-control');
+  if (motionControl) listen(motionControl, 'click', () => {
+    const paused = doc.documentElement.classList.toggle('motion-paused');
+    const label = paused ? 'Resume animated content' : 'Pause animated content';
+    motionControl.setAttribute('aria-pressed', String(paused));
+    motionControl.setAttribute('aria-label', label);
+    motionControl.title = label;
+    const icon = motionControl.querySelector('span');
+    if (icon) icon.textContent = paused ? '▶' : 'Ⅱ';
+  });
+
+  doc.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach((form) => {
+    const fields = [...form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('input[name], select[name], textarea[name]')];
+    const getError = (field: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement): string => {
+      const value = field.value.trim();
+      if (field.required && !value) {
+        if (field.name === 'name') return 'Enter your name.';
+        if (field.name === 'email') return 'Enter your work email.';
+        if (field.name === 'service') return 'Choose the service you need help with.';
+        if (field.name === 'message') return 'Tell us a little about your brand.';
+        return 'This field is required.';
+      }
+      if (field.name === 'name' && value.length < 2) return 'Enter your name using at least 2 characters.';
+      if (field.name === 'email' && field.validity.typeMismatch) return 'Enter a valid email address.';
+      if (field.name === 'phone' && value && field.validity.patternMismatch) return 'Use at least 8 characters: digits, spaces, +, parentheses or hyphens.';
+      if (field.name === 'service' && !value) return 'Choose the service you need help with.';
+      if (field.name === 'message' && value.length < 10) return 'Add at least 10 characters about your brand.';
+      return '';
+    };
+    const setError = (field: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement) => {
+      const message = getError(field);
+      const error = form.querySelector<HTMLElement>(`#${field.name}-error`);
+      field.setAttribute('aria-invalid', String(Boolean(message)));
+      if (error) error.textContent = message;
+      return message;
+    };
+
+    listen(form, 'input', (event) => {
+      const target = event.target as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+      if (!target.name) return;
+      if (target.getAttribute('aria-invalid') === 'true') setError(target);
+      const status = form.querySelector<HTMLElement>('#form-status');
+      if (status?.textContent) status.textContent = '';
+    });
+    listen(form, 'change', (event) => {
+      const target = event.target as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+      if (target.name && target.getAttribute('aria-invalid') === 'true') setError(target);
+      const status = form.querySelector<HTMLElement>('#form-status');
+      if (status?.textContent) status.textContent = '';
+    });
+    listen(form, 'submit', (event) => {
+      event.preventDefault();
+      let firstInvalid: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement | undefined;
+      fields.forEach((field) => {
+        if (setError(field) && !firstInvalid) firstInvalid = field;
+      });
+      if (firstInvalid) {
+        firstInvalid.focus();
+        return;
+      }
+      form.reset();
+      fields.forEach((field) => {
+        field.setAttribute('aria-invalid', 'false');
+        const error = form.querySelector<HTMLElement>(`#${field.name}-error`);
+        if (error) error.textContent = '';
+      });
+      const status = form.querySelector<HTMLElement>('#form-status');
+      if (status) status.textContent = 'Thank you — your enquiry has been submitted on this page only. It was not sent or stored. Contact GoPortals by email, phone or WhatsApp to reach the team.';
+    });
+  });
+
+  return () => cleanups.forEach((cleanup) => cleanup());
+}
