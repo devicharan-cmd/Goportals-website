@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sites/goportals/PageHero.astro';
+import ContactForm from '../components/sites/goportals/ContactForm.astro';
+import FounderProfiles from '../components/sites/goportals/FounderProfiles.astro';
+import { siteContact } from '../data/website';
+---
+<BaseLayout title="Contact GoPortals" description="Talk to GoPortals about marketplace listings, account management, advertising and SEO, brand consultation, audits or e-commerce training." canonicalPath="/contact/">
+  <PageHero eyebrow="YOUR NEXT STEP" title="Bring us the marketplace question you’re working through." description="Start with a conversation about your brand, where you sell and what you want to solve. We’ll help clarify the right next step." theme="contact" />
+  <section class="content-section section-paper"><div class="page-container contact-layout">
+    <div class="contact-direct"><p class="eyebrow">REACH THE TEAM</p><h2>Choose the way that works for you.</h2><p class="section-lede">Based in {siteContact.city}. We work with brands selling in India and selected international markets.</p>
+      <a class="contact-method" href={siteContact.phoneHref}><span>CALL</span><strong>{siteContact.phone}</strong><small>Talk with the team</small></a>
+      <a class="contact-method" href={siteContact.emailHref}><span>EMAIL</span><strong>{siteContact.email}</strong><small>Tell us what you’re looking to solve</small></a>
+      <a class="contact-method contact-whatsapp" href={siteContact.whatsapp} target="_blank" rel="noreferrer"><span>WHATSAPP</span><strong>Start a conversation ↗</strong><small>Opens WhatsApp</small></a>
+      <a class="contact-method contact-address" href={siteContact.mapHref} target="_blank" rel="noopener noreferrer"><span>VISIT</span><strong>{siteContact.address}</strong><small>Open location in Google Maps ↗</small></a>
+      <div class="contact-founders"><p class="eyebrow">THE PEOPLE BEHIND GOPORTALS</p><FounderProfiles compact /></div>
+    </div>
+    <ContactForm />
+  </div>
+  <div class="page-container contact-map-section">
+    <div class="contact-map-heading"><div><p class="eyebrow">FIND GOPORTALS</p><h2>Visit us in Surat.</h2><p>{siteContact.address}</p></div><a class="text-link" href={siteContact.mapHref} target="_blank" rel="noopener noreferrer">Open in Google Maps <span aria-hidden="true">↗</span></a></div>
+    <div class="contact-map-frame-wrap"><iframe class="contact-map-frame" src={siteContact.mapEmbed} title="Map showing the GoPortals office in Surat" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+  </div>
+  </section>
+</BaseLayout>
