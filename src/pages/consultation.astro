@@ -1,0 +1,7 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ServicePage from '../components/sites/goportals/ServicePage.astro';
+import { services } from '../data/website';
+const service = services.find((item) => item.id === 'brand-consultation')!;
+---
+<BaseLayout title="Brand consultation for marketplace growth" description="Brand consultation on marketplace positioning, category opportunities, competitor analysis and growth priorities." canonicalPath="/consultation/"><ServicePage service={service} /></BaseLayout>
