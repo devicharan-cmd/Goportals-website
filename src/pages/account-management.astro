@@ -1,0 +1,7 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ServicePage from '../components/sites/goportals/ServicePage.astro';
+import { services } from '../data/website';
+const service = services.find((item) => item.id === 'account-management')!;
+---
+<BaseLayout title="Marketplace account management" description="GoPortals provides dedicated marketplace account management for listings, account health, inventory, pricing, promotions and regular reporting." canonicalPath="/account-management/"><ServicePage service={service} /></BaseLayout>
