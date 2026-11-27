@@ -1,0 +1,7 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ServicePage from '../components/sites/goportals/ServicePage.astro';
+import { services } from '../data/website';
+const service = services.find((item) => item.id === 'ads-scaling')!;
+---
+<BaseLayout title="Marketplace advertising and SEO" description="Marketplace advertising management and search optimization to improve paid and organic product discovery for ecommerce brands." canonicalPath="/ads-scaling/"><ServicePage service={service} /></BaseLayout>
