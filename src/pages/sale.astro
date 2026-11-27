@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sites/goportals/PageHero.astro';
+import SectionHeading from '../components/sites/goportals/SectionHeading.astro';
+import CaseStudyCard from '../components/sites/goportals/CaseStudyCard.astro';
+import { caseStudies } from '../data/website';
+---
+<BaseLayout title="Marketplace growth case studies" description="See three GoPortals marketplace case studies: Rekha Maniyar, Troovy and Wakeup India, with revenue growth, timelines, challenges and work performed." canonicalPath="/sale/">
+  <PageHero eyebrow="CLIENT GROWTH STORIES" title="Growth is the result. The work is the story." description="Three marketplace engagements from the GoPortals company profile, with the starting point, timeframe and actions behind each result." image="mosaic-delivery.jpg" imageAlt="Marketplace orders on their way to customers" visualLabel="Measured monthly sales growth from the company profile" theme="cases" />
+  <section class="content-section section-paper"><div class="page-container section-stack"><div class="case-carousel-heading"><SectionHeading eyebrow="THREE REAL ENGAGEMENTS" title="Different categories. Specific operating changes." /><div class="case-carousel-controls"><button type="button" data-carousel-prev aria-label="Previous case study">←</button><span data-carousel-status aria-live="polite">1 / {caseStudies.length}</span><button type="button" data-carousel-next aria-label="Next case study">→</button></div></div>
+    <div class="case-study-carousel" data-case-carousel role="region" aria-roledescription="carousel" aria-label="Client growth stories"><div class="case-study-carousel-track" data-carousel-track>{caseStudies.map((study, index) => <div class="case-study-slide" data-carousel-slide role="group" aria-roledescription="slide" aria-label={`${index + 1} of ${caseStudies.length}: ${study.name}`}><CaseStudyCard study={study} /></div>)}</div></div>
+    <p class="data-note">Revenue figures and timeframes are reproduced from the GoPortals Company Profile 2026. Results are specific to these engagements and are not a guarantee of future performance.</p>
+  </div></section>
+</BaseLayout>
