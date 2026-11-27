@@ -1,0 +1,7 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ServicePage from '../components/sites/goportals/ServicePage.astro';
+import { services } from '../data/website';
+const service = services.find((item) => item.id === 'training')!;
+---
+<BaseLayout title="E-commerce marketplace training" description="Hands-on marketplace training in seller accounts, brand registry, product listings, pricing, promotions, advertising, account health and SOPs." canonicalPath="/training/"><ServicePage service={service} /></BaseLayout>
