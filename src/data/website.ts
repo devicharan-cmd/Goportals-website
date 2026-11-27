@@ -1,0 +1,186 @@
+export const siteContact = {
+  email: 'support@goportals.co',
+  phone: '+91 85050 27350',
+  phoneHref: 'tel:+918505027350',
+  emailHref: 'mailto:support@goportals.co?subject=Marketplace%20growth%20enquiry',
+  whatsapp: 'https://wa.me/918505027350?text=Hi%20GoPortals%2C%20I%27d%20like%20to%20discuss%20marketplace%20growth.',
+  city: 'Surat, Gujarat, India',
+  streetAddress: 'U-58, 1st Floor, Atlanta Shopping Mall, Bhimrad-Althan Road, beside Manbhawan Sweets, Apcha Nagar',
+  address: 'U-58, 1st Floor, Atlanta Shopping Mall, Bhimrad-Althan Road, beside Manbhawan Sweets, Apcha Nagar, Surat, Gujarat, India',
+  mapHref: 'https://www.google.com/maps/place/GoPortal+Solutions/@21.1435044,72.8046616,15z',
+  mapEmbed: 'https://maps.google.com/maps?q=21.1435044,72.8046616&z=15&output=embed',
+} as const;
+
+export const socialLinks = [
+  { name: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61561741283434' },
+  { name: 'Instagram', href: 'https://www.instagram.com/goportals/' },
+  { name: 'LinkedIn', href: 'https://www.linkedin.com/company/goportals/' },
+  { name: 'X', href: 'https://x.com/Goportalsol' },
+] as const;
+
+export const founders = [
+  { name: 'Sahil Gupta', role: 'Co-founder', image: 'founder-sahil.jpg', linkedin: 'https://www.linkedin.com/in/sahil-gupta-6a2230150/', phone: '+91 85050 27350', phoneHref: 'tel:+918505027350' },
+  { name: 'Amit Kr. Taunk', role: 'Co-founder', image: 'founder-amit.jpg', linkedin: 'https://www.linkedin.com/in/amit-r-taunk-2a9bb2a2/', phone: '+91 70416 70015', phoneHref: 'tel:+917041670015' },
+] as const;
+
+export const primaryNavigation = [
+  { label: 'Home', href: '/' },
+  { label: 'About', href: '/about/' },
+  { label: 'Case studies', href: '/sale/' },
+  { label: 'Insights', href: '/blog/' },
+  { label: 'UGC', href: '/ugc/' },
+  { label: 'Contact', href: '/contact/' },
+] as const;
+
+export const services = [
+  {
+    id: 'listing', stage: 'LAUNCH', number: '01', title: 'Marketplace listing & catalogue management', shortTitle: 'Listings & catalogue',
+    summary: 'Build accurate, searchable product detail pages and move products through marketplace approval.',
+    intro: 'Your catalogue is often the first salesperson a shopper meets. We structure product information for marketplace search, clarity and conversion.',
+    image: 'challenge-visibility.jpg', imageAlt: 'A shopper comparing products while browsing a marketplace app', visualLabel: 'Search-ready catalogue, built product by product',
+    capabilityTitle: 'Better product data, ready for each platform',
+    capabilities: ['Keyword research, titles and descriptions', 'Basic and advanced listing content', 'A+ content and brand-store tasks', 'Bulk catalogue uploads and variation setup', 'Category, brand and restricted-product approvals', 'Pricing and quick-commerce catalogue mapping'],
+    steps: ['Review product data and marketplace rules', 'Research search terms and competitor listings', 'Create or improve catalogue content', 'Submit, resolve issues and verify live pages'],
+    emphasis: 'Product imagery is supplied by the brand; listing support does not include product photoshoots.',
+    href: '/listing/', theme: 'catalogue',
+  },
+  {
+    id: 'account-management', stage: 'RUN', number: '02', title: 'Marketplace account management', shortTitle: 'Account management',
+    summary: 'Keep the day-to-day work across marketplaces moving with a dedicated, category-aware team.',
+    intro: 'Marketplace growth depends on consistent operations. One team coordinates the account details that can otherwise get lost across seller consoles.',
+    image: 'challenge-operations.jpg', imageAlt: 'Orders being prepared for marketplace fulfilment', visualLabel: 'A steady operating rhythm across accounts',
+    capabilityTitle: 'The work behind a healthy marketplace account',
+    capabilities: ['Daily account and listing-health checks', 'Suppressed listing and policy issue follow-up', 'Inventory and pricing coordination', 'Promotions, coupons and marketplace events', 'Reviews, ratings and returns monitoring', 'Performance reporting and reconciliation support'],
+    steps: ['Map account priorities and operating risks', 'Set category-specific checks and owners', 'Review issues, stock, pricing and promotions', 'Share actions and performance on a regular cadence'],
+    emphasis: 'A dedicated team keeps the operational details visible and follows through on agreed actions.',
+    href: '/account-management/', theme: 'operations',
+  },
+  {
+    id: 'ads-scaling', stage: 'GROW', number: '03', title: 'Marketplace advertising & SEO', shortTitle: 'Advertising & SEO',
+    summary: 'Improve paid and organic product discovery through marketplace advertising and search optimization.',
+    intro: 'Marketplace visibility depends on both well-managed campaigns and relevant, search-ready product information.',
+    image: 'growth-ads.svg', imageAlt: 'Illustrative marketplace advertising dashboard marked sample data', visualLabel: 'Campaign illustration · sample data',
+    capabilityTitle: 'Paid campaigns and organic discovery',
+    capabilities: ['Marketplace campaign setup and management', 'Keyword research and search-term optimization', 'Bid, budget and campaign adjustments', 'Advertising audits and performance analysis', 'Marketplace SEO improvements for product listings'],
+    steps: ['Review the catalogue, campaigns and goals', 'Identify advertising and search opportunities', 'Prioritize changes to campaigns and listings', 'Monitor performance and refine the approach'],
+    emphasis: 'Illustrative visuals are labelled sample data. No live account or client advertising data is shown.',
+    href: '/ads-scaling/', theme: 'growth',
+  },
+  {
+    id: 'brand-consultation', stage: 'ADVISORY', number: '04', title: 'Brand consultation', shortTitle: 'Brand consultation',
+    summary: 'Get practical guidance on marketplace positioning, category opportunities and growth priorities.',
+    intro: 'A focused consultation helps brands make informed decisions about their marketplace direction and next steps.',
+    image: 'growth-pricing.svg', imageAlt: 'Illustrative marketplace planning dashboard marked sample data', visualLabel: 'Marketplace planning · sample data',
+    capabilityTitle: 'Advice shaped around your brand',
+    capabilities: ['Marketplace positioning and strategy', 'Category and competitor analysis', 'Assortment and catalogue opportunities', 'Marketplace entry and expansion planning'],
+    steps: ['Share the brand context and goals', 'Review the category and current marketplace presence', 'Discuss options, gaps and priorities', 'Agree practical next steps'],
+    emphasis: 'Recommendations depend on the information available and are discussed with the brand.',
+    href: '/consultation/', theme: 'advisory',
+  },
+  {
+    id: 'brand-audit', stage: 'ADVISORY', number: '05', title: 'Brand & marketplace audit', shortTitle: 'Brand audit',
+    summary: 'Review marketplace accounts, listings and advertising to identify gaps and improvement areas.',
+    intro: 'A structured audit examines the brand’s marketplace presence and highlights practical opportunities to address.',
+    image: 'growth-audit.svg', imageAlt: 'Illustrative marketplace audit dashboard marked sample data', visualLabel: 'A structured audit · sample data',
+    capabilityTitle: 'A clear review of marketplace performance',
+    capabilities: ['Marketplace account and brand review', 'Listing content and marketplace SEO gaps', 'Advertising account audit and analysis', 'Prioritized opportunities and improvement areas'],
+    steps: ['Set the audit scope and objectives', 'Review available account, catalogue and campaign information', 'Document gaps and opportunities', 'Present findings and recommended priorities'],
+    emphasis: 'Audit findings are based on the information and access made available by the brand.',
+    href: '/brand-audit/', theme: 'advisory',
+  },
+  {
+    id: 'training', stage: 'ENABLEMENT', number: '06', title: 'E-commerce training', shortTitle: 'E-commerce training',
+    summary: 'Give founders and in-house teams practical skills for running marketplace accounts with confidence.',
+    intro: 'Hands-on training helps teams understand their seller consoles, complete recurring tasks and build repeatable operating habits.',
+    image: 'mosaic-delivery.jpg', imageAlt: 'Marketplace parcels moving through delivery', visualLabel: 'Learn the workflow. Practice the operation.',
+    capabilityTitle: 'Practical skills for marketplace teams',
+    capabilities: ['Seller account and dashboard overview', 'Brand registry, listings and cataloguing', 'Pricing, deals, promotions and coupons', 'Advertising, keyword research and marketplace SEO', 'Account health, Safe-T claims and POA basics', 'Reconciliation, SOPs and daily checklists'],
+    steps: ['Set learning goals for the team', 'Review the relevant marketplace workflows', 'Practice key tasks with guided instruction', 'Leave with checklists and next steps'],
+    emphasis: 'Training is tailored to founders, existing teams and people building marketplace operations skills.',
+    href: '/training/', theme: 'learning',
+  },
+] as const;
+
+export const clients = [
+  { name: 'Wakeup India', file: 'client-wakeup.png' }, { name: 'Vensia', file: 'client-vensia.png' },
+  { name: 'Rekha Maniyar', file: 'client-rekhae-maniyar.jpg' }, { name: 'Briqre', file: 'client-briqre.png' },
+  { name: 'Troovy', file: 'client-troovy.png' }, { name: 'Aqua Libra', file: 'client-aqua-libra.jpg' },
+  { name: 'Bayla Skin', file: 'client-bayla-skin.png' }, { name: 'Dolfit', file: 'client-dolfit.png' },
+  { name: 'Wanderloom', file: 'client-wanderlooms.png' }, { name: 'Kotton Mantra', file: 'client-kottonmantra.jpg' },
+  { name: 'Tencha', file: 'client-tencha.png' }, { name: 'Marca Disati', file: 'client-marca-disati.jpg' },
+] as const;
+
+export const marketplaces = [
+  { group: 'India', deck: 'Reach every Indian shopper', platforms: [
+    { name: 'Amazon India', logo: 'market-amazon.jpg', alt: 'Amazon' },
+    { name: 'Flipkart', logo: 'market-flipkart.jpg', alt: 'Flipkart' },
+    { name: 'Myntra', logo: 'market-myntra.jpg', alt: 'Myntra' },
+    { name: 'Nykaa', logo: 'market-nykaa-fashion.jpg', alt: 'Nykaa Fashion' },
+    { name: 'Tira', logo: 'market-tira.webp', alt: 'Tira' },
+    { name: 'AJIO', logo: 'market-ajio.jpg', alt: 'AJIO' },
+    { name: 'JioMart', logo: 'market-jiomart.jpg', alt: 'JioMart' },
+  ] },
+  { group: 'Quick commerce', deck: 'Meet quick-commerce demand', platforms: [
+    { name: 'Blinkit', logo: 'market-blinkit.jpg', alt: 'Blinkit' },
+    { name: 'Zepto', logo: 'market-zepto.svg', alt: 'Zepto' },
+    { name: 'Swiggy Instamart', logo: 'market-instamart.jpg', alt: 'Instamart by Swiggy' },
+    { name: 'Flipkart Minutes', logo: 'market-flipkart.jpg', alt: 'Flipkart' },
+    { name: 'Amazon Now', logo: 'market-amazon.jpg', alt: 'Amazon' },
+  ] },
+  { group: 'Global', deck: 'US, UK, UAE and beyond', platforms: [
+    { name: 'Amazon Global', logo: 'market-amazon.jpg', alt: 'Amazon' },
+    { name: 'Walmart', logo: 'market-walmart.svg', alt: 'Walmart' },
+    { name: 'Etsy', logo: 'market-etsy.svg', alt: 'Etsy' },
+    { name: 'Noon', logo: 'market-noon.svg', alt: 'Noon' },
+    { name: 'Takealot', logo: 'market-takealot.svg', alt: 'Takealot' },
+  ] },
+] as const;
+
+export const categories = [
+  { name: 'Home & Living', brands: ['Pepperfry', 'Wakeup', 'Restofit', 'Sulfar', 'Nixy', 'Oppa Homes', 'Luvbath', 'Little Jungle'] },
+  { name: 'Fashion', brands: ['French Crown', 'Filori Studio', 'Mirraw', 'Rekha Maniyar', 'Pujia Mills', 'Ergon', 'The Tinted Story', 'Kaugalian Store'] },
+  { name: 'Beauty & Wellness', brands: ['Frizty', 'Vensia', 'Loveda', 'Dopamine', 'Malu Healthcare', 'Nirovaa', 'Skin Element', 'Karmic Beauty'] },
+  { name: 'Food & FMCG', brands: ['Karaki Origins', 'P-Mark', 'Jivraj Tea', 'Naturup', 'Troovy', 'Hydra Kombucha', 'Hunger Nuts', 'Naman'] },
+  { name: 'Electronics & More', brands: ['Jkobi', 'Briqre', 'Walta', 'Pebirds', 'Georgic', 'Wanderloom', 'Intl. Gift House', 'Eatons'] },
+] as const;
+
+export const caseStudies = [
+  {
+    name: 'Rekha Maniyar', category: 'Apparel', revenueBefore: '₹6 L', revenueAfter: '₹31.8 L', multiplier: '5.3×', growth: '+430%', duration: '7 months',
+    challenge: ['Poor stock planning in key regions', 'Other sellers mapping to listings', 'High returns and high ad cost of sales'],
+    work: ['Warehouse-wise SKU forecasting', 'Brand registry and listing protection', 'Size charts and product video in listing strategy', 'Post-sale follow-up to reduce returns', 'CPC reduction, negative keywords and spend shifted to winning products'],
+    file: 'client-rekhae-maniyar.jpg', alt: 'Rekha Maniyar brand mark', theme: 'fashion',
+  },
+  {
+    name: 'Troovy', category: 'Ketchup & sauces', revenueBefore: '₹3 L', revenueAfter: '₹13.5 L', multiplier: '4.5×', growth: '+350%', duration: '4 months',
+    challenge: ['Unstable daily sales', 'Rising CPC and falling conversion', 'Low ROAS and average order value', 'Slow delivery'],
+    work: ['Full-day campaign testing and day-parting', 'Lower CPC, wider targeting and negative keywords', 'Combos, cross-selling and Subscribe & Save', 'Stock replicated to top-selling states for faster delivery'],
+    file: 'client-troovy.png', alt: 'Troovy brand mark', theme: 'food',
+  },
+  {
+    name: 'Wakeup India', category: 'Home furniture', revenueBefore: '₹1 Cr', revenueAfter: '₹4.1 Cr', multiplier: '4.1×', growth: '+310%', duration: '3 months',
+    challenge: ['Crowded, price-led category', 'Weak customer experience', 'Broad and phrase-match ad overspend', 'Complex shipping and logistics'],
+    work: ['Clear positioning beyond price', 'Richer listings and product videos', 'Post-sale feedback to reduce avoidable returns', 'Spend shifted to high-converting products', 'Cost-effective, safer packaging'],
+    file: 'client-wakeup.png', alt: 'Wakeup India brand mark', theme: 'home',
+  },
+] as const;
+
+export const processSteps = [
+  { label: 'Day 1', title: 'Free audit call', body: 'We review your accounts, listings and advertising—or your readiness if you are new—and show where the opportunities may be.' },
+  { label: 'Week 1', title: 'Clear plan', body: 'Platforms, services, targets and a fixed scope. You know what we will do and what it costs before we start.' },
+  { label: 'First 30 days', title: 'Launch or fix', body: 'Onboarding, listings, approvals and account clean-up, with ads set to agreed targets.' },
+  { label: 'Every month', title: 'Scale & report', body: 'Regular check-ins, monthly reporting and expansion when the numbers support it.' },
+] as const;
+
+export const blogArticle = {
+  title: 'The Ultimate Guide to Grow Your eCommerce Business in 2026',
+  description: 'A practical guide to ecommerce growth, customer experience, personalization, trust, content, social media, SEO and performance.',
+  sections: [
+    { title: '1. Focus on customer experience to increase conversions', body: 'From the first visit through post-purchase support, every interaction should feel fast, simple and intuitive.', points: ['Fast-loading ecommerce experience', 'Mobile-friendly product discovery', 'Clear product navigation and search', 'Simple, secure checkout'] },
+    { title: '2. Personalization is essential for modern ecommerce', body: 'Shoppers expect relevant experiences shaped around their interests, behavior and location. Use customer insight to make product discovery more useful.', points: ['Relevant product recommendations', 'Audience-aware campaigns', 'Offers aligned to market and location'] },
+    { title: '3. Build trust with strong ecommerce branding', body: 'A clear and consistent brand helps shoppers feel confident when they buy online.', points: ['Accurate product information', 'Clear return, refund and shipping policies', 'Authentic customer feedback', 'Consistent communication across channels'] },
+    { title: '4. Use content marketing to drive organic traffic', body: 'Useful content can answer shoppers’ questions, support discovery and build authority over time.', points: ['Product guides and comparisons', 'Helpful category articles', 'Genuine customer success stories', 'Seasonal shopping guides'] },
+    { title: '5. Use social media to support discovery', body: 'Social channels can help brands introduce products, share useful information and connect with shoppers. Choose partners and channels that fit the audience and product.', points: ['Show products in relevant contexts', 'Build trust with clear, authentic information', 'Measure qualified traffic and outcomes'] },
+    { title: '6. Optimize ecommerce SEO and performance', body: 'Clear product information, useful metadata and fast pages help products become easier to discover and shop.', points: ['Keyword-aware product pages', 'Useful titles and descriptions', 'Fast, accessible mobile pages', 'Optimized images and site structure'] },
+  ],
+} as const;
