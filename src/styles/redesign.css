@@ -119,7 +119,7 @@ p { color: var(--muted); }
 .client-logo-set { flex: none; }
 .client-logo-cell { flex: 0 0 210px; min-height: 148px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 15px 22px; margin: 0; }
 .client-logo-cell img { width: min(100%, 150px); height: 82px; object-fit: contain; }
-.client-logo-cell figcaption { color: var(--ink); font-size: 12px; font-weight: 600; letter-spacing: .025em; text-align: center; white-space: nowrap; }
+.client-logo-cell figcaption { color: var(--paper); font-size: 12px; font-weight: 600; letter-spacing: .025em; text-align: center; white-space: nowrap; }
 .client-logo-window:hover .client-logo-track, .client-logo-window:focus-within .client-logo-track { animation-play-state: paused; }
 @keyframes client-logo-marquee { to { transform: translateX(-50%); } }
 .proof-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 60px; align-items: start; }
