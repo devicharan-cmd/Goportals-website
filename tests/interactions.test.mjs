@@ -41,6 +41,7 @@ test('navigation closes after a local route is chosen', async (t) => {
 
 test('service dropdowns close when another menu is opened and on Escape', async (t) => {
   const { document, window } = await page(t, '/');
+  await window.happyDOM.setWindowSize({ width: 1280, height: 800 });
   const groups = [...document.querySelectorAll('.nav-group')];
   groups[0].dispatchEvent(new window.Event('pointerenter'));
   assert.equal(groups[0].open, true);
@@ -53,7 +54,7 @@ test('contact form confirms locally, clears fields and does not claim delivery',
   const form = document.querySelector('[data-contact-form]');
   form.querySelector('[name="name"]').value = 'Test Brand';
   form.querySelector('[name="email"]').value = 'brand@example.com';
-  form.querySelector('[name="service"]').value = 'Marketplace onboarding';
+  form.querySelector('[name="service"]').value = 'Marketplace listing and catalogue management';
   form.querySelector('[name="message"]').value = 'We are preparing to sell on marketplaces.';
   form.dispatchEvent(new window.Event('submit', { bubbles: true, cancelable: true }));
   assert.match(document.querySelector('#form-status').textContent, /not sent or stored/);

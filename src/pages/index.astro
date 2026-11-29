@@ -1,33 +1,34 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHeading from '../components/sites/goportals/SectionHeading.astro';
-import Marketplaces from '../components/sites/goportals/Marketplaces.astro';
+import MarketplaceServices from '../components/sites/goportals/MarketplaceServices.astro';
 import CaseStudyCard from '../components/sites/goportals/CaseStudyCard.astro';
 import FounderProfiles from '../components/sites/goportals/FounderProfiles.astro';
-import { blogArticle, caseStudies, categories, clients, processSteps, services } from '../data/website';
+import { blogArticle, caseStudies, categories, clients, processSteps } from '../data/website';
 
 const description = 'GoPortals helps brands launch, manage and scale marketplace sales across 17 e-commerce and quick-commerce platforms in India and selected global markets.';
-const serviceGroups = [
-  { name: 'LAUNCH', explanation: 'Prepare product listings and catalogues for marketplace selling.', ids: ['listing'] },
-  { name: 'RUN', explanation: 'Keep the day-to-day account work moving.', ids: ['account-management'] },
-  { name: 'GROW', explanation: 'Improve paid and organic marketplace performance.', ids: ['ads-scaling'] },
-  { name: 'ADVISE & ENABLE', explanation: 'Find opportunities, address gaps and build team capability.', ids: ['brand-consultation', 'brand-audit', 'training'] },
-];
 ---
 <BaseLayout title="E-commerce Marketing Agency for Marketplace Growth" description={description} canonicalPath="/">
   <section class="home-hero">
     <div class="page-container home-hero-grid">
       <div class="home-hero-copy">
-        <p class="eyebrow"><span class="eyebrow-dot"></span> E-COMMERCE MARKETING AGENCY</p>
-        <h1><span class="hero-title-base">Expand your business with</span> <span class="hero-title-commerce">e-commerce and quick-commerce</span> <span class="hero-title-highlight">marketplace marketing.</span></h1>
-        <p class="hero-subtitle">We help brands grow on <strong>17+ e-commerce and quick-commerce marketplaces</strong> through listing and catalogue management, account operations, and advertising campaigns across India and global markets.</p>
-        <div class="hero-actions"><a class="button button-arrow" href="/contact/">Get a free audit <span class="button-icon" aria-hidden="true">→</span></a></div>
+        <p class="eyebrow">E-commerce &amp; quick-commerce growth partner</p>
+        <h1><span class="hero-title-base">Grow your <span class="hero-business-on">business on</span> <span class="hero-title-commerce">Top</span></span> <span class="hero-title-commerce">E-commerce</span> <span class="hero-title-highlight">Marketplaces.</span></h1>
+        <p class="hero-subtitle">We launch, run and scale brands on <strong>17+ e-commerce and quick-commerce marketplaces</strong> through listing and catalogue management, account operations, and advertising campaigns across India, the US, UK and UAE.</p>
+        <div class="hero-metric-pills" aria-label="GoPortals results">
+          <span class="hero-metric-pill hero-metric-pill-highlight">150+ brands</span>
+          <span class="hero-metric-pill">₹55 Cr+ monthly sales managed</span>
+          <span class="hero-metric-pill">Up to +430% revenue growth</span>
+        </div>
+        <div class="hero-actions"><a class="button button-arrow" href="/contact/"><span class="eyebrow-dot hero-audit-dot" aria-hidden="true"></span>Get a free audit <span class="button-icon" aria-hidden="true">→</span></a></div>
       </div>
       <div class="hero-visual">
-        <img class="hero-artwork" src="/sites/goportals/hero-marketplace-scene.png" alt="Marketplace dashboard on a laptop showing sales analytics and product listings, alongside a shopping basket, parcels, and marketplace logos." width="1451" height="1084" fetchpriority="high" />
+        <img class="hero-artwork" src="/sites/goportals/hero-marketplace-scene.webp" alt="Marketplace dashboard on a laptop showing sales analytics and product listings, alongside a shopping basket, parcels, and marketplace logos." width="1451" height="1084" fetchpriority="high" />
       </div>
     </div>
   </section>
+
+  <MarketplaceServices />
 
   <section class="client-proof section-paper" aria-labelledby="client-title">
     <div class="page-container section-stack"><div class="client-proof-intro"><p class="eyebrow">Brands across categories.</p><h2 id="client-title">OUR VALUABLE CLIENTS</h2></div>
@@ -52,15 +53,6 @@ const serviceGroups = [
       </div>
     </div>
   </section>
-
-  <section class="content-section section-paper" id="services">
-    <div class="page-container section-stack">
-      <div class="section-heading-row"><SectionHeading eyebrow="ONE GROWTH TEAM" title="Six services. One connected way to grow." /><a class="text-link" href="/services/">Explore all services <span aria-hidden="true">→</span></a></div>
-      <div class="service-groups">{serviceGroups.map((group) => <section class="service-group"><header><p class="eyebrow">{group.name}</p><h3>{group.explanation}</h3></header><div>{services.filter((service) => group.ids.includes(service.id)).map((service) => <a class="service-row" href={service.href}><span>{service.number}</span><strong>{service.title}</strong><p>{service.summary}</p><span class="service-arrow" aria-hidden="true">↗</span></a>)}</div></section>)}</div>
-    </div>
-  </section>
-
-  <Marketplaces />
 
   <section class="content-section section-white" id="results">
     <div class="page-container section-stack"><div class="section-heading-row"><SectionHeading eyebrow="CASE STUDIES" title="The numbers have a story behind them." /><a class="text-link" href="/sale/">Read all case studies <span aria-hidden="true">→</span></a></div>

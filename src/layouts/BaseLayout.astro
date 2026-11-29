@@ -70,10 +70,11 @@ const structuredData = {
     <title>{fullTitle}</title>
   </head>
   <body id="top">
-    <a class="skip-link" href="#main-content">Skip to content</a>
     <Header />
-    <main id="main-content"><slot /></main>
-    <Footer />
+    <div class="page-scroll" id="page-scroll" tabindex="0" aria-label="Page content">
+      <main id="main-content"><slot /></main>
+      <Footer />
+    </div>
     <FloatingWhatsApp />
     <FloatingBackToTop />
     <script>

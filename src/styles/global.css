@@ -68,8 +68,6 @@ img { height: auto; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 3px solid var(--teal); outline-offset: 5px; }
 .sr-only, .mobile-challenge-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.skip-link { position: fixed; left: 20px; top: -100px; z-index: 1000; padding: 15px 25px; background: var(--green); border: 1px solid var(--ink); }
-.skip-link:focus { top: 10px; }
 .section-shell { padding-inline: var(--gutter); }
 .page-container { width: 100%; max-width: var(--content-width); margin-inline: auto; }
 .page-section { position: relative; margin-top: 90px; padding-block: 50px; }

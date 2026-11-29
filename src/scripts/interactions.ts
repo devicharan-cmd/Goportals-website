@@ -6,7 +6,7 @@ export function initInteractions(doc: Document, win: Pick<Window, 'matchMedia' |
     cleanups.push(() => target.removeEventListener(type, handler));
   };
 
-  const mobile = win.matchMedia('(max-width: 767px)');
+  const mobile = win.matchMedia('(max-width: 1100px)');
   const header = doc.querySelector<HTMLElement>('.site-header');
   const navigation = doc.querySelector<HTMLElement>('#main-navigation');
   const menuToggle = doc.querySelector<HTMLButtonElement>('.menu-toggle');
@@ -73,15 +73,21 @@ export function initInteractions(doc: Document, win: Pick<Window, 'matchMedia' |
   listen(mobile, 'change', () => setMenu(false));
 
   const backToTop = doc.querySelector<HTMLAnchorElement>('.floating-back-to-top');
+  const pageScroll = doc.querySelector<HTMLElement>('#page-scroll');
   if (backToTop) {
     const updateBackToTop = () => {
-      const visible = win.scrollY > 320;
+      const visible = (pageScroll?.scrollTop ?? win.scrollY) > 320;
       backToTop.classList.toggle('is-visible', visible);
       backToTop.setAttribute('aria-hidden', String(!visible));
       backToTop.tabIndex = visible ? 0 : -1;
     };
-    win.addEventListener('scroll', updateBackToTop, { passive: true });
-    cleanups.push(() => win.removeEventListener('scroll', updateBackToTop));
+    if (pageScroll) {
+      pageScroll.addEventListener('scroll', updateBackToTop, { passive: true });
+      cleanups.push(() => pageScroll.removeEventListener('scroll', updateBackToTop));
+    } else {
+      win.addEventListener('scroll', updateBackToTop, { passive: true });
+      cleanups.push(() => win.removeEventListener('scroll', updateBackToTop));
+    }
     updateBackToTop();
   }
 

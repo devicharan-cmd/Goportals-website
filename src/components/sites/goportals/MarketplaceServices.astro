@@ -1,0 +1,108 @@
+---
+const marketplaces = [
+  { id: 'amazon', name: 'Amazon', logo: 'marketplace-amazon.png', markets: 'India · US · UK & EU · UAE', countries: ['India', 'US', 'UK & EU', 'UAE'], description: 'Listings, catalogue operations, account health and advertising across Amazon India, the US, UK, Europe and UAE.', points: ['Sponsored Products, Brands and Display', 'Listing SEO, copywriting and A+ content', 'Brand Store, catalogue and account health', 'Inventory, pricing and monthly reporting'] },
+  { id: 'flipkart', name: 'Flipkart', logo: 'marketplace-flipkart.png', markets: 'India', countries: ['India'], description: 'Marketplace operations designed to improve discoverability, conversion and account consistency on Flipkart.', points: ['Listing setup and catalogue optimisation', 'Ads, offers and campaign management', 'Account health and issue resolution', 'Performance reporting and reviews'] },
+  { id: 'meesho', name: 'Meesho', logo: 'marketplace-meesho.png', markets: 'India', countries: ['India'], description: 'Catalogues, pricing and marketplace operations for growth-focused Meesho sellers.', points: ['Catalogue creation and product mapping', 'Search-ready listing copy', 'Offer, pricing and inventory coordination', 'Account health and reporting'] },
+  { id: 'myntra', name: 'Myntra', logo: 'marketplace-myntra.png', markets: 'India', countries: ['India'], description: 'Fashion marketplace support from catalogue readiness through account operations and growth planning.', points: ['Fashion catalogue and attribute support', 'Listing content and image coordination', 'Account operations and health checks', 'Marketplace performance reporting'] },
+  { id: 'blinkit', name: 'Blinkit', logo: 'marketplace-blinkit.png', markets: 'India · Quick commerce', countries: ['India'], description: 'Quick-commerce catalogue, availability and account operations for Blinkit brands.', points: ['Quick-commerce catalogue mapping', 'Product availability and inventory checks', 'Offer and visibility coordination', 'Account operations and reporting'] },
+  { id: 'zepto', name: 'Zepto', logo: 'marketplace-zepto.png', markets: 'India · Quick commerce', countries: ['India'], description: 'Day-to-day Zepto marketplace support built around catalogue quality and rapid operations.', points: ['Catalogue and assortment setup', 'Inventory and pricing coordination', 'Search and visibility improvements', 'Regular marketplace reporting'] },
+  { id: 'instamart', name: 'Swiggy Instamart', logo: 'marketplace-instamart.png', markets: 'India · Quick commerce', countries: ['India'], description: 'Fast-moving assortment and catalogue operations for Swiggy Instamart.', points: ['Assortment and catalogue management', 'Product information and approval support', 'Availability and operational checks', 'Performance review and reporting'] },
+  { id: 'walmart', name: 'Walmart', logo: 'marketplace-walmart.png', markets: 'US', countries: ['US'], description: 'Marketplace management for brands building a dependable Walmart presence in the US.', points: ['US marketplace listing management', 'Catalogue quality and content improvement', 'Advertising and account operations', 'Reporting against clear targets'] },
+  { id: 'etsy', name: 'Etsy', logo: 'marketplace-etsy.png', markets: 'US · UK & EU', countries: ['US', 'UK & EU'], description: 'Store and listing support for brands selling design-led products through Etsy.', points: ['Shop setup and listing optimisation', 'Keyword-led product copy', 'Store presentation and merchandising', 'Ongoing account support'] },
+  { id: 'noon', name: 'Noon', logo: 'marketplace-noon.png', markets: 'UAE', countries: ['UAE'], description: 'Marketplace listing, account and growth support for Noon sellers in the UAE.', points: ['Marketplace onboarding support', 'English and Arabic listing coordination', 'Catalogue and account health', 'Advertising and performance reporting'] },
+  { id: 'flipkart-minutes', name: 'Flipkart Minutes', logo: 'marketplace-flipkart-minutes.png', markets: 'India · Quick commerce', countries: ['India'], description: 'Quick-commerce support for brands building visibility through Flipkart Minutes.', points: ['Quick-commerce catalogue mapping', 'Availability and pricing coordination', 'Operational issue follow-up', 'Marketplace reporting'] },
+  { id: 'ajio', name: 'AJIO', logo: 'marketplace-ajio.png', markets: 'India', countries: ['India'], description: 'Fashion and lifestyle marketplace operations tailored for AJIO catalogues and accounts.', points: ['Catalogue and attribute readiness', 'Listing quality and approval support', 'Account operations and issue handling', 'Performance reviews'] },
+  { id: 'nykaa', name: 'Nykaa', logo: 'marketplace-nykaa.png', markets: 'India', countries: ['India'], description: 'Beauty marketplace growth support for product discovery, content and account operations.', points: ['Beauty catalogue and content support', 'Search and listing optimisation', 'Account health and campaigns', 'Monthly reporting'] },
+  { id: 'jiomart', name: 'JioMart', logo: 'marketplace-jiomart.png', markets: 'India', countries: ['India'], description: 'Marketplace operations and catalogue support for JioMart brands.', points: ['Catalogue setup and product mapping', 'Pricing and inventory coordination', 'Listing quality improvements', 'Account support and reporting'] },
+] as const;
+
+const services = [
+  { title: 'Onboarding', body: 'Open and verify seller accounts.', icon: 'service-onboarding.svg', href: '/contact/' },
+  { title: 'Listing, setup & approvals', body: 'Get your products live faster.', icon: 'service-audit.svg', href: '/listing/' },
+  { title: 'Account management', body: 'Optimise and grow your account.', icon: 'service-account.svg', href: '/account-management/' },
+  { title: 'Ads & scaling', body: 'Maximise your advertising ROI.', icon: 'service-ads.svg', href: '/ads-scaling/' },
+  { title: 'Custom, on-demand', body: 'Tailored support for your needs.', icon: 'service-training.svg', href: '/contact/' },
+  { title: 'Consultation', body: 'Expert guidance from our team.', icon: 'service-consultation.svg', href: '/consultation/' },
+] as const;
+---
+
+<section class="marketplace-services" aria-labelledby="marketplace-services-title">
+  <div class="page-container marketplace-services-inner">
+    <div class="marketplace-workspace">
+      <div class="marketplace-picker">
+        <p class="eyebrow">MARKETPLACES WE RUN</p>
+        <h2 id="marketplace-services-title">Powering brands across top marketplaces</h2>
+        <p class="marketplace-intro">From India to global markets, we manage your presence across leading e-commerce and quick-commerce platforms.</p>
+        <div class="marketplace-logo-grid" role="tablist" aria-label="Marketplace details">
+          {marketplaces.map((marketplace, index) => (
+            <button
+              class:list={['marketplace-logo-card', { 'is-selected': index === 0 }]}
+              type="button"
+              role="tab"
+              aria-selected={index === 0 ? 'true' : 'false'}
+              aria-controls={`marketplace-panel-${marketplace.id}`}
+              id={`marketplace-tab-${marketplace.id}`}
+              data-marketplace-tab={marketplace.id}
+            >
+              <img src={`/sites/goportals/${marketplace.logo}`} alt={marketplace.name} width="180" height="70" loading={index === 0 ? 'eager' : 'lazy'} />
+              <span>{marketplace.markets}</span>
+              <b aria-hidden="true">→</b>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="marketplace-detail-stack">
+        {marketplaces.map((marketplace, index) => (
+          <article
+            class="marketplace-detail"
+            id={`marketplace-panel-${marketplace.id}`}
+            role="tabpanel"
+            aria-labelledby={`marketplace-tab-${marketplace.id}`}
+            hidden={index !== 0}
+            data-marketplace-panel={marketplace.id}
+          >
+            <p class="marketplace-detail-label">MARKETPLACE</p>
+            <div class="marketplace-detail-logo"><img src={`/sites/goportals/${marketplace.logo}`} alt={marketplace.name} width="210" height="86" /></div>
+            <div class:list={['marketplace-country-list', { 'marketplace-country-list--multiple': marketplace.countries.length > 1 }]} aria-label={`${marketplace.name} markets`}>{marketplace.countries.map((country) => <span>{country}</span>)}</div>
+            <p class="marketplace-detail-description">{marketplace.description}</p>
+            <ul>{marketplace.points.map((point) => <li>{point}</li>)}</ul>
+            <div class="marketplace-detail-actions"><a class="button button-lime" href="/services/">View full details <span aria-hidden="true">→</span></a><a class="marketplace-audit-link" href="/contact/">Free audit</a></div>
+          </article>
+        ))}
+      </div>
+    </div>
+
+    <div class="service-offer" aria-labelledby="service-offer-title">
+      <div class="service-offer-copy">
+        <p class="eyebrow">OUR SERVICES</p>
+        <h2 id="service-offer-title">6 services — take one, or the full stack</h2>
+        <p>From launch to scale, our connected team helps you grow across marketplaces.</p>
+        <a class="button button-arrow" href="/services/">Explore all services <span class="button-icon" aria-hidden="true">→</span></a>
+      </div>
+      <div class="service-offer-grid">
+        {services.map((service) => <a class="service-offer-card" href={service.href}><img src={`/sites/goportals/${service.icon}`} alt="" width="46" height="46" loading="lazy" /><h3>{service.title}</h3><p>{service.body}</p><span aria-hidden="true">→</span></a>)}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const section = document.querySelector('.marketplace-services');
+  if (section) {
+    const tabs = Array.from(section.querySelectorAll<HTMLButtonElement>('[data-marketplace-tab]'));
+    const panels = Array.from(section.querySelectorAll<HTMLElement>('[data-marketplace-panel]'));
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const selectedId = tab.dataset.marketplaceTab;
+        tabs.forEach((item) => {
+          const selected = item === tab;
+          item.classList.toggle('is-selected', selected);
+          item.setAttribute('aria-selected', String(selected));
+        });
+        panels.forEach((panel) => { panel.hidden = panel.dataset.marketplacePanel !== selectedId; });
+      });
+    });
+  }
+</script>

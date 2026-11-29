@@ -27,7 +27,6 @@ const path = Astro.url.pathname;
         {primaryNavigation.filter((item) => !['Home', 'About'].includes(item.label)).map((item) => (
           <li><a class="nav-link" href={item.href} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a></li>
         ))}
-        <li class="nav-contact-mobile"><a class="nav-link" href="/contact/">Contact</a></li>
       </ul>
     </nav>
     <div class="header-contact"><Button href="/contact/" arrow={false} small>Talk to our team</Button></div>
