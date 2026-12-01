@@ -19,7 +19,7 @@ This workspace uses **Astro 7** with static output. Use Astro conventions; there
 - `src/components/sites/goportals/` — page sections and shared UI
 - `src/data/website.ts` — current multi-page content and verified company facts
 - `src/data/goportals.ts` — retained legacy single-page content; do not use for new copy or current metrics
-- `src/styles/global.css` and `src/styles/redesign.css` — shared visual system and GoPortals design layer
+- `src/styles/global.css` — shared visual system and GoPortals design layer
 - `src/scripts/interactions.ts` — DOM enhancements
 - `public/sites/goportals/` — GoPortals logos and founder photos (from goportals.co), Unsplash photos, authored icons/patterns, fonts
 - `docs/research/goportals/` — content brief, asset manifest, verification notes

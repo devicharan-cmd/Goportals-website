@@ -1,6 +1,6 @@
 {
   "source": "https://goportals.co/",
-  "inspected": "2026-11-17",
+  "inspected": "2026-11-30",
   "assets": [
     {
       "source": "https://images.pexels.com/photos/7289723/pexels-photo-7289723.jpeg?auto=compress&cs=tinysrgb&w=1400",
@@ -353,6 +353,373 @@
       "bytes": 16448,
       "type": "font/woff2",
       "sha256": "10f4e710cb20ecf284c262f0f4f7a9726157e7e4f90d6ef7d40bbed6240c7fca"
+    },
+    {
+      "source": "https://naturuphydration.com/cdn/shop/files/naturup_logo_RGB1_2.png?v=1790572682&width=600",
+      "page": "https://naturuphydration.com/",
+      "license": "Brand logo from the brand website; used to identify the client.",
+      "local": "/sites/goportals/client-naturup.png",
+      "bytes": 22708,
+      "type": "image/png",
+      "sha256": "b9e2bd068b80d78e4b2f9dd4ee5dacd83165212d5fce28d59e235492b49a5b81"
+    },
+    {
+      "source": "https://cdn.shopify.com/s/files/1/0094/6326/7379/files/REG_FRENCH_CROWN_LOGO_1.png?height=628&pad_color=ffffff&v=1592567142&width=1200",
+      "page": "https://frenchcrown.in/",
+      "license": "Brand logo from the brand website; used to identify the client.",
+      "local": "/sites/goportals/client-french-crown.png",
+      "bytes": 84720,
+      "type": "image/png",
+      "sha256": "7faaa02db07cee75656c3cbcb77ccffde0abb69348b9fee28e11e8456a1094f4"
+    },
+    {
+      "source": "https://maluhealthcare.com/cdn/shop/files/Malu-Healthcare_Logo-1.png?v=1786122432&width=600",
+      "page": "https://maluhealthcare.com/",
+      "license": "Brand logo from the brand website; used to identify the client.",
+      "local": "/sites/goportals/client-malu.png",
+      "bytes": 92199,
+      "type": "image/png",
+      "sha256": "7a7433bce726544375fd8e15b5465ac09d98d968fbd006777dabd8a6ccfb9f13"
+    },
+    {
+      "source": "https://www.jivraj9tea.com/cdn/shop/files/JIVRAJ9-TEA-GROUP-LOGO_1_160x@2x.png?v=1767769976",
+      "page": "https://www.jivraj9tea.com/",
+      "license": "Brand logo from the brand website; used to identify the client.",
+      "local": "/sites/goportals/client-jivraj9.png",
+      "bytes": 19300,
+      "type": "image/png",
+      "sha256": "de1456f25c87f92f777ec70c99e4f6457b3fb5591499a52fa0aeb6ce711c1052"
+    },
+    {
+      "source": "https://friztyretail.com/cdn/shop/files/footer-logo.svg?v=1743876570",
+      "page": "https://friztyretail.com/",
+      "license": "Brand logo from the brand website; used to identify the client.",
+      "local": "/sites/goportals/client-frizty.svg",
+      "bytes": 4016,
+      "type": "image/svg+xml",
+      "sha256": "57535a131b8090b898ced4d7bdd3bb67160d91dd3e035e05186bc34f727482bf"
+    },
+    {
+      "source": "https://www.waltaelite.in/cdn/shop/files/LOGOfinl.png?v=1724860019&width=600",
+      "page": "https://www.waltaelite.in/",
+      "license": "Brand logo from the brand website; used to identify the client.",
+      "local": "/sites/goportals/client-walta-elite.png",
+      "bytes": 4410,
+      "type": "image/png",
+      "sha256": "570c59b439897721e6ec363eabdd71abbba785c0d16851768dd4d317c18a86e9"
+    },
+    {
+      "source": "https://www.filori.studio/cdn/shop/files/Filori_Logo.png?v=1707056777&width=600",
+      "page": "https://www.filori.studio/",
+      "license": "Brand logo from the brand website; used to identify the client.",
+      "local": "/sites/goportals/client-filori.png",
+      "bytes": 55223,
+      "type": "image/png",
+      "sha256": "6f960226ff64014d3efbae3c72c8a5e5951b947164763f74886c7c5f8b1fe006"
+    },
+    {
+      "source": "https://ii1.pepperfry.com/assets/desktop_header_logo_110826.svg",
+      "page": "https://www.pepperfry.com/",
+      "license": "Brand logo sourced from its official site for client identification; optimized WebP derivative.",
+      "local": "/sites/goportals/client-pepperfry.webp",
+      "bytes": 8764,
+      "type": "image/webp",
+      "sha256": "e1519743517ee7005fa1c4422acc134b5be10720de036b6aa84b271b2d2da197",
+      "derivedFrom": "https://ii1.pepperfry.com/assets/desktop_header_logo_110826.svg"
+    },
+    {
+      "source": "User-provided current Wakeup India logo attachment",
+      "page": "Provided in conversation",
+      "license": "User-provided brand logo; optimized WebP derivative.",
+      "local": "/sites/goportals/client-wakeup.webp",
+      "bytes": 8262,
+      "type": "image/webp",
+      "sha256": "923c53b1b5edfb9dfdcf5f8c63615a26c3b43200dc759772543d97130816bd0e",
+      "derivedFrom": "User-provided attachment: codex-clipboard-2ed41746-d5cc-4fdc-bd02-e4293a9bb78a.png",
+      "width": 300,
+      "height": 144
+    },
+    {
+      "source": "https://cdn.shopify.com/s/files/1/0094/6326/7379/files/REG_FRENCH_CROWN_LOGO_1.png?height=628&pad_color=ffffff&v=1592567142&width=1200",
+      "page": "https://frenchcrown.in/",
+      "license": "Brand logo sourced from its official site for client identification; optimized WebP derivative.",
+      "local": "/sites/goportals/client-french-crown.webp",
+      "bytes": 4538,
+      "type": "image/webp",
+      "sha256": "71522f8bf19de12756931cdeeb4cf1fd83cd5995d9ec8cd478e4d998f5984b7d",
+      "derivedFrom": "/sites/goportals/client-french-crown.png"
+    },
+    {
+      "source": "https://friztyretail.com/cdn/shop/files/footer-logo.svg?v=1743876570",
+      "page": "https://friztyretail.com/",
+      "license": "Brand logo sourced from its official site for client identification; optimized WebP derivative.",
+      "local": "/sites/goportals/client-frizty.webp",
+      "bytes": 5370,
+      "type": "image/webp",
+      "sha256": "a2eaf4bda3317d7e304acd7a20728828c7d85ef77cf5ef6ba9f2c8b7a4c18d58",
+      "derivedFrom": "/sites/goportals/client-frizty.svg"
+    },
+    {
+      "source": "https://goportals.co/wp-content/uploads/2024/07/vensia-logo-1024x228-1.png",
+      "page": "https://goportals.co",
+      "license": "Brand logo sourced from its official site for client identification; optimized WebP derivative.",
+      "local": "/sites/goportals/client-vensia.webp",
+      "bytes": 8868,
+      "type": "image/webp",
+      "sha256": "e05a0dcae4daf3fba2af137afaceb83b05ff785dd230a98b941b6aa84f270caf",
+      "derivedFrom": "/sites/goportals/client-vensia.png"
+    },
+    {
+      "source": "https://www.jivraj9tea.com/cdn/shop/files/JIVRAJ9-TEA-GROUP-LOGO_1_160x@2x.png?v=1767769976",
+      "page": "https://www.jivraj9tea.com/",
+      "license": "Brand logo sourced from its official site for client identification; optimized WebP derivative.",
+      "local": "/sites/goportals/client-jivraj9.webp",
+      "bytes": 15658,
+      "type": "image/webp",
+      "sha256": "7525f873999328b5981bc297355b4ef6f110cfbfcfad389dd9dd290617441631",
+      "derivedFrom": "/sites/goportals/client-jivraj9.png"
+    },
+    {
+      "source": "https://naturuphydration.com/cdn/shop/files/naturup_logo_RGB1_2.png?v=1790572682&width=600",
+      "page": "https://naturuphydration.com/",
+      "license": "Brand logo sourced from its official site for client identification; optimized WebP derivative.",
+      "local": "/sites/goportals/client-naturup.webp",
+      "bytes": 13000,
+      "type": "image/webp",
+      "sha256": "8a0bfd15da48923d7efda1a461294d8dc8a93064631bc61784975b6d5de73949",
+      "derivedFrom": "/sites/goportals/client-naturup.png"
+    },
+    {
+      "source": "https://troovyfoods.com/cdn/shop/files/2TROOVY_LOGO_200x.png?v=1740123596",
+      "page": "https://troovyfoods.com/",
+      "license": "Current brand logo from the official website; optimized WebP derivative.",
+      "local": "/sites/goportals/client-troovy.webp",
+      "bytes": 20400,
+      "type": "image/webp",
+      "sha256": "7daa2e181282307c59f2130bff17c4d72d608a5973d51b178709c4fd671175b9",
+      "derivedFrom": "https://troovyfoods.com/cdn/shop/files/2TROOVY_LOGO_200x.png?v=1740123596"
+    },
+    {
+      "source": "https://www.hydrakombucha.com/cdn/shop/files/hydra_kombucha_4.svg?v=1725020759&width=600",
+      "page": "https://www.hydrakombucha.com/",
+      "license": "Brand logo sourced from its official site for client identification; optimized WebP derivative.",
+      "local": "/sites/goportals/client-hydra-kombucha.webp",
+      "bytes": 11238,
+      "type": "image/webp",
+      "sha256": "47e1614ecc589f6cca22acfe3d2632a7c768d4fe474b0b1d2a811bd993e1d140",
+      "derivedFrom": "https://www.hydrakombucha.com/cdn/shop/files/hydra_kombucha_4.svg?v=1725020759&width=600"
+    },
+    {
+      "source": "https://goportals.co/wp-content/uploads/2024/06/Briqre-1024x365.png",
+      "page": "https://goportals.co",
+      "license": "Brand logo sourced from its official site for client identification; optimized WebP derivative.",
+      "local": "/sites/goportals/client-briqre.webp",
+      "bytes": 2766,
+      "type": "image/webp",
+      "sha256": "c6f143bde3212b8f13e4f63f70b9ab25267b0d5f0d6c706e03408ba64180e67d",
+      "derivedFrom": "/sites/goportals/client-briqre.png"
+    },
+    {
+      "source": "https://www.bioadaptis.in/wp-content/uploads/2023/12/georgic-logo-o.svg",
+      "page": "https://www.bioadaptis.in/",
+      "license": "Brand logo sourced from its official site for client identification; optimized WebP derivative.",
+      "local": "/sites/goportals/client-georgic.webp",
+      "bytes": 14528,
+      "type": "image/webp",
+      "sha256": "f030bd6660817d798c90b4ec4e0c0749860507a4e2cf2105e543112300a41314",
+      "derivedFrom": "https://www.bioadaptis.in/wp-content/uploads/2023/12/georgic-logo-o.svg"
+    },
+    {
+      "source": "https://opaahomes.in/wp-content/uploads/2024/07/logo.svg",
+      "page": "https://opaahomes.in/",
+      "license": "Brand logo sourced from its official site for client identification; optimized WebP derivative.",
+      "local": "/sites/goportals/client-opaa-homes.webp",
+      "bytes": 4850,
+      "type": "image/webp",
+      "sha256": "64a99ba396ad5033f105fc67ab730a07e375b51c714f8c58b1dc6bcf44aa5e5c",
+      "derivedFrom": "https://opaahomes.in/wp-content/uploads/2024/07/logo.svg"
+    },
+    {
+      "source": "https://goportals.co/wp-content/uploads/2024/06/dolfit.png",
+      "page": "https://goportals.co",
+      "license": "Brand logo sourced from its official site for client identification; optimized WebP derivative.",
+      "local": "/sites/goportals/client-dolfit.webp",
+      "bytes": 7096,
+      "type": "image/webp",
+      "sha256": "0660a4b2e4110e8e515ec39db9027d58749fed02eab4c4d7f49017131692949d",
+      "derivedFrom": "/sites/goportals/client-dolfit.png"
+    },
+    {
+      "source": "https://goportals.co/wp-content/uploads/2024/06/wanderlooms.png",
+      "page": "https://goportals.co",
+      "license": "Brand logo sourced from its official site for client identification; optimized WebP derivative.",
+      "local": "/sites/goportals/client-wanderlooms.webp",
+      "bytes": 7122,
+      "type": "image/webp",
+      "sha256": "3fb026c7278ba466249045bfe09baf3ddbc23d1ec5b31d965a4035e553179dc3",
+      "derivedFrom": "/sites/goportals/client-wanderlooms.png"
+    },
+    {
+      "source": "https://goportals.co/wp-content/uploads/2024/06/1-30-1024x275.jpeg",
+      "page": "https://goportals.co",
+      "license": "Brand logo sourced from its official site for client identification; optimized WebP derivative.",
+      "local": "/sites/goportals/client-rekhae-maniyar.webp",
+      "bytes": 5032,
+      "type": "image/webp",
+      "sha256": "8ee9f389d6d338e908ac80fc841e80fd113371c97addce0ed88ac45dc8a601c9",
+      "derivedFrom": "/sites/goportals/client-rekhae-maniyar.jpg"
+    },
+    {
+      "source": "https://thetintedstory.com/cdn/shop/files/The-Tinted-Story-_text_logo_867ee5f2-35d8-4d0a-a740-9cc73ca8408a.png?v=1673594802&width=500",
+      "page": "https://thetintedstory.com/",
+      "license": "Brand logo sourced from its official site for client identification; optimized WebP derivative.",
+      "local": "/sites/goportals/client-tinted-story.webp",
+      "bytes": 8660,
+      "type": "image/webp",
+      "sha256": "dc72e07846870c69aec0cfba90f780ad098bb5b86c32d26626e88cd54e86a752",
+      "derivedFrom": "https://thetintedstory.com/cdn/shop/files/The-Tinted-Story-_text_logo_867ee5f2-35d8-4d0a-a740-9cc73ca8408a.png?v=1673594802&width=500"
+    },
+    {
+      "source": "https://skinelements.com/cdn/shop/files/Logo_SE_1_410x.png?v=1745400439",
+      "page": "https://skinelements.com/",
+      "license": "Brand logo sourced from its official site for client identification; optimized WebP derivative.",
+      "local": "/sites/goportals/client-skin-elements.webp",
+      "bytes": 20636,
+      "type": "image/webp",
+      "sha256": "0f524f160fc0a3d6f227c1a614380321759a84c92d281c3499569766a3e618fa",
+      "derivedFrom": "https://skinelements.com/cdn/shop/files/Logo_SE_1_410x.png?v=1745400439"
+    },
+    {
+      "source": "https://authenticbiotics.com/cdn/shop/files/Screenshot_2023-12-05_191031.png?v=1701774704&width=1200",
+      "page": "https://authenticbiotics.com/",
+      "license": "Brand logo sourced from its official site for client identification; optimized WebP derivative.",
+      "local": "/sites/goportals/client-authentic-biotics.webp",
+      "bytes": 12758,
+      "type": "image/webp",
+      "sha256": "57685f1ee23a3466dd0a97b4d94c2c0f2994e861b77af30e164c9808dbc4ba72",
+      "derivedFrom": "https://authenticbiotics.com/cdn/shop/files/Screenshot_2023-12-05_191031.png?v=1701774704&width=1200"
+    },
+    {
+      "source": "https://pebirds.com/cdn/shop/files/pebirds_logo.png?v=1783495147&width=600",
+      "page": "https://pebirds.com/",
+      "license": "Brand logo sourced from its official site for client identification; optimized WebP derivative.",
+      "local": "/sites/goportals/client-pe-birds.webp",
+      "bytes": 18464,
+      "type": "image/webp",
+      "sha256": "890d01dd300b8ae62d4222edc0861bde8c6c474feb6339767263937e05c794a6",
+      "derivedFrom": "https://pebirds.com/cdn/shop/files/pebirds_logo.png?v=1783495147&width=600"
+    },
+    {
+      "source": "https://karakiorigins.com/cdn/shop/files/Vector_1.svg?v=1753876026&width=600",
+      "page": "https://karakiorigins.com/",
+      "license": "Brand logo sourced from its official site for client identification; optimized WebP derivative.",
+      "local": "/sites/goportals/client-karaki-origins.webp",
+      "bytes": 8524,
+      "type": "image/webp",
+      "sha256": "0545af9cafcb52c650e083ead6b5075a45cd4b91df82d3e62d95c6b092a16a61",
+      "derivedFrom": "https://karakiorigins.com/cdn/shop/files/Vector_1.svg?v=1753876026&width=600"
+    },
+    {
+      "source": "https://goportals.co/wp-content/uploads/2024/06/Bayla-Skin-1024x381.png",
+      "page": "https://goportals.co",
+      "license": "Brand logo sourced from its official site for client identification; optimized WebP derivative.",
+      "local": "/sites/goportals/client-bayla-skin.webp",
+      "bytes": 3628,
+      "type": "image/webp",
+      "sha256": "68610d0f8f5afa10b18629dbebe0b72c3a4c2e8d7b56e1a9afcb040e3b8f9852",
+      "derivedFrom": "/sites/goportals/client-bayla-skin.png"
+    },
+    {
+      "source": "https://goportals.co/wp-content/uploads/2024/06/1-17.jpeg",
+      "page": "https://goportals.co",
+      "license": "Brand logo sourced from its official site for client identification; optimized WebP derivative.",
+      "local": "/sites/goportals/client-aqua-libra.webp",
+      "bytes": 8010,
+      "type": "image/webp",
+      "sha256": "ef564c75fac51d73d9dbc2c5253043210d3c65582457d0048f39691e72389f72",
+      "derivedFrom": "/sites/goportals/client-aqua-libra.jpg"
+    },
+    {
+      "source": "https://goportals.co/wp-content/uploads/2024/06/Aesthetic-Nation.jpg",
+      "page": "https://goportals.co",
+      "license": "Brand logo sourced from its official site for client identification; optimized WebP derivative.",
+      "local": "/sites/goportals/client-aesthetic-nation.webp",
+      "bytes": 3786,
+      "type": "image/webp",
+      "sha256": "844f558959e2c7a0dfecbb2296961283db7f8d5bd0959682397c70340f47b33c",
+      "derivedFrom": "/sites/goportals/client-aesthetic-nation.jpg"
+    },
+    {
+      "source": "https://kosintta.com/cdn/shop/files/Kosintta-logo_1_c975a2dc-52b1-474a-ae99-5feeaf23202d.svg?v=1769396707",
+      "page": "https://kosintta.com/",
+      "license": "Brand logo sourced from its official site for client identification; optimized WebP derivative.",
+      "local": "/sites/goportals/client-kosintta.webp",
+      "bytes": 14084,
+      "type": "image/webp",
+      "sha256": "57a4755a3cf54079d1581b7f02094da32a2f0b25871dd01862f9eda7e62d74a9",
+      "derivedFrom": "https://kosintta.com/cdn/shop/files/Kosintta-logo_1_c975a2dc-52b1-474a-ae99-5feeaf23202d.svg?v=1769396707"
+    },
+    {
+      "source": "https://vediko.in/cdn/shop/files/vedikologo.jpg?v=1654075496&width=500",
+      "page": "https://vediko.in/",
+      "license": "Brand logo sourced from its official site for client identification; optimized WebP derivative.",
+      "local": "/sites/goportals/client-vediko-origins.webp",
+      "bytes": 10018,
+      "type": "image/webp",
+      "sha256": "f56220cbe975a3166ab1abd99f88702df0f2b077d9048b550c0288162e0c2e16",
+      "derivedFrom": "https://vediko.in/cdn/shop/files/vedikologo.jpg?v=1654075496&width=500"
+    },
+    {
+      "source": "https://jalbalatea.com/wp-content/uploads/elementor/thumbs/JALBALA_TEA_LOGO_page-0001-removebg-preview-e1779427906910-rnthash7vtr3nxodkjihdankox34m7fr4sb34o47z4.png",
+      "page": "https://jalbalatea.com/",
+      "license": "Brand logo sourced from its official site for client identification; optimized WebP derivative.",
+      "local": "/sites/goportals/client-jalbala.webp",
+      "bytes": 21936,
+      "type": "image/webp",
+      "sha256": "8770543291f36cc9ca7a8880d319ee7d5f8c8260983ad830b82838800acd9d2b",
+      "derivedFrom": "https://jalbalatea.com/wp-content/uploads/elementor/thumbs/JALBALA_TEA_LOGO_page-0001-removebg-preview-e1779427906910-rnthash7vtr3nxodkjihdankox34m7fr4sb34o47z4.png"
+    },
+    {
+      "source": "https://www.filori.studio/cdn/shop/files/Filori_Logo.png?v=1707056777&width=600",
+      "page": "https://www.filori.studio/",
+      "license": "Brand logo sourced from its official site for client identification; optimized WebP derivative.",
+      "local": "/sites/goportals/client-filori.webp",
+      "bytes": 15100,
+      "type": "image/webp",
+      "sha256": "feee6e1c2f5ead2bcb652ea4e77d7088c830a9222ca0befd2887e284bca41652",
+      "derivedFrom": "/sites/goportals/client-filori.png"
+    },
+    {
+      "source": "https://maluhealthcare.com/cdn/shop/files/Malu-Healthcare_Logo-1.png?v=1786122432&width=600",
+      "page": "https://maluhealthcare.com/",
+      "license": "Brand logo sourced from its official site for client identification; optimized WebP derivative.",
+      "local": "/sites/goportals/client-malu.webp",
+      "bytes": 21652,
+      "type": "image/webp",
+      "sha256": "830ce8a7aff677bf22b540a2d6e96b972df006ac4861473a4af09c89156cb951",
+      "derivedFrom": "/sites/goportals/client-malu.png"
+    },
+    {
+      "source": "https://www.waltaelite.in/cdn/shop/files/LOGOfinl.png?v=1724860019&width=600",
+      "page": "https://www.waltaelite.in/",
+      "license": "Brand logo sourced from its official site for client identification; optimized WebP derivative.",
+      "local": "/sites/goportals/client-walta-elite.webp",
+      "bytes": 21156,
+      "type": "image/webp",
+      "sha256": "0f702381e10bfe6dfcf2e1aaa6e7d3f0186b7a78c3117f718cfd8205df80b026",
+      "derivedFrom": "/sites/goportals/client-walta-elite.png"
+    },
+    {
+      "source": "GoPortals Company Profile 2026.pdf",
+      "page": "GoPortals Company Profile 2026.pdf, page 2",
+      "license": "Brand logo extracted from the supplied GoPortals company profile and optimized as a WebP derivative.",
+      "local": "/sites/goportals/client-luvbath.webp",
+      "bytes": 5002,
+      "width": 480,
+      "height": 190,
+      "type": "image/webp",
+      "sha256": "08c2d3106c4aec9fc4af95ea70c03e6d409c8bd8bd966f6ee940a03dacf58413",
+      "derivedFrom": "GoPortals Company Profile 2026.pdf, page 2"
     }
   ],
   "failures": []

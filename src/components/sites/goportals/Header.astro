@@ -7,7 +7,10 @@ const path = Astro.url.pathname;
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="/" aria-label="GoPortals home">
-      <img src="/sites/goportals/logo.png" width="1600" height="299" alt="GoPortals — Go beyond limit" fetchpriority="high" />
+      <picture style="display: contents">
+        <source type="image/webp" srcset="/sites/goportals/logo-238w.webp?v=3 238w, /sites/goportals/logo-476w.webp?v=3 476w, /sites/goportals/logo-800w.webp?v=3 800w, /sites/goportals/logo-1600w.webp?v=3 1600w" sizes="(max-width: 600px) 140px, (max-width: 1100px) 170px, 220px" />
+        <img src="/sites/goportals/logo.png?v=3" width="1600" height="299" alt="GoPortals — Go beyond limit" fetchpriority="high" />
+      </picture>
     </a>
     <nav id="main-navigation" class="main-navigation" aria-label="Main navigation">
       <ul class="nav-list">

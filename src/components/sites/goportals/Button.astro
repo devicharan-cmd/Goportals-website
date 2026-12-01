@@ -3,14 +3,18 @@ import Arrow from './Arrow.astro';
 interface Props {
   href: string;
   arrow?: boolean;
+  icon?: 'arrow' | 'phone' | 'none';
   outline?: boolean;
   small?: boolean;
+  ariaLabel?: string;
+  class?: string;
   tab?: number;
   external?: boolean;
 }
-const { href, arrow = true, outline = false, small = false, tab, external = false } = Astro.props;
+const { href, arrow = true, icon = arrow ? 'arrow' : 'none', outline = false, small = false, ariaLabel, class: className, tab, external = false } = Astro.props;
 ---
-<a class:list={['button', { 'button-arrow': arrow, 'button-outline': outline, 'button-small': small }]} href={href} data-tab={tab} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>
+<a class:list={['button', className, { 'button-arrow': icon === 'arrow', 'button-outline': outline, 'button-small': small }]} href={href} aria-label={ariaLabel} data-tab={tab} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>
+  {icon === 'phone' && <span class="button-icon button-phone-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none"><path d="M6.6 3.5 9.2 3l2 4.8-2.1 1.7a14.8 14.8 0 0 0 5.4 5.4l1.7-2.1 4.8 2-.5 2.6a2.2 2.2 0 0 1-2.4 1.8C11 18.5 5.5 13 4.8 6a2.2 2.2 0 0 1 1.8-2.5Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg></span>}
   <span><slot /></span>
-  {arrow && <span class="button-icon"><Arrow /></span>}
+  {icon === 'arrow' && <span class="button-icon" aria-hidden="true"><Arrow /></span>}
 </a>

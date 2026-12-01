@@ -101,13 +101,31 @@ export const services = [
   },
 ] as const;
 
-export const clients = [
-  { name: 'Wakeup India', file: 'client-wakeup.png' }, { name: 'Vensia', file: 'client-vensia.png' },
-  { name: 'Rekha Maniyar', file: 'client-rekhae-maniyar.jpg' }, { name: 'Briqre', file: 'client-briqre.png' },
-  { name: 'Troovy', file: 'client-troovy.png' }, { name: 'Aqua Libra', file: 'client-aqua-libra.jpg' },
-  { name: 'Bayla Skin', file: 'client-bayla-skin.png' }, { name: 'Dolfit', file: 'client-dolfit.png' },
-  { name: 'Wanderloom', file: 'client-wanderlooms.png' }, { name: 'Kotton Mantra', file: 'client-kottonmantra.jpg' },
-  { name: 'Tencha', file: 'client-tencha.png' }, { name: 'Marca Disati', file: 'client-marca-disati.jpg' },
+type ClientLogo = { name: string; file: string | null; background?: string; international?: boolean };
+
+export const clients: readonly ClientLogo[] = [
+  { name: 'Pepperfry', file: 'client-pepperfry.webp' }, { name: 'Wakeup India', file: 'client-wakeup.webp' },
+  { name: 'French Crown', file: 'client-french-crown.webp', international: true }, { name: 'Mirrah', file: null },
+  { name: 'Frizty', file: 'client-frizty.webp' }, { name: 'Vensia', file: 'client-vensia.webp', international: true },
+  { name: 'Jivraj 9 Tea Group', file: 'client-jivraj9.webp' }, { name: 'Nature Up', file: 'client-naturup.webp' },
+  { name: 'Troovy', file: 'client-troovy.webp' }, { name: 'Hydra Kombucha', file: 'client-hydra-kombucha.webp' },
+  { name: 'Briqre', file: 'client-briqre.webp' }, { name: 'JKobi Mobile Accessories', file: null },
+  { name: 'Georgic', file: 'client-georgic.webp', international: true }, { name: 'LuvBath', file: 'client-luvbath.webp' },
+  { name: 'OPAA Homes', file: 'client-opaa-homes.webp', background: '#103849' }, { name: 'Dolfit', file: 'client-dolfit.webp' },
+  { name: 'Wanderlooms', file: 'client-wanderlooms.webp' }, { name: 'Rekha Maniyar Fashions', file: 'client-rekhae-maniyar.webp' },
+  { name: 'The Tinted Story', file: 'client-tinted-story.webp' }, { name: 'LoveVeda', file: null, international: true },
+  { name: 'Skin Elements', file: 'client-skin-elements.webp' }, { name: 'Authentic Biotics', file: 'client-authentic-biotics.webp', international: true },
+  { name: 'PE Birds', file: 'client-pe-birds.webp', background: '#103849' }, { name: 'Karaki Origins', file: 'client-karaki-origins.webp' },
+  { name: 'Bayla Skin', file: 'client-bayla-skin.webp' }, { name: 'Aqua Libra', file: 'client-aqua-libra.webp' },
+  { name: 'Aesthetic Nation', file: 'client-aesthetic-nation.webp' }, { name: 'Kosintta', file: 'client-kosintta.webp' },
+  { name: 'Priority', file: null }, { name: 'Jutie Pie', file: null },
+  { name: 'Vediko Origins', file: 'client-vediko-origins.webp' }, { name: 'Jalbala', file: 'client-jalbala.webp' },
+  { name: 'Kottonmantra', file: 'client-kottonmantra.webp' }, { name: 'Marca Disati', file: 'client-marca-disati.webp' },
+  { name: 'Kosintta', file: 'client-kosintta.webp' }, { name: 'Tencha', file: 'client-tencha.webp' },
+  { name: 'Pujia Mills', file: null }, { name: 'Purity and Trust Mark', file: null },
+  { name: 'Sulfar', file: null, international: true }, { name: 'Filori', file: 'client-filori.webp' },
+  { name: 'Malu', file: 'client-malu.webp', background: '#103849' }, { name: 'Restofit', file: 'client-restofit.webp' },
+  { name: 'Nixy', file: null }, { name: 'Walta Elite', file: 'client-walta-elite.webp', background: '#103849' },
 ] as const;
 
 export const marketplaces = [
@@ -137,11 +155,11 @@ export const marketplaces = [
 ] as const;
 
 export const categories = [
-  { name: 'Home & Living', brands: ['Pepperfry', 'Wakeup', 'Restofit', 'Sulfar', 'Nixy', 'Oppa Homes', 'Luvbath', 'Little Jungle'] },
-  { name: 'Fashion', brands: ['French Crown', 'Filori Studio', 'Mirraw', 'Rekha Maniyar', 'Pujia Mills', 'Ergon', 'The Tinted Story', 'Kaugalian Store'] },
-  { name: 'Beauty & Wellness', brands: ['Frizty', 'Vensia', 'Loveda', 'Dopamine', 'Malu Healthcare', 'Nirovaa', 'Skin Element', 'Karmic Beauty'] },
-  { name: 'Food & FMCG', brands: ['Karaki Origins', 'P-Mark', 'Jivraj Tea', 'Naturup', 'Troovy', 'Hydra Kombucha', 'Hunger Nuts', 'Naman'] },
-  { name: 'Electronics & More', brands: ['Jkobi', 'Briqre', 'Walta', 'Pebirds', 'Georgic', 'Wanderloom', 'Intl. Gift House', 'Eatons'] },
+  { name: 'Home & Living', brands: ['Pepperfry', 'Wakeup', 'Restofit', 'OPAA Homes', 'LuvBath', 'Dolfit', 'Georgic', 'Aqua Libra'] },
+  { name: 'Fashion', brands: ['French Crown', 'Filori Studio', 'Rekha Maniyar', 'The Tinted Story', 'Wanderlooms', 'Kottonmantra', 'Marca Disati', 'Jalbala'] },
+  { name: 'Beauty & Wellness', brands: ['Frizty', 'Vensia', 'Malu Healthcare', 'Skin Element', 'Bayla Skin', 'Aesthetic Nation', 'Authentic Biotics', 'Georgic'] },
+  { name: 'Food & FMCG', brands: ['Karaki Origins', 'Jivraj Tea', 'Naturup', 'Troovy', 'Hydra Kombucha', 'Kosintta', 'Tencha', 'Vediko Origins'] },
+  { name: 'Electronics & More', brands: ['Jkobi', 'Briqre', 'Walta', 'Pebirds', 'Georgic', 'Intl. Gift House', 'Eatons'] },
 ] as const;
 
 export const caseStudies = [
@@ -149,25 +167,25 @@ export const caseStudies = [
     name: 'Rekha Maniyar', category: 'Apparel', revenueBefore: '₹6 L', revenueAfter: '₹31.8 L', multiplier: '5.3×', growth: '+430%', duration: '7 months',
     challenge: ['Poor stock planning in key regions', 'Other sellers mapping to listings', 'High returns and high ad cost of sales'],
     work: ['Warehouse-wise SKU forecasting', 'Brand registry and listing protection', 'Size charts and product video in listing strategy', 'Post-sale follow-up to reduce returns', 'CPC reduction, negative keywords and spend shifted to winning products'],
-    file: 'client-rekhae-maniyar.jpg', alt: 'Rekha Maniyar brand mark', theme: 'fashion',
+    file: 'client-rekhae-maniyar.webp', alt: 'Rekha Maniyar brand mark', theme: 'fashion',
   },
   {
     name: 'Troovy', category: 'Ketchup & sauces', revenueBefore: '₹3 L', revenueAfter: '₹13.5 L', multiplier: '4.5×', growth: '+350%', duration: '4 months',
     challenge: ['Unstable daily sales', 'Rising CPC and falling conversion', 'Low ROAS and average order value', 'Slow delivery'],
     work: ['Full-day campaign testing and day-parting', 'Lower CPC, wider targeting and negative keywords', 'Combos, cross-selling and Subscribe & Save', 'Stock replicated to top-selling states for faster delivery'],
-    file: 'client-troovy.png', alt: 'Troovy brand mark', theme: 'food',
+    file: 'client-troovy.webp', alt: 'Troovy brand mark', theme: 'food',
   },
   {
     name: 'Wakeup India', category: 'Home furniture', revenueBefore: '₹1 Cr', revenueAfter: '₹4.1 Cr', multiplier: '4.1×', growth: '+310%', duration: '3 months',
     challenge: ['Crowded, price-led category', 'Weak customer experience', 'Broad and phrase-match ad overspend', 'Complex shipping and logistics'],
     work: ['Clear positioning beyond price', 'Richer listings and product videos', 'Post-sale feedback to reduce avoidable returns', 'Spend shifted to high-converting products', 'Cost-effective, safer packaging'],
-    file: 'client-wakeup.png', alt: 'Wakeup India brand mark', theme: 'home',
+    file: 'client-wakeup.webp', alt: 'Wakeup India brand mark', theme: 'home',
   },
 ] as const;
 
 export const processSteps = [
-  { label: 'Day 1', title: 'Free audit call', body: 'We review your accounts, listings and advertising—or your readiness if you are new—and show where the opportunities may be.' },
-  { label: 'Week 1', title: 'Clear plan', body: 'Platforms, services, targets and a fixed scope. You know what we will do and what it costs before we start.' },
+  { label: 'Day 1', title: 'Free audit call', body: 'We review your accounts, listings and advertising—or, if you’re new, we’ll work from the start.' },
+  { label: 'Week 1', title: 'Clear plan', body: 'Platforms, services, targets and a fixed scope. Clear targets for revenue, ACoS and TACoS, agreed before we start.' },
   { label: 'First 30 days', title: 'Launch or fix', body: 'Onboarding, listings, approvals and account clean-up, with ads set to agreed targets.' },
   { label: 'Every month', title: 'Scale & report', body: 'Regular check-ins, monthly reporting and expansion when the numbers support it.' },
 ] as const;

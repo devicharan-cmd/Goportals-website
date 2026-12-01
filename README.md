@@ -29,7 +29,7 @@ Every menu, card, and footer link scrolls to a section on this page. Service lin
 
 ## Brand
 
-- Primary: lime `#95c12b` and teal `#055e80`, sampled from the GoPortals logo. Tints of both replace the template's pastel palette (see `:root` in `src/styles/global.css`).
+- Primary: warm off-white `#f5f6ef`, deep teal `#103849`, lime `#96c32c`, and blue `#176781` (see `:root` in `src/styles/global.css`).
 - Typography is unchanged from the template (Kanit and Roboto, served locally).
 - Line icons, the puzzle-piece background pattern, and section patterns in `public/sites/goportals/` were drawn for this site to echo the logo mark.
 - Photography is free-licensed stock (Pexels and Unsplash) chosen so every image shows marketplace selling: fulfilment, packing orders, delivery, product listing, and shopping in an app. Logos and founder photos are GoPortals' own. Sources, photo pages, and licenses are listed in `docs/research/goportals/assets.json`.

@@ -98,14 +98,45 @@ export function initInteractions(doc: Document, win: Pick<Window, 'matchMedia' |
     const next = carousel.parentElement?.querySelector<HTMLButtonElement>('[data-carousel-next]');
     const status = carousel.parentElement?.querySelector<HTMLElement>('[data-carousel-status]');
     if (!track || slides.length < 2) return;
-    const activeIndex = () => slides.reduce((closest, slide, index) =>
-      Math.abs(slide.offsetLeft - track.scrollLeft) < Math.abs(slides[closest].offsetLeft - track.scrollLeft) ? index : closest, 0);
-    const update = () => {
-      if (status) status.textContent = `${activeIndex() + 1} / ${slides.length}`;
+    let slideOffsets: number[] = [];
+    let refreshQueued = false;
+    const schedule = (callback: () => void) => {
+      if (typeof requestAnimationFrame === 'function') requestAnimationFrame(callback);
+      else setTimeout(callback, 0);
     };
+    let previousActiveIndex = -1;
+    const activeIndex = () => slideOffsets.reduce((closest, offset, index) =>
+      Math.abs(offset - track.scrollLeft) < Math.abs(slideOffsets[closest] - track.scrollLeft) ? index : closest, 0);
+    const update = () => {
+      const index = activeIndex();
+      if (status && index !== previousActiveIndex) {
+        status.textContent = `${index + 1} / ${slides.length}`;
+        previousActiveIndex = index;
+      }
+    };
+    const refreshSlideOffsets = () => {
+      if (refreshQueued) return;
+      refreshQueued = true;
+      schedule(() => {
+        slideOffsets = slides.map((slide) => slide.offsetLeft);
+        refreshQueued = false;
+        update();
+      });
+    };
+    refreshSlideOffsets();
+    if (typeof ResizeObserver !== 'undefined') {
+      const resizeObserver = new ResizeObserver(refreshSlideOffsets);
+      resizeObserver.observe(track);
+      slides.forEach((slide) => resizeObserver.observe(slide));
+      cleanups.push(() => resizeObserver.disconnect());
+    } else {
+      win.addEventListener('resize', refreshSlideOffsets);
+      cleanups.push(() => win.removeEventListener('resize', refreshSlideOffsets));
+    }
     const move = (direction: number) => {
+      if (slideOffsets.length !== slides.length) refreshSlideOffsets();
       const index = (activeIndex() + direction + slides.length) % slides.length;
-      track.scrollTo({ left: slides[index].offsetLeft, behavior: win.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      track.scrollTo({ left: slideOffsets[index] ?? 0, behavior: win.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
       update();
     };
     if (previous) listen(previous, 'click', () => move(-1));

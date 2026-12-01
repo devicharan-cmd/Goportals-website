@@ -1,0 +1,118 @@
+---
+import { clientGrowth } from '../../../data/client-growth';
+
+const initial = clientGrowth[0];
+---
+
+<section class="client-growth-section content-section" aria-labelledby="client-growth-title">
+  <div class="page-container client-growth-shell">
+    <header class="client-growth-intro">
+      <p class="eyebrow">WHY BRANDS TRUST US</p>
+      <h2 id="client-growth-title">Real growth,<br />on real marketplaces.</h2>
+      <p>Select a brand to see the growth after we took over.</p>
+    </header>
+
+    <div class="client-growth-top-row">
+      <div class="client-growth-selectors" role="group" aria-label="Choose a client brand">
+        {clientGrowth.map((brand, index) => <button
+          class="client-growth-brand"
+          type="button"
+          data-growth-select
+          data-growth-name={brand.name}
+          data-growth-category={brand.category}
+          data-growth-percent={brand.revenueGrowthPercent}
+          data-growth-duration={brand.durationMonths}
+          data-growth-before={brand.monthlySalesBefore}
+          data-growth-after={brand.monthlySalesAfter}
+          data-growth-before-lakhs={brand.monthlySalesBeforeLakhs}
+          data-growth-after-lakhs={brand.monthlySalesAfterLakhs}
+          data-growth-orders={brand.orderGrowthPercent}
+          data-growth-ad-spend={brand.adSpendChangePercent}
+          aria-pressed={index === 0 ? 'true' : 'false'}
+        >
+          <span class="client-growth-logo"><img src={`/sites/goportals/${brand.logo}`} srcset={brand.logo === 'client-wakeup.webp' ? '/sites/goportals/client-wakeup-144w.webp 144w, /sites/goportals/client-wakeup.webp 300w' : brand.logo.endsWith('.webp') ? `/sites/goportals/${brand.logo.replace(/\.webp$/, '-144w.webp')} 144w, /sites/goportals/${brand.logo.replace(/\.webp$/, '-288w.webp')} 288w` : undefined} sizes="144px" alt="" width="144" height="72" loading="lazy" /></span>
+          <span class="client-growth-brand-name">{brand.name}</span>
+        </button>)}
+      </div>
+    </div>
+
+    <div class="client-growth-display" data-client-growth>
+      <div class="client-growth-chart" data-growth-chart role="img" aria-label={`${initial.name}: monthly sales ${initial.monthlySalesBefore} before and ${initial.monthlySalesAfter} after ${initial.durationMonths} months`}>
+        <p class="client-growth-chart-title">MONTHLY SALES: BEFORE VS AFTER</p>
+        <p class="client-growth-sales-summary">Monthly sales <strong data-growth-summary>{initial.monthlySalesBefore} → {initial.monthlySalesAfter}</strong></p>
+        <div class="client-growth-plot">
+          <div class="client-growth-column">
+            <strong data-growth-before-label>{initial.monthlySalesBefore}</strong>
+            <div class="client-growth-bar client-growth-bar-before" data-growth-before-bar style={`--bar-height: ${(initial.monthlySalesBeforeLakhs / initial.monthlySalesAfterLakhs) * 100}%`}></div>
+            <span>Before</span>
+          </div>
+          <div class="client-growth-column">
+            <strong data-growth-after-label>{initial.monthlySalesAfter}</strong>
+            <div class="client-growth-bar client-growth-bar-after" data-growth-after-bar style="--bar-height: 100%"></div>
+            <span>After <span data-growth-after-months>{initial.durationMonths}</span> months</span>
+          </div>
+          <strong class="client-growth-multiple" data-growth-multiple>{(initial.monthlySalesAfterLakhs / initial.monthlySalesBeforeLakhs).toFixed(1)}×</strong>
+        </div>
+      </div>
+
+      <div class="client-growth-results">
+        <p class="client-growth-results-title">GROWTH AFTER WE TOOK OVER</p>
+        <p class="client-growth-brand-detail"><span class="client-growth-category" data-growth-category>{initial.category}</span><strong data-growth-name>{initial.name}</strong></p>
+        <div class="client-growth-growth-metrics" aria-label="Growth metrics">
+          <div class="client-growth-growth-row"><span>Revenue</span><span class="client-growth-growth-track"><span data-growth-revenue-bar style={`width: ${initial.revenueGrowthPercent / 4.3}%`}></span></span><strong data-growth-result>+{initial.revenueGrowthPercent}%</strong></div>
+          <div class="client-growth-growth-row"><span>Orders</span><span class="client-growth-growth-track"><span data-growth-orders-bar style={`width: ${initial.orderGrowthPercent / 4.3}%`}></span></span><strong data-growth-orders>+{initial.orderGrowthPercent}%</strong></div>
+          <div class="client-growth-growth-row"><span>Ad spend</span><span class="client-growth-growth-track"><span data-growth-ad-bar style={`width: ${initial.adSpendChangePercent / 4.3}%`}></span></span><strong data-growth-ad-spend>+{initial.adSpendChangePercent}%</strong></div>
+        </div>
+        <p class="client-growth-duration">Measured over <strong data-growth-months>{initial.durationMonths}</strong> months</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const selectors = [...document.querySelectorAll<HTMLButtonElement>('[data-growth-select]')];
+  const display = document.querySelector<HTMLElement>('[data-client-growth]');
+
+  if (display) {
+    const setText = (selector: string, value: string | undefined) => {
+      const target = display.querySelector<HTMLElement>(selector);
+      if (target && value) target.textContent = value;
+    };
+
+    selectors.forEach((button) => {
+      button.addEventListener('click', () => {
+        selectors.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+
+        const name = button.dataset.growthName ?? '';
+        const before = button.dataset.growthBefore ?? '';
+        const after = button.dataset.growthAfter ?? '';
+        const months = button.dataset.growthDuration ?? '';
+        const beforeLakhs = Number(button.dataset.growthBeforeLakhs);
+        const afterLakhs = Number(button.dataset.growthAfterLakhs);
+        const revenuePercent = Number(button.dataset.growthPercent);
+        const orderPercent = Number(button.dataset.growthOrders);
+        const adSpendPercent = Number(button.dataset.growthAdSpend);
+        const beforeBar = display.querySelector<HTMLElement>('[data-growth-before-bar]');
+        const afterBar = display.querySelector<HTMLElement>('[data-growth-after-bar]');
+
+        setText('[data-growth-category]', button.dataset.growthCategory);
+        setText('[data-growth-name]', name);
+        setText('[data-growth-result]', `+${button.dataset.growthPercent}%`);
+        setText('[data-growth-months]', months);
+        setText('[data-growth-before-label]', before);
+        setText('[data-growth-after-label]', after);
+        setText('[data-growth-summary]', `${before} → ${after}`);
+        setText('[data-growth-multiple]', `${(afterLakhs / beforeLakhs).toFixed(1)}×`);
+        setText('[data-growth-after-months]', months);
+        setText('[data-growth-orders]', `+${button.dataset.growthOrders}%`);
+        setText('[data-growth-ad-spend]', `+${button.dataset.growthAdSpend}%`);
+        display.querySelector<HTMLElement>('[data-growth-revenue-bar]')?.style.setProperty('width', `${revenuePercent / 4.3}%`);
+        display.querySelector<HTMLElement>('[data-growth-orders-bar]')?.style.setProperty('width', `${orderPercent / 4.3}%`);
+        display.querySelector<HTMLElement>('[data-growth-ad-bar]')?.style.setProperty('width', `${adSpendPercent / 4.3}%`);
+        beforeBar?.style.setProperty('--bar-height', `${(beforeLakhs / afterLakhs) * 100}%`);
+        afterBar?.style.setProperty('--bar-height', '100%');
+        display.querySelector('[data-growth-chart]')?.setAttribute('aria-label', `${name}: monthly sales ${before} before and ${after} after ${months} months`);
+      });
+    });
+  }
+</script>

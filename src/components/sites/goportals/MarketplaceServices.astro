@@ -16,13 +16,53 @@ const marketplaces = [
   { id: 'jiomart', name: 'JioMart', logo: 'marketplace-jiomart.png', markets: 'India', countries: ['India'], description: 'Marketplace operations and catalogue support for JioMart brands.', points: ['Catalogue setup and product mapping', 'Pricing and inventory coordination', 'Listing quality improvements', 'Account support and reporting'] },
 ] as const;
 
+const marketplaceLogoDimensions: Record<(typeof marketplaces)[number]['logo'], { width: number; height: number }> = {
+  'marketplace-amazon.png': { width: 300, height: 91 },
+  'marketplace-flipkart.png': { width: 300, height: 79 },
+  'marketplace-meesho.png': { width: 300, height: 64 },
+  'marketplace-myntra.png': { width: 300, height: 98 },
+  'marketplace-blinkit.png': { width: 300, height: 79 },
+  'marketplace-zepto.png': { width: 675, height: 453 },
+  'marketplace-instamart.png': { width: 300, height: 121 },
+  'marketplace-walmart.png': { width: 300, height: 71 },
+  'marketplace-etsy.png': { width: 300, height: 143 },
+  'marketplace-noon.png': { width: 300, height: 113 },
+  'marketplace-flipkart-minutes.png': { width: 736, height: 416 },
+  'marketplace-ajio.png': { width: 738, height: 414 },
+  'marketplace-nykaa.png': { width: 1024, height: 341 },
+  'marketplace-jiomart.png': { width: 426, height: 426 },
+};
+
+const marketplaceLogoWidths: Record<(typeof marketplaces)[number]['logo'], number[]> = {
+    'marketplace-amazon.png': [135, 300],
+  'marketplace-flipkart.png': [135, 210, 300],
+  'marketplace-meesho.png': [135, 210, 300],
+  'marketplace-myntra.png': [135, 210, 300],
+  'marketplace-blinkit.png': [135, 300],
+  'marketplace-zepto.png': [135, 210, 270, 420, 675],
+  'marketplace-instamart.png': [135, 300],
+  'marketplace-walmart.png': [135, 210, 300],
+    'marketplace-etsy.png': [135, 300],
+  'marketplace-noon.png': [135, 210, 270, 300],
+  'marketplace-flipkart-minutes.png': [135, 210, 270, 420, 736],
+  'marketplace-ajio.png': [135, 210, 270, 420, 738],
+  'marketplace-nykaa.png': [135, 210, 270, 420, 1024],
+  'marketplace-jiomart.png': [135, 210, 270, 420],
+};
+
+const marketplaceLogoSrcset = (file: (typeof marketplaces)[number]['logo']) => {
+  const stem = file.replace(/\.png$/, '');
+  return marketplaceLogoWidths[file].map((width) => `/sites/goportals/${stem}-${width}w.webp ${width}w`).join(', ');
+};
+
 const services = [
-  { title: 'Onboarding', body: 'Open and verify seller accounts.', icon: 'service-onboarding.svg', href: '/contact/' },
-  { title: 'Listing, setup & approvals', body: 'Get your products live faster.', icon: 'service-audit.svg', href: '/listing/' },
-  { title: 'Account management', body: 'Optimise and grow your account.', icon: 'service-account.svg', href: '/account-management/' },
-  { title: 'Ads & scaling', body: 'Maximise your advertising ROI.', icon: 'service-ads.svg', href: '/ads-scaling/' },
-  { title: 'Custom, on-demand', body: 'Tailored support for your needs.', icon: 'service-training.svg', href: '/contact/' },
-  { title: 'Consultation', body: 'Expert guidance from our team.', icon: 'service-consultation.svg', href: '/consultation/' },
+  { title: 'We open the doors', body: 'Onboarding', points: ['Pick the right platforms and seller model for your category', 'Seller account registration, tax and document checks', 'Brand registry and trademark-linked listing protection', 'Fulfilment set-up: FBA, Flipkart Assured, warehouses, dark stores'], calloutLabel: 'You get:', callout: 'verified seller accounts, ready to list — no back-and-forth with seller support.', icon: 'service-onboarding.svg', href: '/contact/' },
+  { title: 'We make products findable', body: 'Listing, Setup & Approvals', points: ['Keyword-researched titles, bullets and descriptions', 'A+ content, image and video briefs, size charts', 'Category, brand and restricted-product approvals', 'Bulk catalogue upload, variations, pricing and city mapping for quick commerce'], calloutLabel: 'You get:', callout: 'approved listings that show up in search and convert.', icon: 'service-audit.svg', href: '/listing/' },
+  { title: 'A dedicated manager for your brand', body: 'Account Management', points: ['Daily account health, suppressed listings and policy issues', 'Stock planning and placement in your top-selling regions', 'Pricing, coupons and sale events — Prime Day, Big Billion Days, Black Friday', 'Reviews, ratings and returns, with a monthly performance report'], calloutLabel: 'You get:', callout: 'a healthy store that sells every day, without you chasing it.', icon: 'service-account.svg', href: '/account-management/' },
+  { title: 'Ad spend that pays back', body: 'Ads & Scaling', points: ['Amazon, Flipkart, Myntra, Walmart and quick-commerce ads', 'Keyword harvesting, negatives, bids and day-parting', 'ROAS / ACOS targets set with you up front', 'Scale proven products to new platforms and countries'], calloutLabel: 'You get:', callout: 'more sales per rupee or dollar spent, tracked every week.', icon: 'service-ads.svg', href: '/ads-scaling/' },
+  { title: 'Pay per task', body: 'Custom, On-Demand', points: ['Account or listing reinstatement', 'Catalogue fixes and bulk uploads', 'A+ content, store page, creatives', 'Competitor and category research'], calloutLabel: 'Best for:', callout: 'brands with a team that need a specialist for one job.', icon: 'service-audit.svg', href: '/custom-on-demand/' },
+  { title: 'Strategy & audit', body: 'Consultation', points: ['Full audit: account, listings, ads', 'Pricing and margin structure', 'Entry plan for a new platform or country'], calloutLabel: 'Best for:', callout: 'founders deciding where to go next, and how.', icon: 'service-consultation.svg', href: '/consultation/' },
+  { title: 'Build your in-house team', body: 'Training', points: ['Seller Central, Flipkart and ads consoles', 'SOPs and daily checklists', 'Live, hands-on sessions'], calloutLabel: 'Best for:', callout: 'brands that want to run marketplaces themselves.', icon: 'service-training.svg', href: '/training/' },
 ] as const;
 ---
 
@@ -44,7 +84,10 @@ const services = [
               id={`marketplace-tab-${marketplace.id}`}
               data-marketplace-tab={marketplace.id}
             >
-              <img src={`/sites/goportals/${marketplace.logo}`} alt={marketplace.name} width="180" height="70" loading={index === 0 ? 'eager' : 'lazy'} />
+              <picture>
+                <source type="image/webp" srcset={marketplaceLogoSrcset(marketplace.logo)} sizes="135px" />
+                <img src={`/sites/goportals/${marketplace.logo}`} alt={marketplace.name} width={marketplaceLogoDimensions[marketplace.logo].width} height={marketplaceLogoDimensions[marketplace.logo].height} loading={index === 0 ? 'eager' : 'lazy'} />
+              </picture>
               <span>{marketplace.markets}</span>
               <b aria-hidden="true">→</b>
             </button>
@@ -63,7 +106,12 @@ const services = [
             data-marketplace-panel={marketplace.id}
           >
             <p class="marketplace-detail-label">MARKETPLACE</p>
-            <div class="marketplace-detail-logo"><img src={`/sites/goportals/${marketplace.logo}`} alt={marketplace.name} width="210" height="86" /></div>
+            <div class:list={['marketplace-detail-logo', { 'marketplace-detail-logo--rounded': marketplace.id === 'flipkart-minutes' || marketplace.id === 'zepto' }]}>
+              <picture>
+                <source type="image/webp" srcset={marketplaceLogoSrcset(marketplace.logo)} sizes="210px" />
+                <img src={`/sites/goportals/${marketplace.logo}`} alt={marketplace.name} width={marketplaceLogoDimensions[marketplace.logo].width} height={marketplaceLogoDimensions[marketplace.logo].height} loading="lazy" />
+              </picture>
+            </div>
             <div class:list={['marketplace-country-list', { 'marketplace-country-list--multiple': marketplace.countries.length > 1 }]} aria-label={`${marketplace.name} markets`}>{marketplace.countries.map((country) => <span>{country}</span>)}</div>
             <p class="marketplace-detail-description">{marketplace.description}</p>
             <ul>{marketplace.points.map((point) => <li>{point}</li>)}</ul>
@@ -76,12 +124,12 @@ const services = [
     <div class="service-offer" aria-labelledby="service-offer-title">
       <div class="service-offer-copy">
         <p class="eyebrow">OUR SERVICES</p>
-        <h2 id="service-offer-title">6 services — take one, or the full stack</h2>
+        <h2 id="service-offer-title">7 services — take one, or the full stack</h2>
         <p>From launch to scale, our connected team helps you grow across marketplaces.</p>
-        <a class="button button-arrow" href="/services/">Explore all services <span class="button-icon" aria-hidden="true">→</span></a>
       </div>
       <div class="service-offer-grid">
-        {services.map((service) => <a class="service-offer-card" href={service.href}><img src={`/sites/goportals/${service.icon}`} alt="" width="46" height="46" loading="lazy" /><h3>{service.title}</h3><p>{service.body}</p><span aria-hidden="true">→</span></a>)}
+        {services.map((service) => <a class="service-offer-card" href={service.href}><img src={`/sites/goportals/${service.icon}`} alt="" width="46" height="46" loading="lazy" /><p class="service-offer-card-label">{service.body}</p><h3>{service.title}</h3><ul>{service.points.map((point) => <li>{point}</li>)}</ul><p class="service-offer-callout"><strong>{service.calloutLabel}</strong> {service.callout}</p><span class="service-offer-arrow" aria-hidden="true">→</span></a>)}
+        <a class="button button-arrow service-offer-cta" href="/services/">Explore all services <span class="button-icon" aria-hidden="true">→</span></a>
       </div>
     </div>
   </div>

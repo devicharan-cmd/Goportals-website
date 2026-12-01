@@ -7,7 +7,7 @@ const { study, compact = false } = Astro.props;
 <article class:list={['case-study-card', `case-${study.theme}`, { 'case-study-compact': compact }]}>
   <div class="case-study-top">
     <div><p class="eyebrow">{study.category} · {study.duration}</p><h3>{study.name}</h3></div>
-    <img src={`/sites/goportals/${study.file}`} alt={study.alt} width="160" height="80" loading="lazy" />
+    <img src={`/sites/goportals/${study.file}`} srcset={study.file === 'client-wakeup.webp' ? '/sites/goportals/client-wakeup-144w.webp 144w, /sites/goportals/client-wakeup.webp 300w' : study.file.endsWith('.webp') ? `/sites/goportals/${study.file.replace(/\.webp$/, '-144w.webp')} 144w, /sites/goportals/${study.file.replace(/\.webp$/, '-288w.webp')} 288w` : undefined} sizes="112px" alt={study.alt} width="160" height="80" loading="lazy" />
   </div>
   <div class="case-metric-row"><strong>{study.growth}</strong><span>monthly sales growth</span></div>
   <figure class="sales-chart" aria-label={`${study.name} monthly sales grew from ${study.revenueBefore} to ${study.revenueAfter} in ${study.duration}`}>

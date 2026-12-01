@@ -1,12 +1,69 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/sites/goportals/Button.astro';
 import SectionHeading from '../components/sites/goportals/SectionHeading.astro';
 import MarketplaceServices from '../components/sites/goportals/MarketplaceServices.astro';
-import CaseStudyCard from '../components/sites/goportals/CaseStudyCard.astro';
-import FounderProfiles from '../components/sites/goportals/FounderProfiles.astro';
-import { blogArticle, caseStudies, categories, clients, processSteps } from '../data/website';
+import ClientGrowth from '../components/sites/goportals/ClientGrowth.astro';
+import GoogleReviews from '../components/sites/goportals/GoogleReviews.astro';
+import { categories, clients, processSteps, siteContact } from '../data/website';
 
 const description = 'GoPortals helps brands launch, manage and scale marketplace sales across 17 e-commerce and quick-commerce platforms in India and selected global markets.';
+const categoryIconPaths = [
+  'M3 10.5 12 3l9 7.5M5.5 9v11h13V9M9 20v-6h6v6',
+  'M8 3h8l1 4 3 2-2 12H6L4 9l3-2 1-4ZM7 7h10M9 11h6',
+  'M20.8 8.9c0 5.5-8.8 10.6-8.8 10.6S3.2 14.4 3.2 8.9A4.9 4.9 0 0 1 12 6.4a4.9 4.9 0 0 1 8.8 2.5ZM4 12h3l1.5-3 3 6 1.5-3H20',
+  'M4 14h16M6 14a6 6 0 0 1 12 0M8 18h8M10 21h4',
+  'M4 4h16v12H4zM9 20h6M12 16v4M8 8h4M8 11h2M15 8h1',
+] as const;
+const featuredClientOrder = ['Wakeup India', 'LuvBath', 'Troovy'];
+const featuredClientNames = new Set(featuredClientOrder);
+const categoryClientAliases: Record<string, string> = {
+  Wakeup: 'Wakeup India',
+  'Oppa Homes': 'OPAA Homes',
+  Luvbath: 'LuvBath',
+  'Little Jungle': 'Little Jungle',
+  'Filori Studio': 'Filori',
+  Mirraw: 'Mirrah',
+  'Rekha Maniyar': 'Rekha Maniyar Fashions',
+  Loveda: 'LoveVeda',
+  'Malu Healthcare': 'Malu',
+  'Jivraj Tea': 'Jivraj 9 Tea Group',
+  Naturup: 'Nature Up',
+  'Skin Element': 'Skin Elements',
+  'Jkobi': 'JKobi Mobile Accessories',
+  Walta: 'Walta Elite',
+  Pebirds: 'PE Birds',
+  Wanderloom: 'Wanderlooms',
+};
+const categoryBrands = categories.map((category) => ({
+  ...category,
+  brands: category.brands.map((brand) => {
+    const clientName = categoryClientAliases[brand] ?? brand;
+    const client = clients.find((item) => item.name === clientName);
+    return { name: brand, file: client?.file ?? null, background: client?.background ?? null };
+  }),
+}));
+const clientsForCarousel = clients.filter((client) => client.file || featuredClientNames.has(client.name));
+const clientRows: (typeof clients[number])[][] = [
+  featuredClientOrder.flatMap((name) => clientsForCarousel.filter((client) => client.name === name)),
+  [],
+];
+for (const client of clientsForCarousel.filter((item) => !featuredClientNames.has(item.name))) {
+  const targetRow = clientRows[0].length <= clientRows[1].length ? 0 : 1;
+  clientRows[targetRow].push(client);
+}
+for (const row of clientRows) {
+  const featured = row.filter((client) => featuredClientNames.has(client.name));
+  const domestic = row.filter((client) => !client.international && !featuredClientNames.has(client.name));
+  const international = row.filter((client) => client.international);
+  const spacedRow = [...featured];
+  for (let index = 0; index < domestic.length; index += 1) {
+    spacedRow.push(domestic[index]);
+    if (international[index]) spacedRow.push(international[index]);
+  }
+  spacedRow.push(...international.slice(domestic.length));
+  row.splice(0, row.length, ...spacedRow);
+}
 ---
 <BaseLayout title="E-commerce Marketing Agency for Marketplace Growth" description={description} canonicalPath="/">
   <section class="home-hero">
@@ -20,10 +77,10 @@ const description = 'GoPortals helps brands launch, manage and scale marketplace
           <span class="hero-metric-pill">₹55 Cr+ monthly sales managed</span>
           <span class="hero-metric-pill">Up to +430% revenue growth</span>
         </div>
-        <div class="hero-actions"><a class="button button-arrow" href="/contact/"><span class="eyebrow-dot hero-audit-dot" aria-hidden="true"></span>Get a free audit <span class="button-icon" aria-hidden="true">→</span></a></div>
+        <div class="hero-actions"><Button href="/contact/" small class="hero-audit-button"><span class="eyebrow-dot hero-audit-dot" aria-hidden="true"></span>Get a free audit</Button><Button href={siteContact.phoneHref} arrow={false} small icon="phone" class="phone-cta" ariaLabel={`Call GoPortals at ${siteContact.phone}`}>{siteContact.phone}</Button></div>
       </div>
       <div class="hero-visual">
-        <img class="hero-artwork" src="/sites/goportals/hero-marketplace-scene.webp" alt="Marketplace dashboard on a laptop showing sales analytics and product listings, alongside a shopping basket, parcels, and marketplace logos." width="1451" height="1084" fetchpriority="high" />
+        <img class="hero-artwork" src="/sites/goportals/hero-marketplace-scene-720w.webp" srcset="/sites/goportals/hero-marketplace-scene-480w.webp 480w, /sites/goportals/hero-marketplace-scene-720w.webp 720w, /sites/goportals/hero-marketplace-scene-1451w.webp 1451w" sizes="(max-width: 760px) calc(100vw - 48px), (max-width: 1400px) 37vw, 40vw" alt="Marketplace dashboard on a laptop showing sales analytics and product listings, alongside a shopping basket, parcels, and marketplace logos." width="1451" height="1084" fetchpriority="high" />
       </div>
     </div>
   </section>
@@ -31,51 +88,43 @@ const description = 'GoPortals helps brands launch, manage and scale marketplace
   <MarketplaceServices />
 
   <section class="client-proof section-paper" aria-labelledby="client-title">
-    <div class="page-container section-stack"><div class="client-proof-intro"><p class="eyebrow">Brands across categories.</p><h2 id="client-title">OUR VALUABLE CLIENTS</h2></div>
-      <div class="client-logo-window" role="region" aria-label="GoPortals client brands" tabindex="0"><div class="client-logo-track">
-        <div class="client-logo-set" role="list">{clients.map((client) => <figure class="client-logo-cell" role="listitem"><img src={`/sites/goportals/${client.file}`} alt="" width="150" height="75" loading="lazy" /><figcaption>{client.name}</figcaption></figure>)}</div>
-        <div class="client-logo-set" role="list" aria-hidden="true" tabindex="-1">{clients.map((client) => <figure class="client-logo-cell" role="listitem"><img src={`/sites/goportals/${client.file}`} alt="" width="150" height="75" loading="lazy" /><figcaption>{client.name}</figcaption></figure>)}</div>
-      </div></div>
-    </div>
-  </section>
-
-  <section class="content-section section-white" aria-labelledby="founders-title">
-    <div class="page-container section-stack"><SectionHeading id="founders-title" eyebrow="THE PEOPLE BEHIND GOPORTALS" title="A founder-led team, close to the work." /><FounderProfiles /></div>
-  </section>
-
-  <section class="content-section section-white" aria-labelledby="proof-title">
-    <div class="page-container proof-layout"><div><p class="eyebrow">REAL GROWTH, ON REAL MARKETPLACES</p><h2 id="proof-title">Numbers grounded in the work.</h2><p class="section-lede">The 2026 company profile reports these outcomes across brands and marketplace accounts.</p></div>
-      <div class="metric-grid">
-        <div class="metric-cell"><strong>150+</strong><span>brands onboarded, managed or advised</span></div>
-        <div class="metric-cell"><strong>₹55 Cr+</strong><span>monthly sales across managed accounts</span></div>
-        <div class="metric-cell"><strong>5×</strong><span>median ROAS on managed brands</span></div>
-        <div class="metric-cell metric-highlight"><strong>+430%</strong><span>highest case-study revenue growth, over 7 months</span></div>
+    <div class="page-container section-stack"><div class="client-proof-intro"><p class="eyebrow">Brands across categories</p><h2 id="client-title">OUR VALUABLE CLIENTS</h2></div>
+      <div class="client-logo-window" role="region" aria-label="GoPortals client brands" tabindex="0">
+        {clientRows.map((row, rowIndex) => <div class="client-logo-row" role="group" aria-label={`Client logos row ${rowIndex + 1}`} tabindex="0">
+          <div class:list={['client-logo-track', rowIndex === 0 && 'client-logo-track-reverse']}>
+            {[0, 1].map((copy) => <div class="client-logo-set" role="list" aria-hidden={copy === 1 ? 'true' : undefined}>
+              {row.map((client) => <figure class="client-logo-cell" role="listitem">
+                {client.international && <span class="client-international-badge" role="img" aria-label="International client" title="International client">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M3.5 12h17M12 3.5c2.2 2.3 3.3 5.1 3.3 8.5s-1.1 6.2-3.3 8.5c-2.2-2.3-3.3-5.1-3.3-8.5s1.1-6.2 3.3-8.5Z" /></svg>
+                </span>}
+                <div class:list={['client-logo-art', client.international && 'client-logo-art-international']} style={client.background ? `--client-logo-bg: ${client.background}` : undefined}>
+                  {client.file && <img src={`/sites/goportals/${client.file}`} srcset={client.file === 'client-restofit.webp' ? undefined : client.file === 'client-wakeup.webp' ? '/sites/goportals/client-wakeup-144w.webp 144w, /sites/goportals/client-wakeup.webp 300w' : client.file.endsWith('.webp') ? `/sites/goportals/${client.file.replace(/\.webp$/, '-144w.webp')} 144w, /sites/goportals/${client.file.replace(/\.webp$/, '-288w.webp')} 288w` : undefined} sizes="144px" alt="" width="150" height="75" loading="lazy" />}
+                </div>
+                <figcaption>{client.name}</figcaption>
+              </figure>)}
+            </div>)}
+          </div>
+        </div>)}
       </div>
+      <p class="client-proof-note"><span class="client-proof-note-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" /><path d="M3.5 12h17M12 3.5c2.2 2.3 3.3 5.1 3.3 8.5s-1.1 6.2-3.3 8.5c-2.2-2.3-3.3-5.1-3.3-8.5s1.1-6.2 3.3-8.5Z" /></svg></span>Already selling outside India: US, UK, UAE &amp; more</p>
     </div>
   </section>
 
-  <section class="content-section section-white" id="results">
-    <div class="page-container section-stack"><div class="section-heading-row"><SectionHeading eyebrow="CASE STUDIES" title="The numbers have a story behind them." /><a class="text-link" href="/sale/">Read all case studies <span aria-hidden="true">→</span></a></div>
-      <div class="case-study-grid case-study-grid-home">{caseStudies.map((study) => <CaseStudyCard study={study} compact />)}</div>
-    </div>
-  </section>
+  <ClientGrowth />
 
-  <section class="content-section section-soft" id="approach">
-    <div class="page-container section-stack"><SectionHeading eyebrow="HOW WE WORK" title="A clear route from first conversation to growth." />
+  <section class="content-section section-white home-process-section" id="approach">
+    <div class="page-container section-stack"><SectionHeading eyebrow="HOW WE WORK" title="A clear route from first conversation to growth." wide={true} />
       <ol class="process-grid">{processSteps.map((step, index) => <li><span class="process-dot">0{index + 1}</span><p class="eyebrow">{step.label}</p><h3>{step.title}</h3><p>{step.body}</p></li>)}</ol>
-      <div class="process-note">One point of contact. Category specialists across onboarding, operations and advertising.</div>
+      <div class="process-note"><strong>Full visibility, one point of contact.</strong> You get access to our own task management system to track every task and reach your POC and account manager — backed by category, catalogue and ads specialists.</div>
     </div>
   </section>
 
-  <section class="content-section section-white" id="industries">
-    <div class="page-container section-stack"><div class="section-heading-row"><SectionHeading eyebrow="CATEGORY KNOW-HOW" title="Different products. Different marketplace realities." /><p class="section-lede">Experience across the categories represented in the company profile.</p></div>
-      <div class="category-grid">{categories.map((category, index) => <article class="category-card"><span>0{index + 1}</span><h3>{category.name}</h3><p>{category.brands.slice(0, 4).join(' · ')}</p></article>)}</div>
+  <GoogleReviews />
+
+  <section class="content-section home-industries-section" id="industries" aria-labelledby="category-knowledge-title">
+    <div class="page-container section-stack"><div class="section-heading-row"><SectionHeading id="category-knowledge-title" eyebrow="CATEGORY KNOW-HOW" title="Our clients across different product categories" /><p class="section-lede">Experience across the categories represented in the company profile.</p></div>
+      <div class="category-grid">{categoryBrands.map((category, index) => <article class="category-card"><div class="category-card-heading"><span class="category-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={categoryIconPaths[index]} /></svg></span><h3>{category.name}</h3></div><div class="category-brand-grid" aria-label={`${category.name} brands`}>{category.brands.map((brand) => <div class="category-brand"><span class="category-brand-logo" style={brand.background ? `--category-brand-bg: ${brand.background}` : undefined}>{brand.file && <img src={`/sites/goportals/${brand.file}`} alt="" loading="lazy" width="72" height="30" />}</span><span>{brand.name}</span></div>)}</div></article>)}</div>
     </div>
   </section>
 
-  <section class="insight-callout content-section section-paper">
-    <div class="page-container insight-inner"><div><p class="eyebrow">FROM THE GO PORTALS JOURNAL</p><h2>{blogArticle.title}</h2><p>{blogArticle.description}</p></div><a class="button button-arrow" href="/blog/">Read the guide <span class="button-icon" aria-hidden="true">↗</span></a></div>
-  </section>
-
-  <section class="home-cta content-section section-dark"><div class="page-container home-cta-inner"><div><p class="eyebrow">THE NEXT STEP</p><h2>Let’s find the next move for your brand.</h2><p>Start with a free marketplace audit conversation.</p></div><a class="button button-light" href="/contact/">Talk to GoPortals <span aria-hidden="true">↗</span></a></div></section>
 </BaseLayout>

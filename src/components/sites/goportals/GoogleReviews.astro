@@ -1,0 +1,44 @@
+---
+const reviews = [
+  { name: 'Himani Gupta', source: 'Google review', rating: 5, quote: 'The services and the team are great and value for money.' },
+  { name: 'Om Matching', source: 'Google review', rating: 5, quote: 'Great work Launched over multiple Marketplaces and trained our team also' },
+  { name: 'Antony S. Pathadan', source: '', role: 'Co-Founder & Managing Director, NaturUp', rating: 4.5, quote: 'Awesome E-commerce marketing firm and had a great time working with Sahil and his team. The ease at which they explain and guide us in a field, in which we have minimum exposure is remarkable.' },
+  { name: 'Pranjal Sharma (Pranjal)', source: 'Google review', rating: 4, quote: 'Recently had a wonderful experience with GoPortals. I longed them for marketing of my security consultancy firm and it worked well. The impact in increase in customers was huge and quite significant.' },
+  { name: 'Varun Gandhi', source: 'Google review', rating: 4.5, quote: 'Great services, awesome team. Budget friendly.' },
+  { name: 'Sameer Agrawal', source: 'Google review', rating: 5, quote: 'I had a wonderful experience working with goPortals for my online business on amazon and Flipkart, they are very professional. I raised around 150% profit in my business after working with goPortals. Highly recommend.' },
+];
+const placeUrl = 'https://www.google.com/maps/place/GoPortal+Solutions/data=!4m2!3m1!1s0x0:0xd7ef18d69e115f56';
+---
+
+<section class="content-section google-reviews-section" aria-labelledby="google-reviews-title">
+  <div class="page-container google-reviews-inner">
+    <div class="google-reviews-heading">
+      <div>
+        <p class="eyebrow">WHAT CLIENTS SAY</p>
+        <h2 id="google-reviews-title">Real feedback from brands we support.</h2>
+        <p class="google-reviews-lede">Independent reviews from our verified Google business listing.</p>
+      </div>
+      <div class="google-reviews-meta" aria-label="Google rating">
+        <span class="google-mark" aria-hidden="true"><svg class="google-logo-svg" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 48c6.48 0 11.93-2.13 15.9-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.17 2.3-6.26 0-11.57-4-13.46-9.41l-7.98 6.19C6.51 42.62 14.61 48 24 48Z"/><path fill="#FBBC05" d="M2.55 36.36 10.53 30.17c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 18.47 0 22.72 0 27.14s.92 8.67 2.55 12.36Z"/><path fill="#4285F4" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.61 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.5 17.74 9.5 24 9.5Z"/><path fill="#34A853" d="M46.98 24.55c0-1.64-.15-3.22-.42-4.73H24v9h12.94c-.58 2.96-2.26 5.48-4.81 7.17l7.73 6c4.51-4.16 7.12-10.29 7.12-17.44Z"/></svg></span>
+        <span><strong>Google Reviews</strong><small>Verified business listing</small></span>
+      </div>
+    </div>
+    <div class="google-reviews-controls">
+      <a class="google-reviews-link" href={placeUrl} target="_blank" rel="noopener noreferrer">View all reviews on Google <span class="google-review-pointer" aria-hidden="true">👆</span></a>
+    </div>
+    <div class="google-reviews-carousel" data-case-carousel role="region" aria-label="Google reviews" tabindex="0">
+      <div class="google-reviews-track" data-carousel-track>
+        {reviews.map((review) => <article class="google-review-card" data-carousel-slide>
+          <div class="google-review-card-top"><span class="review-avatar" aria-hidden="true">{review.name.split(' ').map((part) => part[0]).join('').slice(0, 2)}</span><div><h3>{review.name}</h3>{review.role && <p class="review-role">{review.role}</p>}<p class="review-source">{review.source === 'Google review' && <svg class="google-mini-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 48c6.48 0 11.93-2.13 15.9-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.17 2.3-6.26 0-11.57-4-13.46-9.41l-7.98 6.19C6.51 42.62 14.61 48 24 48Z"/><path fill="#FBBC05" d="M2.55 36.36 10.53 30.17c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 18.47 0 22.72 0 27.14s.92 8.67 2.55 12.36Z"/><path fill="#4285F4" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.61 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.5 17.74 9.5 24 9.5Z"/><path fill="#34A853" d="M46.98 24.55c0-1.64-.15-3.22-.42-4.73H24v9h12.94c-.58 2.96-2.26 5.48-4.81 7.17l7.73 6c4.51-4.16 7.12-10.29 7.12-17.44Z"/></svg>}{review.source}</p></div></div>
+          {review.rating && <div class="review-stars" aria-label={`${review.rating} out of 5 stars`}>{'★'.repeat(Math.floor(review.rating))}{review.rating % 1 !== 0 && <span class="half-star" aria-hidden="true">★</span>}<span>{'★'.repeat(5 - Math.ceil(review.rating))}</span></div>}
+          <blockquote>“{review.quote}”</blockquote>
+        </article>)}
+      </div>
+    </div>
+    <div class="carousel-controls google-reviews-slider-controls" aria-label="Google reviews slider controls">
+      <button type="button" class="carousel-control" data-carousel-prev aria-label="Previous Google review">←</button>
+      <span data-carousel-status aria-live="polite">1 / 6</span>
+      <button type="button" class="carousel-control" data-carousel-next aria-label="Next Google review">→</button>
+    </div>
+  </div>
+</section>
