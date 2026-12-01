@@ -75,8 +75,11 @@ export function initInteractions(doc: Document, win: Pick<Window, 'matchMedia' |
   const backToTop = doc.querySelector<HTMLAnchorElement>('.floating-back-to-top');
   const pageScroll = doc.querySelector<HTMLElement>('#page-scroll');
   if (backToTop) {
+    let previousVisible = false;
     const updateBackToTop = () => {
       const visible = (pageScroll?.scrollTop ?? win.scrollY) > 320;
+      if (visible === previousVisible) return;
+      previousVisible = visible;
       backToTop.classList.toggle('is-visible', visible);
       backToTop.setAttribute('aria-hidden', String(!visible));
       backToTop.tabIndex = visible ? 0 : -1;
