@@ -15,7 +15,7 @@ const path = Astro.url.pathname;
     <nav id="main-navigation" class="main-navigation" aria-label="Main navigation">
       <ul class="nav-list">
         <li><a class="nav-link" href="/" aria-current={path === '/' ? 'page' : undefined}>Home</a></li>
-        <li><a class="nav-link" href="/about/" aria-current={path === '/about/' ? 'page' : undefined}>About</a></li>
+        <li><a class="nav-link" href="/about/" aria-current={path === '/about/' ? 'page' : undefined}>About Us</a></li>
         <li>
           <details class="nav-group nav-group-services">
             <summary aria-controls="navigation-panel-services">Services<span class="chevron" aria-hidden="true"></span></summary>
@@ -27,7 +27,7 @@ const path = Astro.url.pathname;
             </div>
           </details>
         </li>
-        {primaryNavigation.filter((item) => !['Home', 'About'].includes(item.label)).map((item) => (
+        {primaryNavigation.filter((item) => !['Home', 'About Us'].includes(item.label)).map((item) => (
           <li><a class="nav-link" href={item.href} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a></li>
         ))}
       </ul>

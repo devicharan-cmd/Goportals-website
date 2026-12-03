@@ -2,7 +2,7 @@ export const siteContact = {
   email: 'support@goportals.co',
   phone: '+91 85050 27350',
   phoneHref: 'tel:+918505027350',
-  emailHref: 'mailto:support@goportals.co?subject=Marketplace%20growth%20enquiry',
+  emailHref: 'https://mail.google.com/mail/?view=cm&fs=1&to=support%40goportals.co&su=Marketplace%20growth%20enquiry',
   whatsapp: 'https://wa.me/918505027350?text=Hi%20GoPortals%2C%20I%27d%20like%20to%20discuss%20marketplace%20growth.',
   city: 'Surat, Gujarat, India',
   streetAddress: 'U-58, 1st Floor, Atlanta Shopping Mall, Bhimrad-Althan Road, beside Manbhawan Sweets, Apcha Nagar',
@@ -12,9 +12,9 @@ export const siteContact = {
 } as const;
 
 export const socialLinks = [
-  { name: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61561741283434' },
-  { name: 'Instagram', href: 'https://www.instagram.com/goportals/' },
   { name: 'LinkedIn', href: 'https://www.linkedin.com/company/goportals/' },
+  { name: 'Instagram', href: 'https://www.instagram.com/goportals/' },
+  { name: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61561741283434' },
   { name: 'X', href: 'https://x.com/Goportalsol' },
 ] as const;
 
@@ -25,7 +25,7 @@ export const founders = [
 
 export const primaryNavigation = [
   { label: 'Home', href: '/' },
-  { label: 'About', href: '/about/' },
+  { label: 'About Us', href: '/about/' },
   { label: 'Case studies', href: '/sale/' },
   { label: 'Insights', href: '/blog/' },
   { label: 'UGC', href: '/ugc/' },
@@ -130,12 +130,12 @@ export const clients: readonly ClientLogo[] = [
 
 export const marketplaces = [
   { group: 'India', deck: 'Reach every Indian shopper', platforms: [
-    { name: 'Amazon India', logo: 'market-amazon.jpg', alt: 'Amazon' },
-    { name: 'Flipkart', logo: 'market-flipkart.jpg', alt: 'Flipkart' },
-    { name: 'Myntra', logo: 'market-myntra.jpg', alt: 'Myntra' },
-    { name: 'Nykaa', logo: 'market-nykaa-fashion.jpg', alt: 'Nykaa Fashion' },
+    { name: 'Amazon India', logo: 'market-amazon.webp', alt: 'Amazon' },
+    { name: 'Flipkart', logo: 'market-flipkart.webp', alt: 'Flipkart' },
+    { name: 'Myntra', logo: 'market-myntra.webp', alt: 'Myntra' },
+    { name: 'Nykaa', logo: 'market-nykaa-fashion.webp', alt: 'Nykaa Fashion' },
     { name: 'Tira', logo: 'market-tira.webp', alt: 'Tira' },
-    { name: 'AJIO', logo: 'market-ajio.jpg', alt: 'AJIO' },
+    { name: 'AJIO', logo: 'market-ajio.webp', alt: 'AJIO' },
     { name: 'JioMart', logo: 'market-jiomart.jpg', alt: 'JioMart' },
   ] },
   { group: 'Quick commerce', deck: 'Meet quick-commerce demand', platforms: [

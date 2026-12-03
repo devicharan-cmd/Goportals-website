@@ -10,23 +10,50 @@ interface Props {
   visualLabel?: string;
   theme?: string;
   parent?: { label: string; href: string };
+  breadcrumb?: string;
+  titleLines?: [string, string];
 }
-const { eyebrow, title, description, image, imageAlt = '', visualLabel, theme = 'default', parent } = Astro.props;
+const { eyebrow, title, description, image, imageAlt = '', visualLabel, theme = 'default', parent, breadcrumb, titleLines } = Astro.props;
+const aboutMarketplaces = [
+  { name: 'Amazon', logo: 'marketplace-amazon-135w.webp', alt: 'Amazon' },
+  { name: 'Flipkart', logo: 'marketplace-flipkart-135w.webp', alt: 'Flipkart' },
+  { name: 'Meesho', logo: 'marketplace-meesho-135w.webp', alt: 'Meesho' },
+  { name: 'Myntra', logo: 'marketplace-myntra-135w.webp', alt: 'Myntra' },
+  { name: 'Nykaa', logo: 'marketplace-nykaa-135w.webp', alt: 'Nykaa' },
+  { name: 'Tira', logo: 'market-tira.webp', alt: 'Tira' },
+  { name: 'AJIO', logo: 'marketplace-ajio-135w.webp', alt: 'AJIO' },
+  { name: 'JioMart', logo: 'marketplace-jiomart-135w.webp', alt: 'JioMart' },
+  { name: 'Blinkit', logo: 'marketplace-blinkit-135w.webp', alt: 'Blinkit' },
+  { name: 'Zepto', logo: 'marketplace-zepto-135w.webp', alt: 'Zepto' },
+  { name: 'Instamart', logo: 'marketplace-instamart-135w.webp', alt: 'Swiggy Instamart' },
+  { name: 'Flipkart Minutes', logo: 'marketplace-flipkart-minutes-135w.webp', alt: 'Flipkart Minutes' },
+  { name: 'Walmart', logo: 'marketplace-walmart-135w.webp', alt: 'Walmart' },
+  { name: 'Etsy', logo: 'marketplace-etsy-135w.webp', alt: 'Etsy' },
+  { name: 'Noon', logo: 'marketplace-noon-135w.webp', alt: 'Noon' },
+  { name: 'Takealot', logo: 'market-takealot.svg', alt: 'Takealot' },
+] as const;
 ---
 <section class:list={['page-hero', `theme-${theme}`]}>
   <div class="page-container page-hero-grid">
     <div class="page-hero-copy">
-      <Breadcrumbs current={title} parent={parent} />
-      <p class="eyebrow">{eyebrow}</p>
-      <h1>{title}</h1>
+      <Breadcrumbs current={breadcrumb ?? title} parent={parent} />
+      <p class:list={['eyebrow', theme === 'about' && 'about-hero-eyebrow']}>{eyebrow}</p>
+      <h1>{titleLines ? <><span>{titleLines[0]}</span><br /><span>{titleLines[1]}</span></> : title}</h1>
       <p class="page-hero-description">{description}</p>
-      <div class="hero-actions"><a class="button button-arrow" href="/contact/">Talk through your next step <span class="button-icon" aria-hidden="true">↗</span></a><a class="underlined-link" href="/sale/">Explore client growth <span aria-hidden="true">→</span></a></div>
+      {theme === 'about' && <>
+        <p class="eyebrow page-hero-marketplaces-label">MARKETPLACES WE RUN FOR OUR BRANDS</p>
+        <div class="page-hero-marketplace-cards" aria-label="Marketplaces we run for our brands">
+          {aboutMarketplaces.map((marketplace) => <div class:list={['page-hero-marketplace-card', marketplace.name === 'Flipkart Minutes' && 'is-long', marketplace.name === 'JioMart' && 'is-jiomart', marketplace.name === 'Instamart' && 'is-instamart']}><img src={`/sites/goportals/${marketplace.logo}`} alt={marketplace.alt} width="28" height="24" loading="eager" decoding="async" /><span>{marketplace.name}</span></div>)}
+        </div>
+      </>}
+      {theme !== 'about' && <div class="hero-actions"><a class="button button-arrow hero-audit-button" href="/contact/"><span class="eyebrow-dot hero-audit-dot" aria-hidden="true"></span><span>Talk through your next step</span><span class="button-icon" aria-hidden="true">→</span></a><a class="underlined-link" href="/sale/">Explore client growth <span aria-hidden="true">→</span></a></div>}
     </div>
     {image && <figure class="page-hero-visual">
       <img src={`/sites/goportals/${image}`} alt={imageAlt} width="1200" height="900" fetchpriority="high" />
       {visualLabel && <figcaption>{visualLabel}</figcaption>}
       <span class="visual-index" aria-hidden="true">G / P</span>
     </figure>}
+    {theme === 'about' && <div class="hero-actions page-hero-actions-below"><a class="button button-arrow hero-audit-button" href="/contact/"><span class="eyebrow-dot hero-audit-dot" aria-hidden="true"></span><span>Talk through your next step</span><span class="button-icon" aria-hidden="true">→</span></a><a class="underlined-link" href="/sale/">Explore client growth <span aria-hidden="true">→</span></a></div>}
     {!image && <div class="page-hero-wordmark" aria-hidden="true"><img src="/sites/goportals/puzzle.svg" alt="" width="90" height="90" /><span>Go beyond<br />limit.</span></div>}
   </div>
 </section>

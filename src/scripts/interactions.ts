@@ -6,6 +6,38 @@ export function initInteractions(doc: Document, win: Pick<Window, 'matchMedia' |
     cleanups.push(() => target.removeEventListener(type, handler));
   };
 
+  const journeyStats = doc.querySelector<HTMLElement>('.about-journey-stats');
+  const countValues = journeyStats ? [...journeyStats.querySelectorAll<HTMLElement>('[data-count-target]')] : [];
+  if (countValues.length && 'IntersectionObserver' in window) {
+    const reducedMotion = win.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const renderValue = (element: HTMLElement, value: number) => {
+      const prefix = element.dataset.countPrefix ?? '';
+      const suffix = element.dataset.countSuffix ?? '';
+      element.textContent = `${prefix}${value}${suffix}`;
+    };
+    const finish = () => countValues.forEach((element) => renderValue(element, Number(element.dataset.countTarget ?? 0)));
+    if (reducedMotion) finish();
+    else {
+      let started = false;
+      const observer = new IntersectionObserver((entries) => {
+        if (started || !entries.some((entry) => entry.isIntersecting)) return;
+        started = true;
+        const startedAt = performance.now();
+        const duration = 1400;
+        const animate = (now: number) => {
+          const progress = Math.min((now - startedAt) / duration, 1);
+          const eased = 1 - ((1 - progress) ** 3);
+          countValues.forEach((element) => renderValue(element, Math.round(Number(element.dataset.countTarget ?? 0) * eased)));
+          if (progress < 1) window.requestAnimationFrame(animate);
+        };
+        window.requestAnimationFrame(animate);
+        observer.disconnect();
+      }, { threshold: 0.35 });
+      observer.observe(journeyStats);
+      cleanups.push(() => observer.disconnect());
+    }
+  }
+
   const mobile = win.matchMedia('(max-width: 1100px)');
   const header = doc.querySelector<HTMLElement>('.site-header');
   const navigation = doc.querySelector<HTMLElement>('#main-navigation');
@@ -77,7 +109,12 @@ export function initInteractions(doc: Document, win: Pick<Window, 'matchMedia' |
   if (backToTop) {
     let previousVisible = false;
     const updateBackToTop = () => {
-      const visible = (pageScroll?.scrollTop ?? win.scrollY) > 320;
+      const scrollTop = pageScroll?.scrollTop ?? win.scrollY;
+      const scrollHeight = pageScroll?.scrollHeight ?? doc.documentElement.scrollHeight;
+      const viewportHeight = pageScroll?.clientHeight ?? win.innerHeight;
+      const progress = scrollHeight > viewportHeight ? (scrollTop / (scrollHeight - viewportHeight)) * 100 : 0;
+      backToTop.style.setProperty('--scroll-progress', `${Math.min(100, Math.max(0, progress))}%`);
+      const visible = scrollTop > 320;
       if (visible === previousVisible) return;
       previousVisible = visible;
       backToTop.classList.toggle('is-visible', visible);

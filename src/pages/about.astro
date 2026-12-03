@@ -6,7 +6,29 @@ import FounderProfiles from '../components/sites/goportals/FounderProfiles.astro
 import { processSteps, siteContact } from '../data/website';
 ---
 <BaseLayout title="About GoPortals" description="Meet GoPortals, a founder-led e-commerce and quick-commerce growth partner helping brands launch, run and scale marketplace operations." canonicalPath="/about/">
-  <PageHero eyebrow="ABOUT GO PORTALS" title="Focused work. Category by category." description="GoPortals helps brands build stronger marketplace foundations and grow with dedicated, hands-on support across e-commerce and quick commerce." image="mosaic-packing.jpg" imageAlt="Marketplace orders prepared for dispatch" visualLabel="A marketplace growth team, close to the day-to-day work" theme="about" />
+  <PageHero eyebrow="ABOUT GOPORTALS" title="We Don't Just List Products. We Build Brands." titleLines={["We Don't Just List Products.", "We Build Brands."]} breadcrumb="About Us" description="GoPortals is India's trusted ecommerce growth partner — helping brands launch, scale, and lead across Amazon, Flipkart, Meesho, and beyond. Backed by experience with 150+ brands onboarded, managed, or advised. GoPortals helps brands build stronger marketplace foundations and grow with dedicated, hands-on support across e-commerce and quick commerce." image="mosaic-packing.jpg" imageAlt="Marketplace orders prepared for dispatch" visualLabel="A marketplace growth team, close to the day-to-day work" theme="about" />
+  <section class="content-section section-paper about-journey" aria-labelledby="about-journey-title">
+    <div class="page-container about-journey-grid">
+      <div class="about-journey-story">
+        <p class="eyebrow">OUR JOURNEY</p>
+        <h2 id="about-journey-title"><span>From marketplace foundations to</span><br /><span>brand growth systems.</span></h2>
+        <p>GoPortals began in 2023 with a practical mission: help direct-to-consumer brands make marketplace growth easier to operate and easier to measure. From listing and catalogue work to account management, advertising and marketplace SEO, we bring the day-to-day details into one connected operating rhythm.</p>
+        <p>As our work has grown, so has the playbook. We now support brands with consultation, audits, training and quick-commerce workflows across the marketplaces where their customers shop. Our work also spans account management, listing optimisation, A+ content, PPC campaigns, advertising and procurement.</p>
+        <div class="about-journey-stats" aria-label="GoPortals at a glance">
+          <div><strong data-count-target="150" data-count-suffix="+">150+</strong><span>Brands onboarded, managed or advised</span></div>
+          <div><strong data-count-target="55" data-count-prefix="₹" data-count-suffix=" Cr+">₹55 Cr+</strong><span>Monthly sales across the accounts we manage</span></div>
+          <div><strong data-count-target="5" data-count-suffix="x">5x</strong><span>Median return on ad spend for managed brands</span></div>
+          <div><strong data-count-target="17" data-count-suffix="+">17+</strong><span>Marketplaces and quick-commerce apps</span></div>
+        </div>
+      </div>
+      <ol class="about-journey-timeline" aria-label="GoPortals journey timeline">
+          <li><span class="about-journey-year">2023</span><p>GoPortals was founded in Surat to help D2C brands build stronger marketplace foundations.</p></li>
+          <li><span class="about-journey-year">2024</span><p>Our operating playbook expanded across listings, catalogue optimisation, account operations and advertising.</p></li>
+          <li><span class="about-journey-year">2025</span><p>Consultation, audits, training and quick-commerce workflows became part of the connected support model.</p></li>
+          <li><span class="about-journey-year">2026</span><p>GoPortals now brings seven services to brands selling across 17 e-commerce and quick-commerce marketplaces.</p></li>
+      </ol>
+    </div>
+  </section>
   <section class="content-section section-paper"><div class="page-container about-story-grid"><div><p class="eyebrow">OUR POINT OF VIEW</p><h2>Marketplace growth is built in the details.</h2></div><div><p>Every category has its own customer expectations, marketplace rules and operating rhythm. GoPortals pairs brands with specialists who understand those differences and connects the launch process with catalogue management, advertising and account health.</p><p>The team’s mission is to help brands scale by strengthening their foundations and building sustainable growth through focused execution.</p><a class="text-link" href="/services/">Explore how we help <span aria-hidden="true">→</span></a></div></div></section>
   <section class="content-section section-white"><div class="page-container section-stack"><SectionHeading eyebrow="FOUNDER-LED" title="Personally invested in the brands we work with." /><FounderProfiles showPhone /></div></section>
   <section class="content-section section-dark"><div class="page-container section-stack"><SectionHeading eyebrow="OUR APPROACH" title="Understand the account. Agree the work. Keep learning." /><ol class="process-grid">{processSteps.map((step, index) => <li><span class="process-dot">0{index + 1}</span><p class="eyebrow">{step.label}</p><h3>{step.title}</h3><p>{step.body}</p></li>)}</ol><div class="process-note">A clear scope, category specialists and one point of contact.</div></div></section>
