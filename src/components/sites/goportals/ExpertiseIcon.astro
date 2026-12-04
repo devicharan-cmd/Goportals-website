@@ -1,0 +1,13 @@
+---
+interface Props { kind: number }
+const { kind } = Astro.props;
+---
+<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+  {kind === 0 && <><path d="M8 21h32" /><path d="m10 21 3-8h22l3 8" /><path d="M12 21v17h24V21" /><path d="M18 27h12v11H18z" /></>}
+  {kind === 1 && <><path d="M9 38V10" /><path d="M9 38h31" /><path d="m14 30 8-8 6 5 10-13" /></>}
+  {kind === 2 && <><circle cx="24" cy="24" r="16" /><path d="M8 24h32M24 8c5 5 7 10 7 16s-2 11-7 16c-5-5-7-10-7-16s2-11 7-16Z" /></>}
+  {kind === 3 && <><path d="M24 7a11 11 0 0 0-7 19c2 2 3 4 3 6h8c0-2 1-4 3-6a11 11 0 0 0-7-19Z" /><path d="M20 37h8M21 41h6" /></>}
+  {kind === 4 && <><path d="m30 8 10 10-19 19-12 3 3-12L30 8Z" /><path d="m25 13 10 10M13 35l6-6" /></>}
+  {kind === 5 && <><circle cx="24" cy="24" r="15" /><circle cx="24" cy="24" r="7" /><circle cx="24" cy="24" r="2" /></>}
+  {kind === 6 && <><path d="m29 8 11 11-8 8-11-11 8-8Z" /><path d="m21 16-8 8M11 29l-3 11 11-3M29 27 18 38" /></>}
+</svg>

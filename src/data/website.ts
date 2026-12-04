@@ -155,11 +155,11 @@ export const marketplaces = [
 ] as const;
 
 export const categories = [
-  { name: 'Home & Living', brands: ['Pepperfry', 'Wakeup', 'Restofit', 'OPAA Homes', 'LuvBath', 'Dolfit', 'Georgic', 'Aqua Libra'] },
+  { name: 'Home & Living', brands: ['Pepperfry', 'Wakeup', 'Restofit', 'OPAA Homes', 'LuvBath', 'Dolfit', 'Aqua Libra'] },
   { name: 'Fashion', brands: ['French Crown', 'Filori Studio', 'Rekha Maniyar', 'The Tinted Story', 'Wanderlooms', 'Kottonmantra', 'Marca Disati', 'Jalbala'] },
   { name: 'Beauty & Wellness', brands: ['Frizty', 'Vensia', 'Malu Healthcare', 'Skin Element', 'Bayla Skin', 'Aesthetic Nation', 'Authentic Biotics', 'Georgic'] },
   { name: 'Food & FMCG', brands: ['Karaki Origins', 'Jivraj Tea', 'Naturup', 'Troovy', 'Hydra Kombucha', 'Kosintta', 'Tencha', 'Vediko Origins'] },
-  { name: 'Electronics & More', brands: ['Jkobi', 'Briqre', 'Walta', 'Pebirds', 'Georgic', 'Intl. Gift House', 'Eatons'] },
+  { name: 'Electronics & More', brands: ['Jkobi', 'Briqre', 'Walta', 'Pebirds', 'Intl. Gift House', 'Eatons'] },
 ] as const;
 
 export const caseStudies = [

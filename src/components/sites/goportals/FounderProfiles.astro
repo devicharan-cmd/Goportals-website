@@ -1,12 +1,13 @@
 ---
 import { founders } from '../../../data/website';
 
-interface Props { compact?: boolean; showPhone?: boolean }
-const { compact = false, showPhone = false } = Astro.props;
+interface Props { compact?: boolean; showPhone?: boolean; founderIndex?: number }
+const { compact = false, showPhone = false, founderIndex } = Astro.props;
+const visibleFounders = founderIndex === undefined ? founders : [founders[founderIndex]];
 ---
-<div class:list={['founder-grid', { 'founder-grid-compact': compact }]}>
-  {founders.map((founder) => <article>
+<div class:list={['founder-grid', { 'founder-grid-compact': compact, 'founder-grid-featured': showPhone && !compact }]}>
+  {visibleFounders.map((founder) => <article>
     <img src={`/sites/goportals/${founder.image}`} alt={`${founder.name}, GoPortals co-founder`} width="600" height="720" loading="lazy" />
-    <div><p class="eyebrow">CO-FOUNDER</p><h3>{founder.name}</h3><a href={founder.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>{showPhone && <a href={founder.phoneHref}>{founder.phone}</a>}</div>
+    <div><h3>{founder.name}</h3><p class="eyebrow">CO-FOUNDER</p><a href={founder.linkedin} target="_blank" rel="noreferrer"><span class="linkedin-icon" aria-hidden="true">in</span> Connect on LinkedIn <span aria-hidden="true">↗</span></a>{showPhone && <a href={founder.phoneHref}>{founder.phone}</a>}</div>
   </article>)}
 </div>

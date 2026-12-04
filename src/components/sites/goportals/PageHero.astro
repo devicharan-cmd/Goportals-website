@@ -46,14 +46,14 @@ const aboutMarketplaces = [
           {aboutMarketplaces.map((marketplace) => <div class:list={['page-hero-marketplace-card', marketplace.name === 'Flipkart Minutes' && 'is-long', marketplace.name === 'JioMart' && 'is-jiomart', marketplace.name === 'Instamart' && 'is-instamart']}><img src={`/sites/goportals/${marketplace.logo}`} alt={marketplace.alt} width="28" height="24" loading="eager" decoding="async" /><span>{marketplace.name}</span></div>)}
         </div>
       </>}
-      {theme !== 'about' && <div class="hero-actions"><a class="button button-arrow hero-audit-button" href="/contact/"><span class="eyebrow-dot hero-audit-dot" aria-hidden="true"></span><span>Talk through your next step</span><span class="button-icon" aria-hidden="true">→</span></a><a class="underlined-link" href="/sale/">Explore client growth <span aria-hidden="true">→</span></a></div>}
+      {theme !== 'about' && <div class="hero-actions"><a class="button button-arrow hero-audit-button" href="/contact/"><span class="eyebrow-dot hero-audit-dot" aria-hidden="true"></span><span>Contact us</span><span class="button-icon" aria-hidden="true">→</span></a><a class="underlined-link" href="/sale/">Explore client growth <span aria-hidden="true">→</span></a></div>}
     </div>
     {image && <figure class="page-hero-visual">
       <img src={`/sites/goportals/${image}`} alt={imageAlt} width="1200" height="900" fetchpriority="high" />
       {visualLabel && <figcaption>{visualLabel}</figcaption>}
       <span class="visual-index" aria-hidden="true">G / P</span>
     </figure>}
-    {theme === 'about' && <div class="hero-actions page-hero-actions-below"><a class="button button-arrow hero-audit-button" href="/contact/"><span class="eyebrow-dot hero-audit-dot" aria-hidden="true"></span><span>Talk through your next step</span><span class="button-icon" aria-hidden="true">→</span></a><a class="underlined-link" href="/sale/">Explore client growth <span aria-hidden="true">→</span></a></div>}
+    {theme === 'about' && <div class="hero-actions page-hero-actions-below"><a class="button button-arrow hero-audit-button" href="/contact/"><span class="eyebrow-dot hero-audit-dot" aria-hidden="true"></span><span>Contact us</span><span class="button-icon" aria-hidden="true">→</span></a><a class="underlined-link" href="/sale/">Explore client growth <span aria-hidden="true">→</span></a></div>}
     {!image && <div class="page-hero-wordmark" aria-hidden="true"><img src="/sites/goportals/puzzle.svg" alt="" width="90" height="90" /><span>Go beyond<br />limit.</span></div>}
   </div>
 </section>
