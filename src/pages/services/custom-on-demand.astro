@@ -1,0 +1,7 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ServicePage from '../../components/sites/goportals/ServicePage.astro';
+import { services } from '../../data/website';
+const service = services.find((item) => item.id === 'custom-on-demand')!;
+---
+<BaseLayout title="Custom, On-Demand marketplace support" description="Get specialist help for defined marketplace tasks, including reinstatement, catalogue fixes, content and research." canonicalPath="/services/custom-on-demand/"><ServicePage service={service} /></BaseLayout>

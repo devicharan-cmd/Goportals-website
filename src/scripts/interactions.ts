@@ -61,10 +61,13 @@ export function initInteractions(doc: Document, win: Pick<Window, 'matchMedia' |
   });
 
   groups.forEach((group) => {
-    listen(group, 'pointerenter', () => {
+    const hoverRegion = group.matches('.nav-group-services')
+      ? group.closest('.nav-services-item') ?? group
+      : group;
+    listen(hoverRegion, 'pointerenter', () => {
       if (!mobile.matches) { closeGroups(group); group.open = true; }
     });
-    listen(group, 'pointerleave', () => {
+    listen(hoverRegion, 'pointerleave', () => {
       if (!mobile.matches && !group.contains(doc.activeElement)) group.open = false;
     });
     const summary = group.querySelector('summary');

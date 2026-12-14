@@ -12,8 +12,9 @@ interface Props {
   parent?: { label: string; href: string };
   breadcrumb?: string;
   titleLines?: [string, string];
+  showAudiences?: boolean;
 }
-const { eyebrow, title, description, image, imageAlt = '', visualLabel, theme = 'default', parent, breadcrumb, titleLines } = Astro.props;
+const { eyebrow, title, description, image, imageAlt = '', visualLabel, theme = 'default', parent, breadcrumb, titleLines, showAudiences = false } = Astro.props;
 const aboutMarketplaces = [
   { name: 'Amazon', logo: 'marketplace-amazon-135w.webp', alt: 'Amazon' },
   { name: 'Flipkart', logo: 'marketplace-flipkart-135w.webp', alt: 'Flipkart' },
@@ -31,6 +32,23 @@ const aboutMarketplaces = [
   { name: 'Etsy', logo: 'marketplace-etsy-135w.webp', alt: 'Etsy' },
   { name: 'Noon', logo: 'marketplace-noon-135w.webp', alt: 'Noon' },
   { name: 'Takealot', logo: 'market-takealot.svg', alt: 'Takealot' },
+] as const;
+const servicesAudiences = [
+  {
+    route: 'INDIA → INDIA',
+    title: 'Indian brands growing at home',
+    description: 'Launch on Amazon, Flipkart, Myntra, Nykaa and quick-commerce apps — then scale profitably, category by category.',
+  },
+  {
+    route: 'INDIA → WORLD',
+    title: 'Indian brands going global',
+    description: 'Take your catalogue to Amazon US, UK and UAE, Walmart, Etsy, Noon and Takealot — set up, compliant and selling.',
+  },
+  {
+    route: 'WORLD → INDIA & BEYOND',
+    title: 'US, UK & UAE brands',
+    description: "Enter India's marketplaces and 10-minute delivery apps, or expand across more Amazon stores — one team running it end to end.",
+  },
 ] as const;
 ---
 <section class:list={['page-hero', `theme-${theme}`]}>
@@ -55,5 +73,15 @@ const aboutMarketplaces = [
     </figure>}
     {theme === 'about' && <div class="hero-actions page-hero-actions-below"><a class="button button-arrow hero-audit-button" href="/contact/"><span class="eyebrow-dot hero-audit-dot" aria-hidden="true"></span><span>Contact us</span><span class="button-icon" aria-hidden="true">→</span></a><a class="underlined-link" href="/sale/">Explore client growth <span aria-hidden="true">→</span></a></div>}
     {!image && <div class="page-hero-wordmark" aria-hidden="true"><img src="/sites/goportals/puzzle.svg" alt="" width="90" height="90" /><span>Go beyond<br />limit.</span></div>}
+    {theme === 'services' && showAudiences && <div class="services-audiences">
+      <p class="eyebrow services-audiences-label">WHO WE WORK WITH</p>
+      <div class="services-audience-grid">
+        {servicesAudiences.map((audience) => <article class="services-audience-card">
+          <p class="services-audience-route">{audience.route}</p>
+          <h2>{audience.title}</h2>
+          <p class="services-audience-description">{audience.description}</p>
+        </article>)}
+      </div>
+    </div>}
   </div>
 </section>

@@ -36,12 +36,12 @@ Research was completed on 2026-11-27 before implementation. Primary sources were
 | `/about/` | Company story, approach and co-founders; `src/pages/about.astro` |
 | `/services/` | Seven-service directory; `src/pages/services/index.astro` |
 | `/onboarding/` | Onboarding; `src/pages/onboarding.astro` |
-| `/listing/` | Listings, setup and approvals; `src/pages/listing.astro` |
-| `/account-management/` | Account management; `src/pages/account-management.astro` |
-| `/ads-scaling/` | Marketplace advertising; `src/pages/ads-scaling.astro` |
-| `/custom-on-demand/` | Specialist on-demand marketplace work; `src/pages/custom-on-demand.astro` |
-| `/consultation/` | Consultation and audit; `src/pages/consultation.astro` |
-| `/training/` | Marketplace training; `src/pages/training.astro` |
+| `/services/listing/` | Listings, setup and approvals; `src/pages/services/listing.astro` |
+| `/services/account-management/` | Account management; `src/pages/services/account-management.astro` |
+| `/services/ads-scaling/` | Marketplace advertising; `src/pages/services/ads-scaling.astro` |
+| `/services/custom-on-demand/` | Specialist on-demand marketplace work; redirects to the relevant audit page; `src/pages/services/custom-on-demand.astro` |
+| `/services/consultation/` | Consultation and audit; `src/pages/services/consultation.astro` |
+| `/services/training/` | Marketplace training; `src/pages/services/training.astro` |
 | `/sale/` | Three documented case studies; `src/pages/sale.astro` |
 | `/blog/` | Existing 2026 ecommerce guide; `src/pages/blog.astro` |
 | `/ugc/` | Existing agency UGC inquiry purpose; `src/pages/ugc.astro` |

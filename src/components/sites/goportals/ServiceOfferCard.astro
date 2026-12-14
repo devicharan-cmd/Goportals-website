@@ -1,0 +1,14 @@
+---
+import { serviceOffers } from '../../../data/website';
+
+interface Props { service: typeof serviceOffers[number] }
+const { service } = Astro.props;
+---
+<a class={`service-offer-card theme-${service.theme}`} href={service.href}>
+  <img src={`/sites/goportals/${service.icon}`} alt="" width="46" height="46" loading="lazy" decoding="async" />
+  <p class="service-offer-card-label">{service.body}</p>
+  <h3>{service.title}</h3>
+  <ul>{service.points.map((point) => <li>{point}</li>)}</ul>
+  <p class="service-offer-callout"><strong>{service.calloutLabel}</strong> {service.callout}</p>
+  <span class="service-offer-arrow" aria-hidden="true">→</span>
+</a>

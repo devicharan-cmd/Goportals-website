@@ -1,0 +1,45 @@
+---
+import { marketplaces } from '../../../data/website';
+import SectionHeading from './SectionHeading.astro';
+
+const homepageMarketplaceLogos: Record<string, string> = {
+  'Amazon India': 'marketplace-amazon-135w.webp',
+  Flipkart: 'marketplace-flipkart-135w.webp',
+  Myntra: 'marketplace-myntra-135w.webp',
+  Nykaa: 'marketplace-nykaa-135w.webp',
+  Tira: 'market-tira.webp',
+  AJIO: 'marketplace-ajio-135w.webp',
+  JioMart: 'marketplace-jiomart-135w.webp',
+  Blinkit: 'marketplace-blinkit-135w.webp',
+  Zepto: 'marketplace-zepto-135w.webp',
+  'Swiggy Instamart': 'marketplace-instamart-135w.webp',
+  'Flipkart Minutes': 'marketplace-flipkart-minutes-135w.webp',
+  'Amazon Now': 'marketplace-amazon-135w.webp',
+  'Amazon Global': 'marketplace-amazon-135w.webp',
+  Walmart: 'marketplace-walmart-135w.webp',
+  Etsy: 'marketplace-etsy-135w.webp',
+  Noon: 'marketplace-noon-135w.webp',
+  Takealot: 'market-takealot.svg',
+};
+---
+<section class="where-we-sell-section" aria-labelledby="where-we-sell-title">
+  <div class="page-container section-stack">
+    <SectionHeading id="where-we-sell-title" eyebrow="WHERE WE SELL" title="17 platforms. One team runs them all." />
+    <div class="where-we-sell-grid">
+      {marketplaces.map((marketplace) => <article class:list={['where-we-sell-group', `where-we-sell-${marketplace.group.toLowerCase().replaceAll(' ', '-')}`]}>
+        <header>
+          <h3>{marketplace.group === 'India' ? 'India marketplaces' : marketplace.group}</h3>
+          <p>{marketplace.group === 'India' ? 'Reach every Indian shopper' : marketplace.group === 'Quick commerce' ? '10-minute delivery apps' : 'US, UK, UAE, Middle East, Africa'}</p>
+        </header>
+        <div class="where-we-sell-platforms">
+          {marketplace.platforms.map((platform) => <div class:list={['where-we-sell-platform', platform.name === 'JioMart' && 'where-we-sell-platform-jiomart']}>
+            {homepageMarketplaceLogos[platform.name]
+              ? <img src={`/sites/goportals/${homepageMarketplaceLogos[platform.name]}`} alt={platform.alt} width="135" height="64" loading="lazy" decoding="async" />
+              : <span class="where-we-sell-platform-name">{platform.name}</span>}
+          </div>)}
+        </div>
+      </article>)}
+    </div>
+    <p class="where-we-sell-note">Amazon Global covers Amazon.com (US), Amazon.co.uk and Amazon.ae, plus other Amazon stores on request.</p>
+  </div>
+</section>

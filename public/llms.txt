@@ -13,16 +13,17 @@
 
 ## Services
 
-- [Marketplace listing and catalogue management](/listing/): keyword research, product titles and descriptions, listing SEO, A+ content, catalogue uploads, variations, pricing and marketplace approvals.
-- [Marketplace account management](/account-management/): account health, listing issues, inventory, pricing, promotions, reviews, returns and reporting.
-- [Marketplace advertising and SEO](/ads-scaling/): marketplace advertising management and search optimization for paid and organic discovery.
-- [Brand consultation](/consultation/): marketplace positioning, category and competitor analysis, and growth priorities.
-- [Brand and marketplace audit](/brand-audit/): account, listing, marketplace SEO and advertising review to identify gaps and improvement areas.
-- [E-commerce training](/training/): practical marketplace training for founders, in-house teams and people building ecommerce operations skills.
+- [Onboarding](/onboarding/): platform selection, seller account setup, brand registry, documentation and fulfilment preparation.
+- [Listing, setup and approvals](/services/listing/): keyword research, catalogue content, product data, listing setup and marketplace approvals.
+- [Account management](/services/account-management/): account health, listing issues, inventory, pricing, promotions, reviews, returns and reporting.
+- [Ads and scaling](/services/ads-scaling/): marketplace advertising and search optimization for paid and organic discovery.
+- [Custom, on-demand support](/services/custom-on-demand/): specialist help for a defined marketplace task.
+- [Consultation](/services/consultation/): marketplace positioning, category and competitor analysis, and growth priorities.
+- [Training](/services/training/): practical marketplace training for founders, in-house teams and people building ecommerce operations skills.
 
 ## Process
 
-- [Marketplace launch process](/onboarding/): marketplace choice, seller account setup, documentation, catalogue preparation, listings and approvals. Setup and onboarding are process steps, not standalone services.
+- The onboarding page also describes the launch workflow, from marketplace choice through listings and approvals.
 
 ## Marketplace coverage
 
@@ -38,7 +39,7 @@
 
 - [Home](/): marketplace growth across launch, operations, advertising and support.
 - [About GoPortals](/about/): company approach and co-founders.
-- [Services overview](/services/): six service areas across listing management, account management, advertising and SEO, consultation, audits and training.
+- [Services overview](/services/): seven offers across onboarding, listing setup, account management, ads, custom support, consultation and training.
 - [Insights](/blog/): “The Ultimate Guide to Grow Your eCommerce Business in 2026”.
 - [UGC enquiries](/ugc/): existing UGC inquiry route for agencies; not a general photography or production service.
 - [Contact](/contact/): email, phone, WhatsApp, the Surat office location and an embedded map. The frontend inquiry form does not transmit or store submissions.

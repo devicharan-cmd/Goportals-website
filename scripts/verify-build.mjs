@@ -5,9 +5,15 @@ import { Window } from 'happy-dom';
 
 const output = new URL('../dist/', import.meta.url);
 const routes = [
-  '/', '/about/', '/services/', '/onboarding/', '/listing/', '/account-management/',
-  '/ads-scaling/', '/consultation/', '/brand-audit/', '/training/', '/sale/', '/blog/', '/ugc/', '/contact/',
+  '/', '/about/', '/services/', '/onboarding/', '/services/listing/', '/services/account-management/',
+  '/services/ads-scaling/', '/services/consultation/', '/services/brand-audit/', '/services/training/', '/sale/', '/blog/', '/ugc/', '/contact/',
 ];
+const redirectRoutes = [
+  '/services/custom-on-demand/', '/listing/', '/account-management/', '/ads-scaling/',
+  '/consultation/', '/brand-audit/', '/training/', '/custom-on-demand/',
+];
+const localRoutes = [...routes, ...redirectRoutes];
+const sitemapRoutes = routes;
 const localFiles = new Set();
 const titles = new Set();
 for (const route of routes) {
@@ -32,7 +38,7 @@ for (const route of routes) {
       if (href?.startsWith('#')) assert.ok(doc.getElementById(href.slice(1)), `${route} has a broken fragment: ${href}`);
       if (href?.startsWith('/')) {
         const destination = href.split('#')[0];
-        assert.ok(routes.includes(destination), `${route} links to an unlisted local route: ${href}`);
+        assert.ok(localRoutes.includes(destination), `${route} links to an unlisted local route: ${href}`);
       }
       assert.doesNotMatch(href ?? '', /^https?:\/\/(www\.)?goportals\.co\/(?!$)/, `Internal link should be local: ${href}`);
     }
@@ -67,5 +73,5 @@ for (const asset of manifest.assets) {
 for (const file of ['llms.txt', 'robots.txt', 'sitemap.xml']) assert.ok((await stat(new URL(file, output))).size > 0, `Missing SEO file: ${file}`);
 assert.match(await readFile(new URL('llms.txt', output), 'utf8'), /^# GoPortals\n\n> /, 'llms.txt must start with a summary');
 const sitemap = await readFile(new URL('sitemap.xml', output), 'utf8');
-for (const route of routes) assert.ok(sitemap.includes(`https://goportals.co${route}</loc>`), `Sitemap is missing ${route}`);
-console.log(`Verified ${routes.length} routes, ${localFiles.size} local resources, ${manifest.assets.length} source assets, metadata, links and structured data.`);
+for (const route of sitemapRoutes) assert.ok(sitemap.includes(`https://goportals.co${route}</loc>`), `Sitemap is missing ${route}`);
+console.log(`Verified ${routes.length} content routes, ${redirectRoutes.length} redirects, ${localFiles.size} local resources, ${manifest.assets.length} source assets, metadata, links and structured data.`);

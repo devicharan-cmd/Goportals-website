@@ -4,7 +4,7 @@ import Header from '../components/sites/goportals/Header.astro';
 import Footer from '../components/sites/goportals/Footer.astro';
 import FloatingWhatsApp from '../components/sites/goportals/FloatingWhatsApp.astro';
 import FloatingBackToTop from '../components/sites/goportals/FloatingBackToTop.astro';
-import { services, siteContact } from '../data/website';
+import { serviceOffers, siteContact } from '../data/website';
 
 interface Props {
   title: string;
@@ -38,7 +38,7 @@ const structuredData = {
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
         name: 'Marketplace growth services',
-        itemListElement: services.map((service) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: service.title, description: service.summary, url: `${site}${service.href}` } })),
+        itemListElement: serviceOffers.map((service) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: service.body, description: service.summary, url: `${site}${service.href}` } })),
       },
     },
     { '@type': 'WebSite', '@id': `${site}/#website`, url: `${site}/`, name: 'GoPortals', publisher: { '@id': `${site}/#organization` }, inLanguage: 'en-IN' },

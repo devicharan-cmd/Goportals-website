@@ -1,8 +1,8 @@
 ---
-import { primaryNavigation, services } from '../../../data/website';
+import { primaryNavigation, serviceOffers } from '../../../data/website';
 import Button from './Button.astro';
 
-const path = Astro.url.pathname;
+const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
 ---
 <header class="site-header">
   <div class="header-inner">
@@ -16,13 +16,14 @@ const path = Astro.url.pathname;
       <ul class="nav-list">
         <li><a class="nav-link" href="/" aria-current={path === '/' ? 'page' : undefined}>Home</a></li>
         <li><a class="nav-link" href="/about/" aria-current={path === '/about/' ? 'page' : undefined}>About Us</a></li>
-        <li>
+        <li class="nav-services-item">
+          <a class="nav-link nav-services-link" href="/services/" aria-current={path.startsWith('/services/') ? 'page' : undefined}>Services</a>
           <details class="nav-group nav-group-services">
-            <summary aria-controls="navigation-panel-services">Services<span class="chevron" aria-hidden="true"></span></summary>
+            <summary aria-label="Browse service pages" aria-controls="navigation-panel-services"><span class="chevron" aria-hidden="true"></span></summary>
             <div class="nav-panel" id="navigation-panel-services">
               <div class="nav-panel-heading"><span>Built around how you grow</span><a href="/services/">Explore all services <span aria-hidden="true">↗</span></a></div>
               <div class="nav-service-grid">
-                {services.map((service) => <a href={service.href}><small>{service.stage} · {service.number}</small><span>{service.shortTitle}</span></a>)}
+                {serviceOffers.map((service) => <a href={service.href}><small>{service.stage} · {service.number}</small><span>{service.body}</span></a>)}
               </div>
             </div>
           </details>
