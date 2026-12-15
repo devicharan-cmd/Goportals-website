@@ -6,10 +6,10 @@ import { Window } from 'happy-dom';
 const output = new URL('../dist/', import.meta.url);
 const routes = [
   '/', '/about/', '/services/', '/onboarding/', '/services/listing/', '/services/account-management/',
-  '/services/ads-scaling/', '/services/consultation/', '/services/training/', '/case-studies/', '/blog/', '/contact/',
+  '/services/ads-scaling/', '/services/consultation/', '/services/training/', '/case-studies/', '/insights/', '/contact/',
 ];
 const redirectRoutes = [
-  '/sale/', '/services/custom-on-demand/', '/services/brand-audit/', '/listing/', '/account-management/', '/ads-scaling/',
+  '/sale/', '/blog/', '/services/custom-on-demand/', '/services/brand-audit/', '/listing/', '/account-management/', '/ads-scaling/',
   '/consultation/', '/brand-audit/', '/training/', '/custom-on-demand/',
 ];
 const localRoutes = [...routes, ...redirectRoutes];

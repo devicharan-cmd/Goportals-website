@@ -36,7 +36,7 @@
 - [Home](https://goportals.co/): marketplace growth across launch, operations, advertising and support.
 - [About GoPortals](https://goportals.co/about/): company approach and co-founders.
 - [Services overview](https://goportals.co/services/): seven offers across onboarding, listing setup, account management, ads, custom support, consultation and training.
-- [Insights](https://goportals.co/blog/): practical ecommerce guidance.
+- [Insights](https://goportals.co/insights/): practical ecommerce guidance.
 - [Contact](https://goportals.co/contact/): email, phone, WhatsApp and the Surat location. The frontend inquiry form does not transmit or store submissions.
 
 ## Contact

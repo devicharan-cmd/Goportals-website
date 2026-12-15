@@ -7,7 +7,7 @@ Research was completed on 2026-11-27 before implementation. Primary sources were
 - GoPortals homepage, About, Services, Contact, Blog, Onboarding, Listing, Sale, Consultation and Training pages were opened and reviewed. The live site has repeated navigation/footer content and older metrics that conflict with the 2026 profile; the newer profile is the source for current results.
 - The company profile was rendered and visually reviewed across all 17 pages. It establishes the warm off-white, deep teal, lime and blue palette; condensed headings; marketplace/client coverage; service sequence; operating process; the three case studies; company metrics; and founder contact information.
 - LinkedIn company, About, Services and Posts pages returned an automated-access restriction. No LinkedIn-specific claims or posts were inferred from that source.
-- The public WordPress posts API returned one default “Goportal” Hello World entry. The reachable `/blog/` page contains one substantive 2026 ecommerce guide; the redesigned `/blog/` retains its subject matter and page purpose rather than copying the default post or inventing more articles.
+- The public WordPress posts API returned one default “Goportal” Hello World entry. The reachable Insights content contains one substantive 2026 ecommerce guide; the redesigned `/insights/` route retains its subject matter and page purpose rather than copying the default post or inventing more articles.
 - The live Contact page gives two different postal codes for the same street address. The redesign omits the street address until the company confirms it. The support email and phone are consistent across the profile and the live site.
 - References reviewed: Foxgle (marketplace/service hierarchy), Ecom Assistance (outcome-led service explanation), EcomGravity (marketplace operations storytelling), AKOI (long-form service organization), A To Z E-Commerce (service/process flow) and HND Solutions (SEO-oriented hierarchy and case-study navigation).
 
@@ -42,7 +42,7 @@ Research was completed on 2026-11-27 before implementation. Primary sources were
 | `/services/consultation/` | Consultation and audit; `src/pages/services/consultation.astro` |
 | `/services/training/` | Marketplace training; `src/pages/services/training.astro` |
 | `/sale/` | Three documented case studies; `src/pages/sale.astro` |
-| `/blog/` | Existing 2026 ecommerce guide; `src/pages/blog.astro` |
+| `/insights/` | Existing 2026 ecommerce guide; `src/pages/insights.astro` (`/blog/` redirects here) |
 | `/contact/` | Verified contact methods and frontend-only form; `src/pages/contact.astro` |
 
 Shared content lives in `src/data/website.ts`; shared route layout and navigation live in `src/layouts/BaseLayout.astro` and `src/components/sites/goportals/`. Search metadata, sitemap and LLM summary must match the verified content.
