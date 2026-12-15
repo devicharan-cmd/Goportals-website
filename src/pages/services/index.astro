@@ -1,15 +1,108 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/sites/goportals/PageHero.astro';
-import SectionHeading from '../../components/sites/goportals/SectionHeading.astro';
-import ServiceOfferCard from '../../components/sites/goportals/ServiceOfferCard.astro';
 import WhereWeSell from '../../components/sites/goportals/WhereWeSell.astro';
 import { serviceOffers } from '../../data/website';
+
+const serviceShowcaseCopy: Record<string, { badge: string; note: string; title: string; description: string; outcomeLabel: string; outcome: string }> = {
+  '01': {
+    badge: '01 • Launch',
+    note: 'Zero Support Loops',
+    title: 'Onboarding',
+    description: 'We open and verify your seller accounts—handling platform selection, tax checks, Brand Registry, and FBA / dark-store setup so you never waste weeks in ticket queues.',
+    outcomeLabel: 'You get:',
+    outcome: 'Verified seller accounts, ready to list.',
+  },
+  '02': {
+    badge: '02 • Launch',
+    note: 'Search + Conversion',
+    title: 'Listing, Setup & Approvals',
+    description: 'Keyword-researched titles, bullets, A+ content, size charts, category/restricted approvals, and city mapping for quick commerce so shoppers find and trust your product.',
+    outcomeLabel: 'You get:',
+    outcome: 'Approved listings that rank and convert.',
+  },
+  '03': {
+    badge: '03 • Run',
+    note: 'Daily Ops Partner',
+    title: 'Account Management',
+    description: 'A dedicated manager watches your store daily—fixing suppressed listings, planning regional stock, running Prime Day & BBD events, and cutting return rates.',
+    outcomeLabel: 'You get:',
+    outcome: 'A healthy store that sells every day.',
+  },
+  '04': {
+    badge: '04 • Grow',
+    note: 'ROAS / ACOS Targets',
+    title: 'Ads & Scaling',
+    description: 'We set ROAS/ACOS targets up front, run keyword harvesting & day-parting across marketplaces and quick commerce, and scale winners into new countries.',
+    outcomeLabel: 'You get:',
+    outcome: 'More sales per rupee/dollar, tracked weekly.',
+  },
+  '05': {
+    badge: '05 • Support',
+    note: 'Pay Per Task',
+    title: 'Custom, On-Demand',
+    description: 'Need just one urgent job done without a monthly retainer? We handle account/listing reinstatements, bulk catalogue fixes, A+ creatives, and competitor research.',
+    outcomeLabel: 'Best for:',
+    outcome: 'Teams needing a specialist for one job.',
+  },
+  '06': {
+    badge: '06 • Support',
+    note: 'Strategy & Audit',
+    title: 'Consultation',
+    description: 'Full account, listing, and ads audit plus pricing/margin architecture and step-by-step entry plans for new domestic channels or international expansion.',
+    outcomeLabel: 'Best for:',
+    outcome: 'Founders deciding where to go next.',
+  },
+};
+
+const trainingService = serviceOffers.find((service) => service.number === '07');
 ---
 <BaseLayout title="Marketplace growth services" description="Explore GoPortals onboarding, listing setup and approvals, account management, ads and scaling, custom on-demand support, consultation and training." canonicalPath="/services/">
   <PageHero eyebrow="OUR SERVICES" title="Marketplace expertise for every stage of growth." breadcrumb="Services" description="From marketplace listings and account operations to advertising, SEO and brand guidance, choose the support your business needs." theme="services" showAudiences={true} />
-  <section class="content-section services-directory-section"><div class="page-container section-stack"><SectionHeading eyebrow="LISTINGS · OPERATIONS · GROWTH · ADVISORY" title="Choose the work your brand needs now." />
-    <div class="service-offer-grid services-directory-grid">{serviceOffers.map((service) => <ServiceOfferCard service={service} />)}</div>
-  </div></section>
+  <section id="services" class="services-directory-section services-showcase">
+    <div class="services-showcase-container">
+      <header class="services-showcase-heading">
+        <span>What We Do</span>
+        <h2>7 Services — Take One, or the Full Stack</h2>
+        <p>Whether you are launching your very first SKU or scaling across 17 portals, pick the exact support your brand needs right now. Click any service to read the founder-friendly breakdown.</p>
+      </header>
+
+      <div class="services-showcase-grid">
+        {serviceOffers.slice(0, 6).map((service) => {
+          const copy = serviceShowcaseCopy[service.number];
+          const featured = service.number === '03';
+          return (
+            <article class:list={['services-showcase-card', featured && 'is-featured']}>
+              {featured && <span class="services-showcase-popular">Most Popular</span>}
+              <div class="services-showcase-card-content">
+                <div class="services-showcase-card-meta">
+                  <span class="services-showcase-badge" data-stage={service.stage.toLowerCase()}>{copy.badge}</span>
+                  <span class="services-showcase-note">{copy.note}</span>
+                </div>
+                <h3>{copy.title}</h3>
+                <p class="services-showcase-description">{copy.description}</p>
+                <div class="services-showcase-outcome"><strong>{copy.outcomeLabel}</strong> {copy.outcome}</div>
+              </div>
+              <a class:list={['services-showcase-cta', featured && 'is-filled']} href={service.href}>Explore Service Page <span aria-hidden="true">→</span></a>
+            </article>
+          );
+        })}
+      </div>
+
+      {trainingService && (
+        <article class="services-showcase-training">
+          <div>
+            <div class="services-showcase-training-meta">
+              <span>07 • Support • In-House Enablement</span>
+              <small>Live Sessions + Ready SOPs</small>
+            </div>
+            <h3>Training: Build &amp; Upskill Your Own In-House Team</h3>
+            <p>Want your own people to run Seller Central, Flipkart Hub, and ad consoles confidently? We deliver live, hands-on training with daily checklists and battle-tested SOPs.</p>
+          </div>
+          <a href={trainingService.href}>Explore Training Page <span aria-hidden="true">→</span></a>
+        </article>
+      )}
+    </div>
+  </section>
   <WhereWeSell />
 </BaseLayout>

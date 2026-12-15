@@ -14,7 +14,7 @@ This workspace uses **Astro 7** with static output. Use Astro conventions; there
 
 ## Structure
 
-- `src/pages/` — Astro routes (`/`, `/about/`, `/services/`, seven service pages, `/sale/`, `/blog/`, `/ugc/`, `/contact/`)
+- `src/pages/` — Astro routes (`/`, `/about/`, `/services/`, seven service pages, `/sale/`, `/blog/`, `/contact/`)
 - `src/layouts/` — shared document shell
 - `src/components/sites/goportals/` — page sections and shared UI
 - `src/data/website.ts` — current multi-page content and verified company facts

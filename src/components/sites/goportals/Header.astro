@@ -3,6 +3,15 @@ import { primaryNavigation, serviceOffers } from '../../../data/website';
 import Button from './Button.astro';
 
 const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const serviceMenuDescriptions: Record<string, string> = {
+  '01': 'Accounts, tax & Brand Registry',
+  '02': 'SEO copy, A+ & category approvals',
+  '03': 'Daily ops, stock & mega sales',
+  '04': 'ROAS-backed ads & global scale',
+  '05': 'Pay-per-task fixes & creatives',
+  '06': 'Audits, margins & market entry',
+  '07': 'Live coaching & SOPs for your team',
+};
 ---
 <header class="site-header">
   <div class="header-inner">
@@ -21,9 +30,13 @@ const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.ur
           <details class="nav-group nav-group-services">
             <summary aria-label="Browse service pages" aria-controls="navigation-panel-services"><span class="chevron" aria-hidden="true"></span></summary>
             <div class="nav-panel" id="navigation-panel-services">
-              <div class="nav-panel-heading"><span>Built around how you grow</span><a href="/services/">Explore all services <span aria-hidden="true">↗</span></a></div>
-              <div class="nav-service-grid">
-                {serviceOffers.map((service) => <a href={service.href}><small>{service.stage} · {service.number}</small><span>{service.body}</span></a>)}
+              <div class="nav-service-list">
+                {serviceOffers.map((service) => (
+                  <a href={service.href}>
+                    <span class="nav-service-copy"><strong>{service.number}. {service.body}</strong><small>{serviceMenuDescriptions[service.number]}</small></span>
+                    <span class="nav-service-stage" data-stage={service.stage.toLowerCase()}>{service.stage.charAt(0)}{service.stage.slice(1).toLowerCase()}</span>
+                  </a>
+                ))}
               </div>
             </div>
           </details>
@@ -33,7 +46,7 @@ const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.ur
         ))}
       </ul>
     </nav>
-    <div class="header-contact"><Button href="/contact/" arrow={false} small>Talk to our team</Button></div>
+    <div class="header-contact"><Button href="/contact/" arrow={false} small>Talk to our team <span class="header-contact-arrow" aria-hidden="true">→</span></Button></div>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Open menu">
       <span></span><span></span><span></span>
     </button>

@@ -1,18 +1,46 @@
-<form class="contact-form" id="contact-form" data-contact-form novalidate>
+---
+import { siteContact } from '../../../data/website';
+
+interface Props {
+  variant?: 'contact' | 'service-audit';
+}
+
+const { variant = 'contact' } = Astro.props;
+
+---
+<section class="contact-form" id="contact-form" data-contact-form role="group" aria-label="Enquiry form preview">
   <div class="form-heading"><p class="eyebrow">START WITH A CONVERSATION</p><h2>Tell us where you want to grow.</h2><p>Share a few details and we’ll show you what a first discussion can cover.</p></div>
-  <div class="form-grid">
-    <label>Your name<input name="name" autocomplete="name" required minlength="2" aria-describedby="name-error" /><span class="field-error" id="name-error"></span></label>
-    <label>Work email<input name="email" type="email" autocomplete="email" required aria-describedby="email-error" /><span class="field-error" id="email-error"></span></label>
-    <label>Phone number <span>(optional)</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" pattern="[+0-9 ()-]{8,}" aria-describedby="phone-error" /><span class="field-error" id="phone-error"></span></label>
-    <label>What would you like help with?
-      <select name="service" required aria-describedby="service-error">
-        <option value="" selected disabled>Select a service</option>
-        <option>Marketplace listing and catalogue management</option><option>Marketplace account management</option><option>Marketplace advertising and SEO</option><option>Brand consultation</option><option>Brand and marketplace audit</option><option>E-commerce training</option>
-      </select>
-      <span class="field-error" id="service-error"></span>
-    </label>
-    <label class="form-full">A little about your brand<textarea name="message" rows="4" minlength="10" required aria-describedby="message-error"></textarea><span class="field-error" id="message-error"></span></label>
-  </div>
-  <p class="form-privacy">This demo form does not send or save your information. Use WhatsApp, phone or email to contact the team.</p>
-  <div class="form-actions"><button class="button" type="submit">Submit enquiry <span aria-hidden="true">↗</span></button><p class="form-status" id="form-status" role="status" aria-live="polite"></p></div>
-</form>
+  {variant === 'service-audit' ? (
+    <div class="form-grid service-audit-form-grid">
+      <div class="form-field"><label class="field-label" for="contact-name">Your Name</label><input id="contact-name" name="name" autocomplete="name" placeholder="e.g. Rohan Sharma" /></div>
+      <div class="form-field"><label class="field-label" for="contact-brand">Brand / Store Name</label><input id="contact-brand" name="brandName" autocomplete="organization" placeholder="e.g. NaturePure Foods" /></div>
+      <div class="form-field"><label class="field-label" for="contact-phone">Phone / WhatsApp Number <span class="required-indicator" aria-hidden="true">*</span></label><input id="contact-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+91 98765 43210" pattern="[+0-9 ()-]{8,}" required aria-describedby="phone-error" /><span class="field-error" id="phone-error"></span></div>
+      <div class="form-field"><label class="field-label" for="contact-email">Work Email</label><input id="contact-email" name="email" type="email" autocomplete="email" placeholder="founder@yourbrand.com" /></div>
+    </div>
+  ) : (
+    <div class="form-grid">
+      <div class="form-field"><label class="field-label" for="contact-name">Your name</label><input id="contact-name" name="name" autocomplete="name" /></div>
+      <div class="form-field"><label class="field-label" for="contact-brand">Brand / Store Name</label><input id="contact-brand" name="brandName" autocomplete="organization" /></div>
+      <div class="form-field"><label class="field-label" for="contact-email">Work email</label><input id="contact-email" name="email" type="email" autocomplete="email" /></div>
+      <div class="form-field"><label class="field-label" for="contact-phone">Phone number <span class="required-indicator" aria-hidden="true">*</span></label><input id="contact-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" pattern="[+0-9 ()-]{8,}" required aria-describedby="phone-error" /><span class="field-error" id="phone-error"></span></div>
+      <div class="form-field"><label class="field-label" for="contact-service">What would you like help with?</label>
+        <div class="service-select">
+          <input id="contact-service" class="service-select-input" name="service" type="text" value="" placeholder="Select a service" readonly role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="service-options" data-service-select />
+          <span class="service-select-chevron" aria-hidden="true"></span>
+          <div class="service-select-options" id="service-options" role="listbox" aria-label="Services" hidden>
+            <div id="service-option-onboarding" role="option" aria-selected="false" data-value="Onboarding">Onboarding</div>
+            <div id="service-option-listing" role="option" aria-selected="false" data-value="Listing, Setup &amp; Approvals">Listing, Setup &amp; Approvals</div>
+            <div id="service-option-account" role="option" aria-selected="false" data-value="Account Management">Account Management</div>
+            <div id="service-option-ads" role="option" aria-selected="false" data-value="Ads &amp; Scaling">Ads &amp; Scaling</div>
+            <div id="service-option-custom" role="option" aria-selected="false" data-value="Custom, On-Demand">Custom, On-Demand</div>
+            <div id="service-option-consultation" role="option" aria-selected="false" data-value="Consultation">Consultation</div>
+            <div id="service-option-training" role="option" aria-selected="false" data-value="Training">Training</div>
+          </div>
+        </div>
+      </div>
+      <div class="form-field form-full"><label class="field-label" for="contact-message">A little about your brand</label><textarea id="contact-message" name="message" rows="4"></textarea></div>
+    </div>
+  )}
+  <p class="form-privacy">This form is a preview only. It does not send or save your details. Contact us by <a href={siteContact.emailHref}>email</a> or <a href={siteContact.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a>.</p>
+  <div class="form-actions"><button class="button" type="button" data-form-preview-button aria-label="Show contact form status">Form preview only <span aria-hidden="true">→</span></button><p class="form-status" id="form-status" role="status" aria-live="polite"></p></div>
+</section>

@@ -1,5 +1,5 @@
 /** Enhance the static Astro page. Returns a disposer for tests or future navigation. */
-export function initInteractions(doc: Document, win: Pick<Window, 'matchMedia' | 'scrollY' | 'addEventListener' | 'removeEventListener'>): () => void {
+export function initInteractions(doc: Document, win: Pick<Window, 'matchMedia' | 'scrollY' | 'addEventListener' | 'removeEventListener' | 'setTimeout' | 'clearTimeout'>): () => void {
   const cleanups: (() => void)[] = [];
   const listen = (target: EventTarget, type: string, handler: EventListener) => {
     target.addEventListener(type, handler);
@@ -112,10 +112,12 @@ export function initInteractions(doc: Document, win: Pick<Window, 'matchMedia' |
   if (backToTop) {
     let previousVisible = false;
     const updateBackToTop = () => {
-      const scrollTop = pageScroll?.scrollTop ?? win.scrollY;
-      const scrollHeight = pageScroll?.scrollHeight ?? doc.documentElement.scrollHeight;
-      const viewportHeight = pageScroll?.clientHeight ?? win.innerHeight;
-      const progress = scrollHeight > viewportHeight ? (scrollTop / (scrollHeight - viewportHeight)) * 100 : 0;
+      const scrollTop = Math.max(pageScroll?.scrollTop ?? 0, win.scrollY);
+      const scrollRange = Math.max(
+        (pageScroll?.scrollHeight ?? 0) - (pageScroll?.clientHeight ?? 0),
+        doc.documentElement.scrollHeight - win.innerHeight,
+      );
+      const progress = scrollRange > 0 ? (scrollTop / scrollRange) * 100 : 0;
       backToTop.style.setProperty('--scroll-progress', `${Math.min(100, Math.max(0, progress))}%`);
       const visible = scrollTop > 320;
       if (visible === previousVisible) return;
@@ -124,13 +126,9 @@ export function initInteractions(doc: Document, win: Pick<Window, 'matchMedia' |
       backToTop.setAttribute('aria-hidden', String(!visible));
       backToTop.tabIndex = visible ? 0 : -1;
     };
-    if (pageScroll) {
-      pageScroll.addEventListener('scroll', updateBackToTop, { passive: true });
-      cleanups.push(() => pageScroll.removeEventListener('scroll', updateBackToTop));
-    } else {
-      win.addEventListener('scroll', updateBackToTop, { passive: true });
-      cleanups.push(() => win.removeEventListener('scroll', updateBackToTop));
-    }
+    if (pageScroll) listen(pageScroll, 'scroll', updateBackToTop);
+    listen(win as Window, 'scroll', updateBackToTop);
+    listen(win as Window, 'resize', updateBackToTop);
     updateBackToTop();
   }
 
@@ -252,22 +250,98 @@ export function initInteractions(doc: Document, win: Pick<Window, 'matchMedia' |
     if (icon) icon.textContent = paused ? '▶' : 'Ⅱ';
   });
 
-  doc.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach((form) => {
-    const fields = [...form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('input[name], select[name], textarea[name]')];
+  doc.querySelectorAll<HTMLElement>('[data-contact-form]').forEach((form) => {
+    const fields = [...form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('input[name]:not([type="hidden"]):not([data-honeypot]), select[name], textarea[name]')];
+    const serviceSelect = form.querySelector<HTMLInputElement>('[data-service-select]');
+    const serviceOptions = [...form.querySelectorAll<HTMLElement>('.service-select-options [role="option"]')];
+    const serviceOptionsList = form.querySelector<HTMLElement>('.service-select-options');
+    const status = form.querySelector<HTMLElement>('#form-status');
+    const previewButton = form.querySelector<HTMLButtonElement>('[data-form-preview-button]');
+    if (previewButton) {
+      listen(previewButton, 'click', () => {
+        if (status) status.textContent = 'Your details were not sent or saved. Please use the email or WhatsApp links above.';
+      });
+    }
+    let activeServiceIndex = -1;
+    const setActiveService = (index: number) => {
+      if (!serviceSelect || !serviceOptions.length) return;
+      activeServiceIndex = (index + serviceOptions.length) % serviceOptions.length;
+      serviceOptions.forEach((option, optionIndex) => option.classList.toggle('is-active', optionIndex === activeServiceIndex));
+      serviceSelect.setAttribute('aria-activedescendant', serviceOptions[activeServiceIndex].id);
+    };
+    const closeServiceOptions = () => {
+      if (!serviceSelect || !serviceOptionsList) return;
+      serviceSelect.setAttribute('aria-expanded', 'false');
+      serviceOptionsList.hidden = true;
+      serviceSelect.removeAttribute('aria-activedescendant');
+      serviceOptions.forEach((option) => option.classList.remove('is-active'));
+      activeServiceIndex = -1;
+    };
+    const openServiceOptions = () => {
+      if (!serviceSelect || !serviceOptionsList) return;
+      serviceOptionsList.hidden = false;
+      serviceSelect.setAttribute('aria-expanded', 'true');
+      const selectedIndex = serviceOptions.findIndex((option) => option.dataset.value === serviceSelect.value);
+      setActiveService(selectedIndex >= 0 ? selectedIndex : 0);
+    };
+    const selectServiceOption = (option: HTMLElement) => {
+      if (!serviceSelect) return;
+      serviceSelect.value = option.dataset.value ?? '';
+      serviceOptions.forEach((serviceOption) => serviceOption.setAttribute('aria-selected', String(serviceOption === option)));
+      closeServiceOptions();
+      serviceSelect.dispatchEvent(new Event('input', { bubbles: true }));
+      serviceSelect.dispatchEvent(new Event('change', { bubbles: true }));
+    };
+
+    if (serviceSelect) {
+      listen(serviceSelect, 'click', () => {
+        if (serviceSelect.getAttribute('aria-expanded') === 'true') closeServiceOptions();
+        else openServiceOptions();
+      });
+      listen(serviceSelect, 'keydown', (event) => {
+        const keyboard = event as KeyboardEvent;
+        const isOpen = serviceSelect.getAttribute('aria-expanded') === 'true';
+        if (keyboard.key === 'ArrowDown' || keyboard.key === 'ArrowUp') {
+          keyboard.preventDefault();
+          if (!isOpen) openServiceOptions();
+          else setActiveService(activeServiceIndex + (keyboard.key === 'ArrowDown' ? 1 : -1));
+        } else if (keyboard.key === 'Home' && isOpen) {
+          keyboard.preventDefault();
+          setActiveService(0);
+        } else if (keyboard.key === 'End' && isOpen) {
+          keyboard.preventDefault();
+          setActiveService(serviceOptions.length - 1);
+        } else if (keyboard.key === 'Enter' || keyboard.key === ' ') {
+          keyboard.preventDefault();
+          if (!isOpen) openServiceOptions();
+          else if (activeServiceIndex >= 0) selectServiceOption(serviceOptions[activeServiceIndex]);
+        } else if (keyboard.key === 'Escape' && isOpen) {
+          keyboard.preventDefault();
+          closeServiceOptions();
+        }
+      });
+      serviceOptions.forEach((option) => {
+        listen(option, 'click', () => selectServiceOption(option));
+        listen(option, 'pointerenter', () => setActiveService(serviceOptions.indexOf(option)));
+      });
+      listen(doc, 'pointerdown', (event) => {
+        if (!(event.target as Element).closest('.service-select')) closeServiceOptions();
+      });
+      listen(serviceSelect, 'blur', () => {
+        window.setTimeout(() => {
+          if (!serviceSelect.closest('.service-select')?.contains(doc.activeElement)) closeServiceOptions();
+        }, 0);
+      });
+    }
+
     const getError = (field: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement): string => {
+      if (field.name !== 'phone') return '';
       const value = field.value.trim();
       if (field.required && !value) {
-        if (field.name === 'name') return 'Enter your name.';
-        if (field.name === 'email') return 'Enter your work email.';
-        if (field.name === 'service') return 'Choose the service you need help with.';
-        if (field.name === 'message') return 'Tell us a little about your brand.';
+        if (field.name === 'phone') return 'Enter your phone number.';
         return 'This field is required.';
       }
-      if (field.name === 'name' && value.length < 2) return 'Enter your name using at least 2 characters.';
-      if (field.name === 'email' && field.validity.typeMismatch) return 'Enter a valid email address.';
-      if (field.name === 'phone' && value && field.validity.patternMismatch) return 'Use at least 8 characters: digits, spaces, +, parentheses or hyphens.';
-      if (field.name === 'service' && !value) return 'Choose the service you need help with.';
-      if (field.name === 'message' && value.length < 10) return 'Add at least 10 characters about your brand.';
+      if (field.name === 'phone' && value && (field.validity.patternMismatch || (value.match(/[0-9]/g)?.length ?? 0) < 8)) return 'Enter a valid phone number with at least 8 digits.';
       return '';
     };
     const setError = (field: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement) => {
@@ -282,33 +356,12 @@ export function initInteractions(doc: Document, win: Pick<Window, 'matchMedia' |
       const target = event.target as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
       if (!target.name) return;
       if (target.getAttribute('aria-invalid') === 'true') setError(target);
-      const status = form.querySelector<HTMLElement>('#form-status');
       if (status?.textContent) status.textContent = '';
     });
     listen(form, 'change', (event) => {
       const target = event.target as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
       if (target.name && target.getAttribute('aria-invalid') === 'true') setError(target);
-      const status = form.querySelector<HTMLElement>('#form-status');
       if (status?.textContent) status.textContent = '';
-    });
-    listen(form, 'submit', (event) => {
-      event.preventDefault();
-      let firstInvalid: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement | undefined;
-      fields.forEach((field) => {
-        if (setError(field) && !firstInvalid) firstInvalid = field;
-      });
-      if (firstInvalid) {
-        firstInvalid.focus();
-        return;
-      }
-      form.reset();
-      fields.forEach((field) => {
-        field.setAttribute('aria-invalid', 'false');
-        const error = form.querySelector<HTMLElement>(`#${field.name}-error`);
-        if (error) error.textContent = '';
-      });
-      const status = form.querySelector<HTMLElement>('#form-status');
-      if (status) status.textContent = 'Thank you — your enquiry has been submitted on this page only. It was not sent or stored. Contact GoPortals by email, phone or WhatsApp to reach the team.';
     });
   });
 

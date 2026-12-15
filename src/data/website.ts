@@ -28,8 +28,7 @@ export const primaryNavigation = [
   { label: 'About Us', href: '/about/' },
   { label: 'Case studies', href: '/sale/' },
   { label: 'Insights', href: '/blog/' },
-  { label: 'UGC', href: '/ugc/' },
-  { label: 'Contact', href: '/contact/' },
+  { label: 'Contact us', href: '/contact/' },
 ] as const;
 
 export const services = [
