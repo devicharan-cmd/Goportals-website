@@ -4,36 +4,41 @@ import Header from '../components/sites/goportals/Header.astro';
 import Footer from '../components/sites/goportals/Footer.astro';
 import FloatingWhatsApp from '../components/sites/goportals/FloatingWhatsApp.astro';
 import FloatingBackToTop from '../components/sites/goportals/FloatingBackToTop.astro';
-import { serviceOffers, siteContact } from '../data/website';
+import { serviceOffers, siteContact, socialLinks } from '../data/website';
 
 interface Props {
   title: string;
   description: string;
   canonicalPath?: string;
   ogImage?: string;
+  ogImageAlt?: string;
+  ogType?: 'website' | 'article';
 }
 
-const { title, description, canonicalPath = Astro.url.pathname, ogImage = '/sites/goportals/logo.png' } = Astro.props;
+const { title, description, canonicalPath = Astro.url.pathname, ogImage = '/sites/goportals/challenge-launch.jpg', ogImageAlt = 'Marketplace products being prepared for launch', ogType = 'website' } = Astro.props;
 const site = 'https://goportals.co';
 const canonical = new URL(canonicalPath, site).toString();
-const fullTitle = `${title} | GoPortals`;
+const cleanTitle = title.replace(/\s*\|\s*GoPortals\s*$/i, '').trim();
+const fullTitle = `${cleanTitle} | GoPortals`;
+const pageService = serviceOffers.find((service) => service.href === canonicalPath);
+const pageImage = `${site}${ogImage}`;
 const structuredData = {
   '@context': 'https://schema.org',
   '@graph': [
     {
-      '@type': ['Organization', 'ProfessionalService'],
+      '@type': 'Organization',
       '@id': `${site}/#organization`,
       name: 'GoPortals',
       url: `${site}/`,
       logo: `${site}/sites/goportals/logo.png`,
-      image: `${site}${ogImage}`,
+      image: `${site}/sites/goportals/logo.png`,
       slogan: 'Go beyond limit.',
       description: 'E-commerce and quick-commerce growth partner helping brands launch, run and scale across marketplaces.',
       email: siteContact.email,
       telephone: '+91-85050-27350',
-      address: { '@type': 'PostalAddress', streetAddress: siteContact.streetAddress, addressLocality: 'Surat', addressRegion: 'Gujarat', addressCountry: 'IN' },
-      hasMap: siteContact.mapHref,
+      address: { '@type': 'PostalAddress', addressLocality: 'Surat', addressRegion: 'Gujarat', addressCountry: 'IN' },
       areaServed: ['India', 'United States', 'United Kingdom', 'United Arab Emirates'],
+      sameAs: socialLinks.map((item) => item.href),
       contactPoint: { '@type': 'ContactPoint', contactType: 'sales', telephone: '+91-85050-27350', email: siteContact.email },
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
@@ -42,7 +47,8 @@ const structuredData = {
       },
     },
     { '@type': 'WebSite', '@id': `${site}/#website`, url: `${site}/`, name: 'GoPortals', publisher: { '@id': `${site}/#organization` }, inLanguage: 'en-IN' },
-    { '@type': 'WebPage', '@id': `${canonical}#webpage`, url: canonical, name: fullTitle, description, isPartOf: { '@id': `${site}/#website` }, inLanguage: 'en-IN' },
+    { '@type': 'WebPage', '@id': `${canonical}#webpage`, url: canonical, name: fullTitle, description, isPartOf: { '@id': `${site}/#website` }, primaryImageOfPage: { '@type': 'ImageObject', url: pageImage }, inLanguage: 'en-IN' },
+    ...(pageService ? [{ '@type': 'Service', '@id': `${canonical}#service`, name: pageService.body, description: pageService.summary, url: canonical, provider: { '@id': `${site}/#organization` }, areaServed: ['India', 'United States', 'United Kingdom', 'United Arab Emirates'] }] : []),
   ],
 };
 ---
@@ -52,17 +58,30 @@ const structuredData = {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f5f6ef" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#f7f9f2" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="GoPortals" />
+    <meta property="og:locale" content="en_IN" />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={`${site}${ogImage}`} />
+    <meta property="og:image" content={pageImage} />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1400" />
+    <meta property="og:image:height" content="933" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={pageImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/sites/goportals/favicon.png?v=2" type="image/png" sizes="128x128" />
     <link rel="apple-touch-icon" href="/sites/goportals/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="preload" href="/sites/goportals/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/sites/goportals/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />

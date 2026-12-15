@@ -4,6 +4,7 @@ export default defineConfig({
   site: 'https://goportals.co',
   output: 'static',
   redirects: {
+    '/sale/': '/case-studies/',
     '/listing/': '/services/listing/',
     '/account-management/': '/services/account-management/',
     '/ads-scaling/': '/services/ads-scaling/',

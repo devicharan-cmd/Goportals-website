@@ -5,10 +5,6 @@ export const siteContact = {
   emailHref: 'https://mail.google.com/mail/?view=cm&fs=1&to=support%40goportals.co&su=Marketplace%20growth%20enquiry',
   whatsapp: 'https://wa.me/918505027350?text=Hi%20GoPortals%2C%20I%27d%20like%20to%20discuss%20marketplace%20growth.',
   city: 'Surat, Gujarat, India',
-  streetAddress: 'U-58, 1st Floor, Atlanta Shopping Mall, Bhimrad-Althan Road, beside Manbhawan Sweets, Apcha Nagar',
-  address: 'U-58, 1st Floor, Atlanta Shopping Mall, Bhimrad-Althan Road, beside Manbhawan Sweets, Apcha Nagar, Surat, Gujarat, India',
-  mapHref: 'https://www.google.com/maps/place/GoPortal+Solutions/@21.1435044,72.8046616,15z',
-  mapEmbed: 'https://maps.google.com/maps?q=21.1435044,72.8046616&z=15&output=embed',
 } as const;
 
 export const socialLinks = [
@@ -26,7 +22,7 @@ export const founders = [
 export const primaryNavigation = [
   { label: 'Home', href: '/' },
   { label: 'About Us', href: '/about/' },
-  { label: 'Case studies', href: '/sale/' },
+  { label: 'Case studies', href: '/case-studies/' },
   { label: 'Insights', href: '/blog/' },
   { label: 'Contact us', href: '/contact/' },
 ] as const;
@@ -121,7 +117,7 @@ export const clients: readonly ClientLogo[] = [
   { name: 'Briqre', file: 'client-briqre.webp' }, { name: 'JKobi Mobile Accessories', file: null },
   { name: 'Georgic', file: 'client-georgic.webp', international: true }, { name: 'LuvBath', file: 'client-luvbath.webp' },
   { name: 'OPAA Homes', file: 'client-opaa-homes.webp', background: '#103849' }, { name: 'Dolfit', file: 'client-dolfit.webp' },
-  { name: 'Wanderlooms', file: 'client-wanderlooms.webp' }, { name: 'Rekha Maniyar Fashions', file: 'client-rekhae-maniyar.webp' },
+  { name: 'Wanderlooms', file: 'client-wanderlooms.webp' }, { name: 'Rekha Maniyar Fashions', file: 'client-rekhae-maniyar-transparent.png' },
   { name: 'The Tinted Story', file: 'client-tinted-story.webp' }, { name: 'LoveVeda', file: null, international: true },
   { name: 'Skin Elements', file: 'client-skin-elements.webp' }, { name: 'Authentic Biotics', file: 'client-authentic-biotics.webp', international: true },
   { name: 'PE Birds', file: 'client-pe-birds.webp', background: '#103849' }, { name: 'Karaki Origins', file: 'client-karaki-origins.webp' },
@@ -164,19 +160,21 @@ export const marketplaces = [
 ] as const;
 
 export const categories = [
-  { name: 'Home & Living', brands: ['Pepperfry', 'Wakeup', 'Restofit', 'OPAA Homes', 'LuvBath', 'Dolfit', 'Aqua Libra'] },
-  { name: 'Fashion', brands: ['French Crown', 'Filori Studio', 'Rekha Maniyar', 'The Tinted Story', 'Wanderlooms', 'Kottonmantra', 'Marca Disati', 'Jalbala'] },
-  { name: 'Beauty & Wellness', brands: ['Frizty', 'Vensia', 'Malu Healthcare', 'Skin Element', 'Bayla Skin', 'Aesthetic Nation', 'Authentic Biotics', 'Georgic'] },
-  { name: 'Food & FMCG', brands: ['Karaki Origins', 'Jivraj Tea', 'Naturup', 'Troovy', 'Hydra Kombucha', 'Kosintta', 'Tencha', 'Vediko Origins'] },
-  { name: 'Electronics & More', brands: ['Jkobi', 'Briqre', 'Walta', 'Pebirds', 'Intl. Gift House', 'Eatons'] },
+  { name: 'Home, Kitchen & Living', brands: ['Pepperfry', 'Wakeup', 'Restofit', 'OPAA Homes', 'LuvBath', 'Dolfit', 'PE Birds', 'Briqre'] },
+  { name: 'Fashion', brands: ['French Crown', 'Filori Studio', 'Rekha Maniyar', 'The Tinted Story', 'Wanderlooms', 'Kottonmantra', 'Marca Disati', 'Jalbala', 'Aesthetic Nation'] },
+  { name: 'Beauty & Personal Care', brands: ['Frizty', 'Vensia', 'Skin Element', 'Bayla Skin'] },
+  { name: 'Food & Beverage', brands: ['Karaki Origins', 'Jivraj Tea', 'Naturup', 'Troovy', 'Hydra Kombucha', 'Kosintta', 'Tencha', 'Vediko Origins', 'Aqua Libra'] },
+  { name: 'Electronics & Accessories', brands: ['Jkobi', 'Walta', 'Intl. Gift House', 'Eatons'] },
+  { name: 'Health & Medical Care', brands: ['Malu Healthcare', 'Authentic Biotics'] },
+  { name: 'Pet & Animal Nutrition', brands: ['Georgic'] },
 ] as const;
 
 export const caseStudies = [
   {
-    name: 'Rekha Maniyar', category: 'Apparel', revenueBefore: '₹6 L', revenueAfter: '₹31.8 L', multiplier: '5.3×', growth: '+430%', duration: '7 months',
+    name: 'Rekha Maniyar', category: 'Fashion', revenueBefore: '₹6 L', revenueAfter: '₹31.8 L', multiplier: '5.3×', growth: '+430%', duration: '7 months',
     challenge: ['Poor stock planning in key regions', 'Other sellers mapping to listings', 'High returns and high ad cost of sales'],
     work: ['Warehouse-wise SKU forecasting', 'Brand registry and listing protection', 'Size charts and product video in listing strategy', 'Post-sale follow-up to reduce returns', 'CPC reduction, negative keywords and spend shifted to winning products'],
-    file: 'client-rekhae-maniyar.webp', alt: 'Rekha Maniyar brand mark', theme: 'fashion',
+    file: 'client-rekhae-maniyar-transparent.png', alt: 'Rekha Maniyar Fashions black wordmark', theme: 'fashion',
   },
   {
     name: 'Troovy', category: 'Ketchup & sauces', revenueBefore: '₹3 L', revenueAfter: '₹13.5 L', multiplier: '4.5×', growth: '+350%', duration: '4 months',
@@ -200,8 +198,8 @@ export const processSteps = [
 ] as const;
 
 export const blogArticle = {
-  title: 'The Ultimate Guide to Grow Your eCommerce Business in 2026',
-  description: 'A practical guide to ecommerce growth, customer experience, personalization, trust, content, social media, SEO and performance.',
+  title: 'Ecommerce Growth Guide: Customer Experience, Content & SEO',
+  description: 'Practical ecommerce guidance on customer experience, product discovery, trustworthy content, social media and SEO for growing online brands.',
   sections: [
     { title: '1. Focus on customer experience to increase conversions', body: 'From the first visit through post-purchase support, every interaction should feel fast, simple and intuitive.', points: ['Fast-loading ecommerce experience', 'Mobile-friendly product discovery', 'Clear product navigation and search', 'Simple, secure checkout'] },
     { title: '2. Personalization is essential for modern ecommerce', body: 'Shoppers expect relevant experiences shaped around their interests, behavior and location. Use customer insight to make product discovery more useful.', points: ['Relevant product recommendations', 'Audience-aware campaigns', 'Offers aligned to market and location'] },

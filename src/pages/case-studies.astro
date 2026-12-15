@@ -1,0 +1,211 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/sites/goportals/Breadcrumbs.astro';
+import { caseStudies, categories, clients } from '../data/website';
+import { clientGrowth } from '../data/client-growth';
+
+const filters = [
+  { label: 'All 3 Case Studies', value: 'all' },
+  { label: 'Fashion', value: 'Fashion' },
+  { label: 'Food & FMCG', value: 'Ketchup & sauces' },
+  { label: 'Home Furniture', value: 'Home furniture' },
+];
+const caseProfiles = [
+  {
+    name: 'Rekha Maniyar',
+    summary: 'Scaled monthly fashion sales from ₹6 L to ₹31.8 L in 7 months by fixing regional stock allocation, protecting listings with Brand Registry, adding size charts and product videos, and tightening keyword spend.',
+  },
+  {
+    name: 'Troovy Ketchup & Sauces',
+    summary: 'Grew monthly sales from ₹3 L to ₹13.5 L in 4 months through full-day campaign tests followed by day-parting, refined CPCs and negative keywords, combos/cross-sells to lift order value, and state-level stock placement.',
+  },
+  {
+    name: 'Wakeup India Home Furniture',
+    summary: 'Scaled monthly furniture sales from ₹1 Cr to ₹4.1 Cr in 3 months with “why us” positioning beyond price, richer listings with videos and post-sale feedback, high-converting ad focus, and safer, cost-effective packaging.',
+  },
+] as const;
+
+const internationalBrands = clients.filter((brand) => brand.international);
+const normalize = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, '');
+const logoForBrand = (name: string) => {
+  const target = normalize(name);
+  return clients.find((brand) => {
+    const candidate = normalize(brand.name);
+    return candidate === target || candidate.includes(target) || target.includes(candidate);
+  });
+};
+---
+
+<BaseLayout title="Marketplace growth case studies" description="See three GoPortals marketplace case studies: Rekha Maniyar, Troovy and Wakeup India, with revenue growth, timelines, challenges and work performed." canonicalPath="/case-studies/">
+  <main class="case-studies-page">
+    <section class="case-studies-hero section-paper">
+      <div class="page-container case-studies-hero-inner">
+        <div class="page-hero-copy">
+          <Breadcrumbs current="Case Studies" />
+          <p class="eyebrow case-studies-eyebrow">WHY BRANDS TRUST US</p>
+          <h1>Real growth, on real marketplaces.</h1>
+          <p class="case-studies-intro">Compare before-and-after revenue and growth across three verified case studies. Open any story to see the challenges and work behind its results.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-studies-content content-section section-paper" aria-label="Verified case studies">
+      <div class="page-container case-studies-stack">
+        <div class="case-studies-listing">
+          <div class="case-studies-filters" role="group" aria-label="Filter case studies">
+            {filters.map((filter, index) => (
+              <button type="button" class:list={['case-filter', index === 0 && 'is-active']} data-case-filter={filter.value} aria-pressed={index === 0 ? 'true' : 'false'}>{filter.label}</button>
+            ))}
+          </div>
+          <div class="case-studies-grid" data-case-grid>
+          {caseStudies.map((study, index) => {
+            const growth = clientGrowth[index];
+            return (
+              <article class={`case-proof-card case-proof-${study.theme}`} data-case-card data-category={study.category} data-case-name={study.name} data-case-before={study.revenueBefore} data-case-after={study.revenueAfter} data-case-growth={study.growth} data-case-duration={study.duration}>
+                <div class="case-proof-card-top">
+                  <div class="case-proof-logo" style="width: 128px; height: 42px; flex: 0 0 128px; min-width: 0;"><img src={`/sites/goportals/${study.file}`} alt={`${study.name} logo`} width="144" height="72" style="display: block; width: 100%; height: 100%; object-fit: contain;" loading={index === 0 ? 'eager' : 'lazy'} decoding="async" /></div>
+                  <span class="case-proof-growth">{study.growth}</span>
+                </div>
+                <p class="case-proof-kicker">CASE STUDY 0{index + 1} <span aria-hidden="true">·</span> {study.category}</p>
+                <h2>{caseProfiles[index].name}</h2>
+                <p class="case-proof-headline">{study.growth} revenue in {study.duration}</p>
+                <p class="case-proof-summary">{caseProfiles[index].summary}</p>
+
+                <div class="case-proof-sales" aria-label={`${study.name} monthly sales comparison`}>
+                  <div class="case-proof-sales-heading"><strong>Monthly sales</strong><span>{study.multiplier} uplift</span></div>
+                  <div class="case-proof-sales-row"><span>Before <strong>{study.revenueBefore}</strong></span><span class="case-proof-track"><i style={`--case-bar: ${Math.max(15, 100 / Number.parseFloat(study.multiplier))}%`}></i></span></div>
+                  <div class="case-proof-sales-row is-after"><span>After <strong>{study.revenueAfter}</strong></span><span class="case-proof-track"><i style="--case-bar: 100%"></i></span></div>
+                  {growth && <div class="case-proof-metrics">
+                    <div><span>Revenue</span><strong>+{growth.revenueGrowthPercent}%</strong><i style={`--case-bar: ${growth.revenueGrowthPercent / 4.3}%`}></i></div>
+                    <div><span>Orders</span><strong>+{growth.orderGrowthPercent}%</strong><i style={`--case-bar: ${(growth.orderGrowthPercent / growth.revenueGrowthPercent) * 100}%`}></i></div>
+                    <div><span>Ad spend</span><strong>+{growth.adSpendChangePercent}%</strong><i style={`--case-bar: ${(growth.adSpendChangePercent / growth.revenueGrowthPercent) * 100}%`}></i></div>
+                  </div>}
+                </div>
+                <button class="case-proof-button" type="button" data-case-open={index} aria-haspopup="dialog">Read full case study <span aria-hidden="true">→</span></button>
+
+                <template data-case-template={index}>
+                  <p class="case-dialog-summary">{caseProfiles[index].summary}</p>
+                  <div class="case-dialog-metrics">
+                    <div><strong>+{growth?.revenueGrowthPercent ?? Number.parseInt(study.growth, 10)}%</strong><span>Revenue</span></div>
+                    {growth && <div><strong>+{growth.orderGrowthPercent}%</strong><span>Orders</span></div>}
+                    {growth && <div><strong>+{growth.adSpendChangePercent}%</strong><span>Ad spend</span></div>}
+                  </div>
+                  <div class="case-dialog-sales">
+                    <div class="case-dialog-sales-heading"><strong>Monthly Sales Comparison</strong><span>{study.multiplier} Uplift</span></div>
+                    <div class="case-dialog-sales-row">
+                      <div><span>Before</span><strong>{study.revenueBefore}</strong></div>
+                      <span class="case-dialog-sales-track"><i style={`--case-bar: ${Math.max(15, 100 / Number.parseFloat(study.multiplier))}%`}></i></span>
+                    </div>
+                    <div class="case-dialog-sales-row is-after">
+                      <div><span>After</span><strong>{study.revenueAfter} / mo</strong></div>
+                      <span class="case-dialog-sales-track"><i style="--case-bar: 100%"></i></span>
+                    </div>
+                  </div>
+                  <div class="case-dialog-columns">
+                    <section><h3>The challenge</h3><ul>{study.challenge.map((item) => <li>{item}</li>)}</ul></section>
+                    <section><h3>What we did</h3><ul>{study.work.map((item) => <li>{item}</li>)}</ul></section>
+                  </div>
+                  <div class="case-dialog-actions">
+                    <button type="button" data-case-dialog-close>Keep Browsing</button>
+                    <a href="/contact/">Book Free 30-Minute Audit <span aria-hidden="true">→</span></a>
+                  </div>
+                </template>
+              </article>
+            );
+          })}
+          </div>
+        </div>
+
+        <section class="case-directory-panel" aria-labelledby="international-brands-title">
+          <header class="case-directory-heading">
+            <div><p class="case-studies-eyebrow">GOING GLOBAL · COMPANY PROFILE</p><h2 id="international-brands-title">Brands we already run outside India</h2></div>
+            <span class="case-directory-pill">US, UK, UAE &amp; more</span>
+          </header>
+          <p class="case-directory-copy">GoPortals supports brands expanding from India into the US, UK and UAE, and international brands entering India. These are the global brands listed in the company profile.</p>
+          <ul class="case-international-grid">
+            {internationalBrands.map((brand) => (
+              <li class="case-international-brand">
+                {brand.file && <img src={`/sites/goportals/${brand.file}`} alt="" loading="lazy" decoding="async" />}
+                <strong>{brand.name}</strong>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section class="case-directory-panel case-roster-panel" aria-labelledby="case-roster-title">
+          <header class="case-roster-heading">
+            <div><p class="case-studies-eyebrow">CLIENT ROSTER · COMPANY PROFILE</p><h2 id="case-roster-title">Brands we grow, category by category</h2><p>From the 150+ brands onboarded, managed or advised by GoPortals.</p></div>
+            <div class="case-roster-filters" role="group" aria-label="Filter client brands">
+              <button type="button" class="is-active" data-roster-filter="all" aria-pressed="true">All</button>
+              {categories.map((category) => <button type="button" data-roster-filter={category.name} aria-pressed="false">{category.name}</button>)}
+            </div>
+          </header>
+          <div class="case-roster-grid" data-roster-grid>
+            {categories.flatMap((category) => category.brands.map((name) => {
+              const brand = logoForBrand(name);
+              return <article class="case-roster-brand" data-roster-card data-category={category.name}>
+                {brand?.file && <img src={`/sites/goportals/${brand.file}`} alt={`${brand.name} logo`} loading="lazy" decoding="async" />}
+                <span>{category.name}</span><strong>{name}</strong>
+              </article>;
+            }))}
+          </div>
+        </section>
+        <p class="data-note">Revenue figures and timeframes are reproduced from the GoPortals Company Profile 2026. Results are specific to these engagements and are not a guarantee of future performance.</p>
+      </div>
+    </section>
+
+    <dialog class="case-study-dialog" aria-labelledby="case-dialog-title" data-case-dialog>
+      <div class="case-study-dialog-scroll">
+        <div class="case-dialog-heading"><div><p data-case-dialog-kicker></p><h2 id="case-dialog-title" data-case-dialog-title></h2></div><button type="button" data-case-dialog-close aria-label="Close case study">Close <span aria-hidden="true">✕</span></button></div>
+        <div class="case-dialog-body" data-case-dialog-body></div>
+      </div>
+    </dialog>
+  </main>
+</BaseLayout>
+
+<script>
+  const caseFilters = [...document.querySelectorAll<HTMLButtonElement>('[data-case-filter]')];
+  const caseCards = [...document.querySelectorAll<HTMLElement>('[data-case-card]')];
+  caseFilters.forEach((button) => button.addEventListener('click', () => {
+    const category = button.dataset.caseFilter ?? 'all';
+    caseFilters.forEach((filter) => {
+      const selected = filter === button;
+      filter.classList.toggle('is-active', selected);
+      filter.setAttribute('aria-pressed', String(selected));
+    });
+    caseCards.forEach((card) => { card.hidden = category !== 'all' && card.dataset.category !== category; });
+  }));
+
+  const rosterFilters = [...document.querySelectorAll<HTMLButtonElement>('[data-roster-filter]')];
+  const rosterCards = [...document.querySelectorAll<HTMLElement>('[data-roster-card]')];
+  rosterFilters.forEach((button) => button.addEventListener('click', () => {
+    const category = button.dataset.rosterFilter ?? 'all';
+    rosterFilters.forEach((filter) => {
+      const selected = filter === button;
+      filter.classList.toggle('is-active', selected);
+      filter.setAttribute('aria-pressed', String(selected));
+    });
+    rosterCards.forEach((card) => { card.hidden = category !== 'all' && card.dataset.category !== category; });
+  }));
+
+  const caseDialog = document.querySelector<HTMLDialogElement>('[data-case-dialog]');
+  const dialogTitle = caseDialog?.querySelector<HTMLElement>('[data-case-dialog-title]');
+  const dialogKicker = caseDialog?.querySelector<HTMLElement>('[data-case-dialog-kicker]');
+  const dialogBody = caseDialog?.querySelector<HTMLElement>('[data-case-dialog-body]');
+  document.querySelectorAll<HTMLButtonElement>('[data-case-open]').forEach((button) => button.addEventListener('click', () => {
+    const index = button.dataset.caseOpen;
+    const studyIndex = Number(index);
+    const card = button.closest<HTMLElement>('[data-case-card]');
+    const template = card?.querySelector<HTMLTemplateElement>(`[data-case-template="${index}"]`);
+    const { caseName, caseBefore, caseAfter, caseGrowth, caseDuration, category } = card?.dataset ?? {};
+    if (!caseDialog || !index || !caseName || !caseBefore || !caseAfter || !caseGrowth || !caseDuration || !category || !template || !dialogTitle || !dialogKicker || !dialogBody) return;
+    dialogKicker.textContent = `CASE STUDY 0${studyIndex + 1} • ${category} • ${caseGrowth} revenue in ${caseDuration}`;
+    dialogTitle.textContent = `${caseName} (${caseBefore} → ${caseAfter} / month)`;
+    dialogBody.replaceChildren(template.content.cloneNode(true));
+    caseDialog.showModal();
+  }));
+  caseDialog?.addEventListener('click', (event) => {
+    if (event.target instanceof Element && event.target.closest('[data-case-dialog-close]')) caseDialog.close();
+    if (event.target === caseDialog) caseDialog.close();
+  });
+</script>

@@ -1,6 +1,6 @@
 # GoPortals
 
-> GoPortals is an e-commerce and quick-commerce growth partner. It helps brands launch, run and scale across 17 marketplaces in India and selected international markets.
+> GoPortals is an e-commerce and quick-commerce marketplace growth partner based in Surat, India. It helps brands launch, operate and scale across 17+ marketplaces in India and selected international markets.
 
 ## Verified company profile (2026)
 
@@ -13,17 +13,13 @@
 
 ## Services
 
-- [Onboarding](/onboarding/): platform selection, seller account setup, brand registry, documentation and fulfilment preparation.
-- [Listing, setup and approvals](/services/listing/): keyword research, catalogue content, product data, listing setup and marketplace approvals.
-- [Account management](/services/account-management/): account health, listing issues, inventory, pricing, promotions, reviews, returns and reporting.
-- [Ads and scaling](/services/ads-scaling/): marketplace advertising and search optimization for paid and organic discovery.
-- [Custom, on-demand support](/services/custom-on-demand/): specialist help for a defined marketplace task.
-- [Consultation](/services/consultation/): marketplace positioning, category and competitor analysis, and growth priorities.
-- [Training](/services/training/): practical marketplace training for founders, in-house teams and people building ecommerce operations skills.
-
-## Process
-
-- The onboarding page also describes the launch workflow, from marketplace choice through listings and approvals.
+- [Onboarding](https://goportals.co/onboarding/): platform selection, seller account setup, brand registry, documentation and fulfilment preparation.
+- [Listing, setup and approvals](https://goportals.co/services/listing/): keyword research, catalogue content, product data, listing setup and marketplace approvals.
+- [Account management](https://goportals.co/services/account-management/): account health, listing issues, inventory, pricing, promotions, reviews, returns and reporting.
+- [Ads and scaling](https://goportals.co/services/ads-scaling/): marketplace advertising and search optimization for paid and organic discovery.
+- [Custom, on-demand support](https://goportals.co/services/custom-on-demand/): specialist help for a defined marketplace task.
+- [Consultation](https://goportals.co/services/consultation/): marketplace positioning, category and competitor analysis, and growth priorities.
+- [Training](https://goportals.co/services/training/): practical marketplace training for founders and in-house teams.
 
 ## Marketplace coverage
 
@@ -33,22 +29,19 @@
 
 ## Case studies
 
-- [Marketplace growth case studies](/sale/): Rekha Maniyar (apparel), ₹6 L to ₹31.8 L monthly sales, +430% in 7 months; Troovy (ketchup and sauces), ₹3 L to ₹13.5 L, +350% in 4 months; Wakeup India (home furniture), ₹1 Cr to ₹4.1 Cr, +310% in 3 months.
+- [Marketplace growth case studies](https://goportals.co/case-studies/): Rekha Maniyar (women's fashion), ₹6 L to ₹31.8 L monthly sales, +430% in 7 months; Troovy (ketchup and sauces), ₹3 L to ₹13.5 L, +350% in 4 months; Wakeup India (home furniture), ₹1 Cr to ₹4.1 Cr, +310% in 3 months.
 
 ## Company
 
-- [Home](/): marketplace growth across launch, operations, advertising and support.
-- [About GoPortals](/about/): company approach and co-founders.
-- [Services overview](/services/): seven offers across onboarding, listing setup, account management, ads, custom support, consultation and training.
-- [Insights](/blog/): “The Ultimate Guide to Grow Your eCommerce Business in 2026”.
-- [UGC enquiries](/ugc/): existing UGC inquiry route for agencies; not a general photography or production service.
-- [Contact](/contact/): email, phone, WhatsApp, the Surat office location and an embedded map. The frontend inquiry form does not transmit or store submissions.
+- [Home](https://goportals.co/): marketplace growth across launch, operations, advertising and support.
+- [About GoPortals](https://goportals.co/about/): company approach and co-founders.
+- [Services overview](https://goportals.co/services/): seven offers across onboarding, listing setup, account management, ads, custom support, consultation and training.
+- [Insights](https://goportals.co/blog/): practical ecommerce guidance.
+- [Contact](https://goportals.co/contact/): email, phone, WhatsApp and the Surat location. The frontend inquiry form does not transmit or store submissions.
 
 ## Contact
 
 - Email: [support@goportals.co](mailto:support@goportals.co)
 - Phone: [+91 85050 27350](tel:+918505027350)
 - WhatsApp: [Start a conversation](https://wa.me/918505027350)
-- Office: U-58, 1st Floor, Atlanta Shopping Mall, Bhimrad-Althan Road, beside Manbhawan Sweets, Apcha Nagar, Surat, Gujarat, India. [Open in Google Maps](https://www.google.com/maps/place/GoPortal+Solutions/@21.1435044,72.8046616,15z).
-
-The live website shows conflicting postal codes for this location, so no postal code is published here.
+- Location: Surat, Gujarat, India. The street address is omitted until the company confirms the correct postal details.

@@ -7,13 +7,15 @@ import ClientGrowth from '../components/sites/goportals/ClientGrowth.astro';
 import GoogleReviews from '../components/sites/goportals/GoogleReviews.astro';
 import { categories, clients, processSteps, siteContact } from '../data/website';
 
-const description = 'GoPortals helps brands launch, manage and scale marketplace sales across 17 e-commerce and quick-commerce platforms in India and selected global markets.';
+const description = 'GoPortals helps brands launch, manage and scale on 17+ e-commerce and quick-commerce marketplaces across India and selected global markets.';
 const categoryIconPaths = [
   'M3 10.5 12 3l9 7.5M5.5 9v11h13V9M9 20v-6h6v6',
   'M8 3h8l1 4 3 2-2 12H6L4 9l3-2 1-4ZM7 7h10M9 11h6',
-  'M20.8 8.9c0 5.5-8.8 10.6-8.8 10.6S3.2 14.4 3.2 8.9A4.9 4.9 0 0 1 12 6.4a4.9 4.9 0 0 1 8.8 2.5ZM4 12h3l1.5-3 3 6 1.5-3H20',
+  'M20.8 8.9c0 5.5-8.8 10.6-8.8 10.6S3.2 14.4 3.2 8.9A4.9 4.9 0 0 1 12 6.4a4.9 4.9 0 0 1 8.8 2.5Z',
   'M4 14h16M6 14a6 6 0 0 1 12 0M8 18h8M10 21h4',
   'M4 4h16v12H4zM9 20h6M12 16v4M8 8h4M8 11h2M15 8h1',
+  'M12 3v18M3 12h18M7 7l10 10M17 7 7 17',
+  'M12 11c1.7-2.3 4.2-3.8 6-2.2 1.8 1.7.5 4.2-1.2 5.8 1.3 2.2.2 4.5-1.7 4.5-1.3 0-2.1-.9-3.1-1.8-1 .9-1.8 1.8-3.1 1.8-1.9 0-3-2.3-1.7-4.5C5.5 13 4.2 10.5 6 8.8 7.8 7.2 10.3 8.7 12 11Z',
 ] as const;
 const featuredClientOrder = ['Wakeup India', 'LuvBath', 'Troovy'];
 const featuredClientNames = new Set(featuredClientOrder);

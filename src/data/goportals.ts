@@ -69,7 +69,7 @@ export const clients = [
   { "name": "Wake Up", "file": "client-wakeup.png" },
   { "name": "Vensia", "file": "client-vensia.png" },
   { "name": "Aesthetic Nation", "file": "client-aesthetic-nation.jpg" },
-  { "name": "Rekhae Maniyar Fashions", "file": "client-rekhae-maniyar.jpg" },
+  { "name": "Rekhae Maniyar Fashions", "file": "client-rekhae-maniyar-transparent.png" },
   { "name": "Kottonmantra", "file": "client-kottonmantra.jpg" },
   { "name": "Marca Disati", "file": "client-marca-disati.jpg" },
   { "name": "Bayla Skin", "file": "client-bayla-skin.png" },
@@ -231,7 +231,7 @@ export const formula = [
 ] as const;
 
 export const industries = [
-  { "label": "Fashion + Apparel", "icon": "industry-fashion.svg" },
+  { "label": "Fashion", "icon": "industry-fashion.svg" },
   { "label": "Beauty + Personal Care", "icon": "industry-beauty.svg" },
   { "label": "Health + Wellness", "icon": "industry-health.svg" },
   { "label": "Food + Beverages", "icon": "industry-food.svg" },

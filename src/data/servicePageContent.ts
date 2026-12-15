@@ -34,9 +34,9 @@ export const servicePageContent = [
         ],
         platforms: ["Amazon.in", "Flipkart", "Myntra", "Nykaa", "AJIO", "Tira", "JioMart", "Blinkit", "Zepto", "Swiggy Instamart", "Flipkart Minutes", "Amazon Now", "Amazon US/UK/UAE", "Walmart.com", "Etsy", "Noon.com", "Takealot"],
         caseStudy: {
-          brand: "Rekha Maniyar Fashions (Apparel)",
+          brand: "Rekha Maniyar Fashions (Women's Fashion)",
           metric: "Brand Registry Locked + +430% Revenue Growth",
-          summary: "Unauthorized sellers were mapping onto their best-selling apparel listings. We secured Brand Registry, locked down their catalogue, and paired it with regional warehouse planning to scale sales from ₹6L to ₹31.8L/month."
+          summary: "Unauthorized sellers were mapping onto their best-selling fashion listings. We secured Brand Registry, locked down their catalogue, and paired it with regional warehouse planning to scale sales from ₹6L to ₹31.8L/month."
         },
         faqs: [
           { q: "Will my company remain the primary owner of all seller accounts?", a: "100% yes. All accounts are registered under your legal entity, bank account, and primary email. We only use official secondary user access." },
@@ -63,7 +63,7 @@ export const servicePageContent = [
         deliverables: [
           { title: "Keyword-Researched Titles, Bullets & Descriptions", desc: "High-intent search terms woven naturally into persuasive copy written for both marketplace algorithms and real shoppers." },
           { title: "A+ Content, Image/Video Briefs & Size Charts", desc: "Enhanced brand visuals, infographic briefs, product videos, and accurate size guides that eliminate buyer hesitation." },
-          { title: "Category, Brand & Restricted-Product Approvals", desc: "Smooth clearance for gated categories (Beauty, Food/FSSAI, Health, Electronics, Apparel) without launch delays." },
+          { title: "Category, Brand & Restricted-Product Approvals", desc: "Smooth clearance for gated categories such as Beauty, Food/FSSAI, Health and Electronics, plus restricted products, without launch delays." },
           { title: "Bulk Uploads, Variations & Quick-Commerce Mapping", desc: "Clean parent-child size/color variations, pricing slabs, and city/pin-code mapping for 10-minute delivery apps." }
         ],
         outcome: "You get: Approved listings that show up in search and convert.",
@@ -126,7 +126,7 @@ export const servicePageContent = [
         ],
         platforms: ["Amazon.in", "Flipkart", "Myntra", "Nykaa", "AJIO", "Tira", "JioMart", "Blinkit", "Zepto", "Swiggy Instamart", "Flipkart Minutes", "Amazon Now", "Amazon US/UK/UAE", "Walmart.com", "Etsy", "Noon.com", "Takealot"],
         caseStudy: {
-          brand: "Rekha Maniyar Fashions (Apparel)",
+          brand: "Rekha Maniyar Fashions (Women's Fashion)",
           metric: "₹6L → ₹31.8L/mo (+430% in 7 Months)",
           summary: "Poor stock planning and high returns were hurting profitability. Our dedicated team implemented warehouse-wise SKU forecasts, size charts, and post-sale follow-ups—boosting orders by +350%."
         },
@@ -220,7 +220,7 @@ export const servicePageContent = [
         caseStudy: {
           brand: "150+ Managed & Advised Brands",
           metric: "Rapid Reinstatements, A+ Overhauls & Catalogue Clean-Ups",
-          summary: "From fixing broken multi-variant apparel catalogues to building high-converting Brand Stores and A+ pages, our on-demand specialists unblock growth bottlenecks in days."
+          summary: "From fixing broken multi-variant fashion catalogues to building high-converting Brand Stores and A+ pages, our on-demand specialists unblock growth bottlenecks in days."
         },
         faqs: [
           { q: "How is pricing calculated for Custom, On-Demand tasks?", a: "It is 100% transparent and fixed per task—based on the number of SKUs, creatives, or complexity of the reinstatement. You approve the exact quote before we begin." },

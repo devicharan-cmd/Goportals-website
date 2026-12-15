@@ -2,8 +2,8 @@ export const clientGrowth = [
   {
     id: 'rekha-maniyar',
     name: 'Rekha Maniyar',
-    category: 'Apparel',
-    logo: 'client-rekhae-maniyar.webp',
+    category: 'Fashion',
+    logo: 'client-rekhae-maniyar-transparent.png',
     revenueGrowthPercent: 430,
     durationMonths: 7,
     monthlySalesBefore: '₹6 L',
