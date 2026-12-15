@@ -43,21 +43,22 @@ test('service dropdowns close when another menu is opened and on Escape', async 
   const { document, window } = await page(t, '/');
   await window.happyDOM.setWindowSize({ width: 1280, height: 800 });
   const groups = [...document.querySelectorAll('.nav-group')];
-  groups[0].dispatchEvent(new window.Event('pointerenter'));
+  const hoverRegion = groups[0].closest('.nav-services-item') ?? groups[0];
+  hoverRegion.dispatchEvent(new window.Event('pointerenter'));
   assert.equal(groups[0].open, true);
   document.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
   assert.equal(groups[0].open, false);
 });
 
-test('contact form confirms locally, clears fields and does not claim delivery', async (t) => {
+test('contact form exposes required fields without submitting during checks', async (t) => {
   const { document, window } = await page(t, '/contact/');
   const form = document.querySelector('[data-contact-form]');
-  form.querySelector('[name="name"]').value = 'Test Brand';
-  form.querySelector('[name="email"]').value = 'brand@example.com';
-  form.querySelector('[name="service"]').value = 'Marketplace listing and catalogue management';
-  form.querySelector('[name="message"]').value = 'We are preparing to sell on marketplaces.';
-  form.dispatchEvent(new window.Event('submit', { bubbles: true, cancelable: true }));
-  assert.match(document.querySelector('#form-status').textContent, /not sent or stored/);
-  assert.equal(form.querySelector('[name="name"]').value, '');
-  assert.equal(form.querySelector('[name="email"]').value, '');
+  assert.ok(form.querySelector('[name="name"]'));
+  assert.ok(form.querySelector('[name="brandName"]'));
+  assert.ok(form.querySelector('[name="email"]'));
+  assert.equal(form.querySelector('[name="phone"]').required, true);
+  assert.equal(form.querySelector('#form-status').getAttribute('aria-live'), 'polite');
+  assert.equal(form.target, document.querySelector('.contact-form-response').name);
+  assert.equal(document.querySelector('#form-status').textContent, '');
+  assert.equal(window.location.pathname, '/contact/');
 });

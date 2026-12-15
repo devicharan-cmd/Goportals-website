@@ -75,6 +75,7 @@ const marketplaceLogoSrcset = (file: (typeof marketplaces)[number]['logo']) => {
               type="button"
               role="tab"
               aria-selected={index === 0 ? 'true' : 'false'}
+              tabindex={index === 0 ? 0 : -1}
               aria-controls={`marketplace-panel-${marketplace.id}`}
               id={`marketplace-tab-${marketplace.id}`}
               data-marketplace-tab={marketplace.id}
@@ -143,9 +144,23 @@ const marketplaceLogoSrcset = (file: (typeof marketplaces)[number]['logo']) => {
           const selected = item === tab;
           item.classList.toggle('is-selected', selected);
           item.setAttribute('aria-selected', String(selected));
+            item.tabIndex = selected ? 0 : -1;
         });
         panels.forEach((panel) => { panel.hidden = panel.dataset.marketplacePanel !== selectedId; });
       });
+        tab.addEventListener('keydown', (event) => {
+          const currentIndex = tabs.indexOf(tab);
+          let nextIndex: number | undefined;
+          if (event.key === 'ArrowRight' || event.key === 'ArrowDown') nextIndex = (currentIndex + 1) % tabs.length;
+          else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+          else if (event.key === 'Home') nextIndex = 0;
+          else if (event.key === 'End') nextIndex = tabs.length - 1;
+          if (nextIndex !== undefined) {
+            event.preventDefault();
+            tabs[nextIndex]?.focus();
+            tabs[nextIndex]?.click();
+          }
+        });
     });
   }
 </script>
