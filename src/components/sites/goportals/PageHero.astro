@@ -21,7 +21,7 @@ const aboutMarketplaces = [
   { name: 'Meesho', logo: 'marketplace-meesho-135w.webp', alt: 'Meesho' },
   { name: 'Myntra', logo: 'marketplace-myntra-135w.webp', alt: 'Myntra' },
   { name: 'Nykaa', logo: 'marketplace-nykaa-135w.webp', alt: 'Nykaa' },
-  { name: 'Tira', logo: 'market-tira.webp', alt: 'Tira' },
+  { name: 'Tira', logo: 'marketplace-tira-135w.webp', alt: 'Tira' },
   { name: 'AJIO', logo: 'marketplace-ajio-135w.webp', alt: 'AJIO' },
   { name: 'JioMart', logo: 'marketplace-jiomart-135w.webp', alt: 'JioMart' },
   { name: 'Blinkit', logo: 'marketplace-blinkit-135w.webp', alt: 'Blinkit' },
@@ -61,13 +61,16 @@ const servicesAudiences = [
       {theme === 'about' && <>
         <p class="eyebrow page-hero-marketplaces-label">MARKETPLACES WE RUN FOR OUR BRANDS</p>
         <div class="page-hero-marketplace-cards" aria-label="Marketplaces we run for our brands">
-          {aboutMarketplaces.map((marketplace) => <div class:list={['page-hero-marketplace-card', marketplace.name === 'Flipkart Minutes' && 'is-long', marketplace.name === 'JioMart' && 'is-jiomart', marketplace.name === 'Instamart' && 'is-instamart']}><img src={`/sites/goportals/${marketplace.logo}`} alt={marketplace.alt} width="28" height="24" loading="eager" decoding="async" /><span>{marketplace.name}</span></div>)}
+          {aboutMarketplaces.map((marketplace) => <div class:list={['page-hero-marketplace-card', marketplace.name === 'Flipkart Minutes' && 'is-long', marketplace.name === 'JioMart' && 'is-jiomart', marketplace.name === 'Instamart' && 'is-instamart']}><img src={`/sites/goportals/${marketplace.logo}`} alt={marketplace.alt} width="28" height="24" loading="lazy" decoding="async" /><span>{marketplace.name}</span></div>)}
         </div>
       </>}
       {theme !== 'about' && <div class="hero-actions"><a class="button button-arrow hero-audit-button" href="/contact/"><span class="eyebrow-dot hero-audit-dot" aria-hidden="true"></span><span>Contact us</span><span class="button-icon" aria-hidden="true">→</span></a><a class="underlined-link" href="/case-studies/">Explore client growth <span aria-hidden="true">→</span></a></div>}
     </div>
     {image && <figure class="page-hero-visual">
-      <img src={`/sites/goportals/${image}`} alt={imageAlt} width="1200" height="900" fetchpriority="high" />
+      <picture>
+        {image === 'mosaic-packing.jpg' && <source type="image/webp" srcset="/sites/goportals/mosaic-packing-480w.webp 480w, /sites/goportals/mosaic-packing-720w.webp 720w, /sites/goportals/mosaic-packing-901w.webp 901w" sizes="(max-width: 760px) calc(100vw - 48px), (max-width: 1200px) 42vw, 600px" />}
+        <img src={`/sites/goportals/${image}`} alt={imageAlt} width="1200" height="900" fetchpriority="high" />
+      </picture>
       {visualLabel && <figcaption>{visualLabel}</figcaption>}
       <span class="visual-index" aria-hidden="true">G / P</span>
     </figure>}
