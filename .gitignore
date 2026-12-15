@@ -13,6 +13,7 @@ dist/
 # Environment
 .env
 .env.*
+!.env.example
 .env.local
 .env.development.local
 .env.test.local
@@ -53,4 +54,5 @@ tmp/
 screenshots/
 *.pdf
 codex-clipboard-*
-integrations/
+integrations/**/.env
+integrations/**/.env.*
