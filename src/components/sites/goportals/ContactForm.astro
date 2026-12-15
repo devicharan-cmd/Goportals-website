@@ -3,13 +3,21 @@ import { siteContact } from '../../../data/website';
 
 interface Props {
   variant?: 'contact' | 'service-audit';
+  service?: string;
 }
 
-const { variant = 'contact' } = Astro.props;
+const { variant = 'contact', service } = Astro.props;
+const contactEndpoint = import.meta.env.PUBLIC_CONTACT_FORM_ENDPOINT?.trim() ?? '';
+const endpointConfigured = /^https:\/\/script\.google\.com\/macros\/s\/[^/?#]+\/exec$/.test(contactEndpoint);
+const responseTarget = `goportals-contact-response-${variant}`;
 
 ---
-<section class="contact-form" id="contact-form" data-contact-form role="group" aria-label="Enquiry form preview">
+<form class="contact-form" id="contact-form" data-contact-form aria-label="GoPortals enquiry form" action={endpointConfigured ? contactEndpoint : undefined} method="post" target={responseTarget}>
   <div class="form-heading"><p class="eyebrow">START WITH A CONVERSATION</p><h2>Tell us where you want to grow.</h2><p>Share a few details and we’ll show you what a first discussion can cover.</p></div>
+  <input type="hidden" name="requestId" data-request-id />
+  <input type="hidden" name="startedAt" data-started-at />
+  {variant === 'service-audit' && service && <input type="hidden" name="service" value={service} />}
+  <div class="form-honeypot" aria-hidden="true"><input type="text" name="companyWebsite" tabindex="-1" autocomplete="off" data-honeypot /></div>
   {variant === 'service-audit' ? (
     <div class="form-grid service-audit-form-grid">
       <div class="form-field"><label class="field-label" for="contact-name">Your Name</label><input id="contact-name" name="name" autocomplete="name" placeholder="e.g. Rohan Sharma" /></div>
@@ -41,6 +49,11 @@ const { variant = 'contact' } = Astro.props;
       <div class="form-field form-full"><label class="field-label" for="contact-message">A little about your brand</label><textarea id="contact-message" name="message" rows="4"></textarea></div>
     </div>
   )}
-  <p class="form-privacy">This form is a preview only. It does not send or save your details. Contact us by <a href={siteContact.emailHref}>email</a> or <a href={siteContact.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a>.</p>
-  <div class="form-actions"><button class="button" type="button" data-form-preview-button aria-label="Show contact form status">Form preview only <span aria-hidden="true">→</span></button><p class="form-status" id="form-status" role="status" aria-live="polite"></p></div>
-</section>
+  {endpointConfigured ? (
+    <p class="form-privacy">By submitting, you agree that GoPortals may use these details to respond to your enquiry.</p>
+  ) : (
+    <p class="form-privacy">This form is not connected yet. Contact us by <a href={siteContact.emailHref}>email</a> or <a href={siteContact.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a>.</p>
+  )}
+  <div class="form-actions"><button class="button" type="submit" data-form-submit disabled={!endpointConfigured}>{variant === 'service-audit' ? 'Book Free Service Audit' : 'Submit enquiry'} <span class="button-icon" aria-hidden="true">→</span></button><p class="form-status" id="form-status" role="status" aria-live="polite"></p></div>
+</form>
+<iframe class="contact-form-response" name={responseTarget} title="Enquiry submission response" tabindex="-1" aria-hidden="true"></iframe>

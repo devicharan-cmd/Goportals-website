@@ -76,7 +76,7 @@ if (!detail) {
           <p class="service-detail-form-kicker">FREE 30-MIN SERVICE AUDIT</p>
           <h2>{detail.formHeading}</h2>
           <p class="service-detail-form-copy">No commitment. Share your details and we will map out scope, timeline, and quick wins for your brand.</p>
-          <ContactForm variant="service-audit" />
+          <ContactForm variant="service-audit" service={service.body} />
           <div class="service-detail-form-whatsapp"><span>Prefer instant chat?</span><a href={siteContact.whatsapp} target="_blank" rel="noopener noreferrer">Chat on WhatsApp <span aria-hidden="true">→</span></a></div>
         </div>
       </div>

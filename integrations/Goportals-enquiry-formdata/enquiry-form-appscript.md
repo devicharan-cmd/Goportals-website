@@ -1,6 +1,6 @@
 # Contact form → Google Sheet setup
 
-This integration sends the existing GoPortals contact form to a private Google Sheet through a Google Apps Script web app. The script validates the submitted fields, rejects unexpected service values, uses a honeypot and a short duplicate-submission limit, and only appends rows. It does not expose or read sheet contents. Turnstile is not used.
+This integration sends the GoPortals contact and service-audit forms to a private Google Sheet through a Google Apps Script web app. The static site posts the form to the Apps Script `/exec` URL in a hidden iframe and verifies the response using a per-submit request ID. The script validates the submitted fields, rejects unexpected service values, uses a honeypot and a short duplicate-submission limit, and only appends rows. It does not expose or read sheet contents. Turnstile is not used.
 
 ## 1. Connect the existing private spreadsheet
 
@@ -48,4 +48,4 @@ After changing `Code.gs`, use **Deploy → Manage deployments → Edit → New v
 
 - This uses Google Sheets as the enquiry store; the Apps Script web app is the small server-side bridge. No separate database is needed.
 - Anonymous public endpoints can still be targeted. The honeypot, validation, and rate limit help reduce basic abuse, but Apps Script does not provide the same request controls or observability as a dedicated backend. Monitor Apps Script quotas and the Sheet for unexpected submissions.
-- The current public site does not send/store enquiries until the Sheet, Apps Script deployment, and website environment values above are configured.
+- The form requires `PUBLIC_CONTACT_FORM_ENDPOINT` at build time. When it is missing or invalid, the submit button is disabled and the form says it is not connected. Production builds need that variable configured before deployment.

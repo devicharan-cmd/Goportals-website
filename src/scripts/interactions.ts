@@ -1,5 +1,5 @@
 /** Enhance the static Astro page. Returns a disposer for tests or future navigation. */
-export function initInteractions(doc: Document, win: Pick<Window, 'matchMedia' | 'scrollY' | 'addEventListener' | 'removeEventListener' | 'setTimeout' | 'clearTimeout'>): () => void {
+export function initInteractions(doc: Document, win: Pick<Window, 'matchMedia' | 'scrollY' | 'innerHeight' | 'addEventListener' | 'removeEventListener' | 'dispatchEvent' | 'setTimeout' | 'clearTimeout'>): () => void {
   const cleanups: (() => void)[] = [];
   const listen = (target: EventTarget, type: string, handler: EventListener) => {
     target.addEventListener(type, handler);
@@ -8,7 +8,7 @@ export function initInteractions(doc: Document, win: Pick<Window, 'matchMedia' |
 
   const journeyStats = doc.querySelector<HTMLElement>('.about-journey-stats');
   const countValues = journeyStats ? [...journeyStats.querySelectorAll<HTMLElement>('[data-count-target]')] : [];
-  if (countValues.length && 'IntersectionObserver' in window) {
+  if (journeyStats && countValues.length && 'IntersectionObserver' in window) {
     const reducedMotion = win.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const renderValue = (element: HTMLElement, value: number) => {
       const prefix = element.dataset.countPrefix ?? '';
@@ -251,15 +251,70 @@ export function initInteractions(doc: Document, win: Pick<Window, 'matchMedia' |
   });
 
   doc.querySelectorAll<HTMLElement>('[data-contact-form]').forEach((form) => {
-    const fields = [...form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('input[name]:not([type="hidden"]):not([data-honeypot]), select[name], textarea[name]')];
     const serviceSelect = form.querySelector<HTMLInputElement>('[data-service-select]');
     const serviceOptions = [...form.querySelectorAll<HTMLElement>('.service-select-options [role="option"]')];
     const serviceOptionsList = form.querySelector<HTMLElement>('.service-select-options');
     const status = form.querySelector<HTMLElement>('#form-status');
-    const previewButton = form.querySelector<HTMLButtonElement>('[data-form-preview-button]');
-    if (previewButton) {
-      listen(previewButton, 'click', () => {
-        if (status) status.textContent = 'Your details were not sent or saved. Please use the email or WhatsApp links above.';
+    const nativeForm = form.tagName === 'FORM' ? form as HTMLFormElement : null;
+    const submitButton = form.querySelector<HTMLButtonElement>('[data-form-submit]');
+    const responseTarget = form.getAttribute('target');
+    const responseFrame = responseTarget ? doc.querySelector<HTMLIFrameElement>(`iframe[name="${responseTarget}"]`) : null;
+    const requestIdField = form.querySelector<HTMLInputElement>('[data-request-id]');
+    const startedAtField = form.querySelector<HTMLInputElement>('[data-started-at]');
+    let pendingRequestId = '';
+    let responseTimeout: number | undefined;
+
+    if (nativeForm?.hasAttribute('action') && responseFrame && requestIdField && startedAtField && submitButton) {
+      startedAtField.value = String(Date.now());
+      listen(win, 'message', (event) => {
+        const response = event as MessageEvent<unknown>;
+        if (response.source !== responseFrame.contentWindow || !response.data || typeof response.data !== 'object') return;
+        const payload = response.data as { type?: unknown; requestId?: unknown; ok?: unknown };
+        if (payload.type !== 'goportals-contact-result' || payload.requestId !== pendingRequestId || typeof payload.ok !== 'boolean') return;
+
+        win.clearTimeout(responseTimeout);
+        responseTimeout = undefined;
+        pendingRequestId = '';
+        submitButton.disabled = false;
+        if (!payload.ok) {
+          if (status) status.textContent = 'We could not save your enquiry. Please contact us by email or WhatsApp.';
+          return;
+        }
+
+        nativeForm.reset();
+        startedAtField.value = String(Date.now());
+        serviceOptions.forEach((option) => option.setAttribute('aria-selected', 'false'));
+        if (status) status.textContent = 'Thank you. Your enquiry has been sent to the GoPortals team.';
+      });
+
+      listen(nativeForm, 'submit', (event) => {
+        if (pendingRequestId) {
+          event.preventDefault();
+          return;
+        }
+        const startedAt = Number(startedAtField.value);
+        const elapsed = Date.now() - startedAt;
+        if (!Number.isFinite(startedAt) || elapsed < 1500) {
+          event.preventDefault();
+          if (status) status.textContent = 'Please take a moment to review your enquiry before submitting.';
+          return;
+        }
+        if (elapsed > 60 * 60 * 1000) {
+          event.preventDefault();
+          startedAtField.value = String(Date.now());
+          if (status) status.textContent = 'Please submit again. The form was open for over an hour.';
+          return;
+        }
+
+        pendingRequestId = crypto.randomUUID();
+        requestIdField.value = pendingRequestId;
+        submitButton.disabled = true;
+        if (status) status.textContent = 'Sending your enquiry…';
+        responseTimeout = win.setTimeout(() => {
+          pendingRequestId = '';
+          submitButton.disabled = false;
+          if (status) status.textContent = 'We could not confirm delivery. Please contact us by email or WhatsApp before trying again.';
+        }, 30000);
       });
     }
     let activeServiceIndex = -1;
@@ -355,6 +410,7 @@ export function initInteractions(doc: Document, win: Pick<Window, 'matchMedia' |
     listen(form, 'input', (event) => {
       const target = event.target as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
       if (!target.name) return;
+      if (startedAtField && Date.now() - Number(startedAtField.value) > 60 * 60 * 1000) startedAtField.value = String(Date.now());
       if (target.getAttribute('aria-invalid') === 'true') setError(target);
       if (status?.textContent) status.textContent = '';
     });
