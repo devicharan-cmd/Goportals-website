@@ -55,7 +55,7 @@ const servicesAudiences = [
   <div class="page-container page-hero-grid">
     <div class="page-hero-copy">
       <Breadcrumbs current={breadcrumb ?? title} parent={parent} />
-      <p class:list={['eyebrow', theme === 'about' && 'about-hero-eyebrow']}>{eyebrow}</p>
+      <p class:list={['eyebrow', theme === 'about' && 'about-hero-eyebrow', ['about', 'services'].includes(theme) && 'hero-eyebrow-pill']}>{eyebrow}</p>
       <h1>{titleLines ? <><span>{titleLines[0]}</span><br /><span>{titleLines[1]}</span></> : title}</h1>
       <p class="page-hero-description">{description}</p>
       {theme === 'about' && <>

@@ -42,6 +42,7 @@ export function initInteractions(doc: Document, win: Pick<Window, 'matchMedia' |
   const header = doc.querySelector<HTMLElement>('.site-header');
   const navigation = doc.querySelector<HTMLElement>('#main-navigation');
   const menuToggle = doc.querySelector<HTMLButtonElement>('.menu-toggle');
+  const navigationBackdrop = doc.querySelector<HTMLButtonElement>('.nav-backdrop');
   const groups = [...doc.querySelectorAll<HTMLDetailsElement>('.nav-group')];
 
   const closeGroups = (except?: HTMLDetailsElement) => {
@@ -59,6 +60,7 @@ export function initInteractions(doc: Document, win: Pick<Window, 'matchMedia' |
   if (menuToggle) listen(menuToggle, 'click', () => {
     setMenu(menuToggle.getAttribute('aria-expanded') !== 'true');
   });
+  if (navigationBackdrop) listen(navigationBackdrop, 'click', () => setMenu(false));
 
   groups.forEach((group) => {
     const hoverRegion = group.matches('.nav-group-services')
