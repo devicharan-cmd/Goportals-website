@@ -20,6 +20,7 @@
     "assets:refresh": "node scripts/fetch-goportals-assets.mjs"
   },
   "dependencies": {
+    "@vercel/speed-insights": "^2.1.1",
     "astro": "^7.4.12"
   },
   "devDependencies": {

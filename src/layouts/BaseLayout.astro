@@ -4,6 +4,7 @@ import Header from '../components/sites/goportals/Header.astro';
 import Footer from '../components/sites/goportals/Footer.astro';
 import FloatingWhatsApp from '../components/sites/goportals/FloatingWhatsApp.astro';
 import FloatingBackToTop from '../components/sites/goportals/FloatingBackToTop.astro';
+import SpeedInsights from '@vercel/speed-insights/astro';
 import { serviceOffers, siteContact, socialLinks } from '../data/website';
 
 interface Props {
@@ -95,6 +96,7 @@ const structuredData = {
     </div>
     <FloatingWhatsApp />
     <FloatingBackToTop />
+    <SpeedInsights />
     <script>
       import { initInteractions } from '../scripts/interactions';
       initInteractions(document, window);
