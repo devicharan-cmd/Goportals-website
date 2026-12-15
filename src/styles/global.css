@@ -1341,8 +1341,8 @@ p { color: var(--muted); }
 .footer-social-icon:hover { transform: translateY(-2px); box-shadow: 0 5px 12px rgba(16,56,73,.13); }
 .footer-social-icon:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 .footer-bottom a:hover { color: var(--ink); }
-.floating-whatsapp { position: fixed; right: 24px; bottom: 40px; z-index: 90; display: inline-flex; align-items: center; gap: 10px; min-height: 58px; padding: 0 17px 0 12px; border: 1px solid rgba(255,255,255,.32); border-radius: 999px; background: #20b85a; color: var(--teal); box-shadow: 0 10px 28px rgba(16,56,73,.24); font-size: 14px; font-weight: 600; text-decoration: none; transition: transform .18s ease, background .18s ease, box-shadow .18s ease; }
-.floating-whatsapp:hover { transform: translateY(-3px); background: #20b85a; color: var(--teal); box-shadow: 0 14px 32px rgba(16,56,73,.3); }
+.floating-whatsapp { position: fixed; right: 24px; bottom: 40px; z-index: 90; display: inline-flex; align-items: center; gap: 10px; min-height: 58px; padding: 0 17px 0 12px; border: 1px solid rgba(255,255,255,.32); border-radius: 999px; background: #20b85a; color: #fff; box-shadow: 0 10px 28px rgba(16,56,73,.24); font-size: 14px; font-weight: 600; text-decoration: none; transition: transform .18s ease, background .18s ease, box-shadow .18s ease; }
+.floating-whatsapp:hover { transform: translateY(-3px); background: #159447; color: #fff; box-shadow: 0 14px 32px rgba(16,56,73,.3); }
 .floating-whatsapp:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
 .floating-whatsapp svg { width: 31px; height: 31px; fill: currentColor; }
 .floating-back-to-top { position: fixed; right: 30px; bottom: 118px; z-index: 89; display: grid; width: 48px; height: 48px; place-items: center; border: 1px solid rgba(255,255,255,.4); border-radius: 50%; background: var(--teal); color: #fff; box-shadow: 0 8px 22px rgba(16,56,73,.2); opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(8px); transition: opacity .18s ease, visibility .18s ease, transform .18s ease; }
@@ -1533,6 +1533,7 @@ body ::-moz-selection { color: #17323c !important; background-color: #96c32c !im
   .site-header .header-inner > .main-navigation.is-open { opacity: 1; visibility: visible; transform: none; }
   .nav-list { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
   .nav-link, .nav-group summary { min-height: 52px; display: flex; width: 100%; justify-content: space-between; align-items: center; padding-block: 15px; font-size: 16px; }
+  .nav-link:hover:not([aria-current="page"]), .nav-group summary:hover { border-bottom-color: transparent; }
   .nav-group summary { padding-inline: 0; }
   .nav-list > .nav-services-item { display: grid; grid-template-columns: minmax(0, 1fr) 44px; align-items: center; }
   .nav-services-item::after { display: none; }
@@ -2073,6 +2074,7 @@ body ::-moz-selection { color: #17323c !important; background-color: #96c32c !im
   .page-hero.theme-about h1 { font-size: clamp(38px, 5vw, 52px); }
   .contact-layout { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(20px, 3vw, 32px); }
   .contact-form { padding: clamp(20px, 3vw, 30px); }
+  .contact-founders .founder-grid-compact { grid-template-columns: 1fr; }
 }
 
 /* Phones with enough width can keep compact cards side by side. */
@@ -2085,9 +2087,13 @@ body ::-moz-selection { color: #17323c !important; background-color: #96c32c !im
 @media (max-width: 820px) {
   .footer-top { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
   .footer-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .floating-whatsapp { width: 50px; height: 50px; min-height: 50px; justify-content: center; gap: 0; padding: 0; }
+  .floating-whatsapp { width: 44px; height: 44px; min-height: 44px; justify-content: center; gap: 0; padding: 0; }
   .floating-whatsapp span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
-  .floating-whatsapp svg { width: 26px; height: 26px; }
+  .floating-whatsapp svg { width: 22px; height: 22px; }
+}
+
+@media (min-width: 390px) and (max-width: 1024px) {
+  .home-hero h1 .hero-top-commerce { display: inline-block; white-space: nowrap; }
 }
 
 @media (min-width: 681px) and (max-width: 820px) {
