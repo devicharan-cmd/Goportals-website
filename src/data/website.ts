@@ -4,6 +4,8 @@ export const siteContact = {
   phoneHref: 'tel:+918505027350',
   emailHref: 'https://mail.google.com/mail/?view=cm&fs=1&to=support%40goportals.co&su=Marketplace%20growth%20enquiry',
   whatsapp: 'https://wa.me/918505027350?text=Hi%20GoPortals%2C%20I%27d%20like%20to%20discuss%20marketplace%20growth.',
+  address: 'U-58, Bhimrad-Althan Rd, beside Manbhawan Sweets, Apcha Nagar, Surat, Gujarat 395017',
+  mapsHref: 'https://www.google.com/maps/place/GoPortal+Solutions/@21.1437141,72.8048402,17z/data=!3m1!4b1!4m6!3m5!1s0x3be053fafdee7ee5:0xd7ef18d69e115f56!8m2!3d21.1437141!4d72.8048402!16s%2Fg%2F11vjjct0h5',
   city: 'Surat, Gujarat, India',
 } as const;
 
@@ -160,11 +162,11 @@ export const marketplaces = [
 ] as const;
 
 export const categories = [
-  { name: 'Home, Kitchen & Living', brands: ['Pepperfry', 'Wakeup', 'Restofit', 'OPAA Homes', 'LuvBath', 'Dolfit', 'PE Birds', 'Briqre'] },
-  { name: 'Fashion', brands: ['French Crown', 'Filori Studio', 'Rekha Maniyar', 'The Tinted Story', 'Wanderlooms', 'Kottonmantra', 'Marca Disati', 'Jalbala', 'Aesthetic Nation'] },
+  { name: 'Home, Kitchen & Living', brands: ['Pepperfry', 'Wakeup', 'Restofit', 'OPAA Homes', 'LuvBath', 'Dolfit', 'PE Birds', 'Briqre', 'Eatons'] },
+  { name: 'Fashion', brands: ['French Crown', 'Filori Studio', 'Rekha Maniyar', 'The Tinted Story', 'Wanderlooms', 'Kottonmantra', 'Marca Disati', 'Aesthetic Nation'] },
   { name: 'Beauty & Personal Care', brands: ['Frizty', 'Vensia', 'Skin Element', 'Bayla Skin'] },
-  { name: 'Food & Beverage', brands: ['Karaki Origins', 'Jivraj Tea', 'Naturup', 'Troovy', 'Hydra Kombucha', 'Kosintta', 'Tencha', 'Vediko Origins', 'Aqua Libra'] },
-  { name: 'Electronics & Accessories', brands: ['Jkobi', 'Walta', 'Intl. Gift House', 'Eatons'] },
+  { name: 'Food & Beverage', brands: ['Karaki Origins', 'Jivraj Tea', 'Naturup', 'Troovy', 'Hydra Kombucha', 'Kosintta', 'Tencha', 'Vediko Origins', 'Aqua Libra', 'Jalbala'] },
+  { name: 'Electronics & Accessories', brands: ['Jkobi', 'Walta', 'Intl. Gift House'] },
   { name: 'Health & Medical Care', brands: ['Malu Healthcare', 'Authentic Biotics'] },
   { name: 'Pet & Animal Nutrition', brands: ['Georgic'] },
 ] as const;
