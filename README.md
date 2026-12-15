@@ -59,11 +59,4 @@ Every menu, card, and footer link scrolls to a section on this page. Service lin
 
 `npm run assets:refresh` retrieves missing media and verifies cached files. To re-download a specific asset, remove its local file first. Sources are recorded in `scripts/goportals-asset-sources.json` and the generated manifest `docs/research/goportals/assets.json`, with hashes and MIME verification.
 
-## Docker
-
-```sh
-docker compose up app --build  # Production: http://localhost:3000
-docker compose up dev --build  # Development: http://localhost:3001
-```
-
 The original template is [JCodesMore/ai-website-cloner-template](https://github.com/JCodesMore/ai-website-cloner-template). Its MIT license remains in `LICENSE`.
