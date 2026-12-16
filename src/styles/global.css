@@ -610,6 +610,23 @@ p { color: var(--muted); }
 }
 .menu-is-open .page-scroll { overflow: hidden; }
 .page-scroll:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+
+/* Let mobile browsers own vertical scrolling and their pull-to-refresh gesture. */
+@media (max-width: 1100px) {
+  html, body { height: auto; }
+  body { overflow: visible; padding-top: var(--header-height); }
+  .page-scroll {
+    position: relative;
+    inset: auto;
+    overflow: clip;
+    contain: none;
+    overscroll-behavior: auto;
+  }
+  html:has(body.menu-is-open),
+  html:has(.contact-enquiry-dialog[open]) { overflow: hidden; }
+  .menu-is-open .page-scroll,
+  html:has(.contact-enquiry-dialog[open]) .page-scroll { overflow: clip; }
+}
 .header-inner { display: flex; align-items: center; width: 100%; min-height: var(--header-height); padding: 14px var(--gutter); gap: 24px; }
 .brand { display: flex; align-items: center; align-self: center; flex: 0 0 185px; }
 .site-header .brand { -webkit-tap-highlight-color: rgba(150, 195, 44, .14); border-radius: 6px; }

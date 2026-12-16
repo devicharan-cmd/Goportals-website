@@ -122,7 +122,7 @@ export function initInteractions(doc: Document, win: Pick<Window, 'matchMedia' |
     let scrollStart = 0;
     const syncContactForm = () => {
       if (contactMobile.matches) {
-        scrollStart = pageScroll.scrollTop;
+        scrollStart = win.scrollY;
       } else {
         if (contactDialog.open) contactDialog.close();
         if (contactContent.parentElement !== contactSlot) contactSlot.append(contactContent);
@@ -145,8 +145,8 @@ export function initInteractions(doc: Document, win: Pick<Window, 'matchMedia' |
       const click = event as MouseEvent;
       if (click.clientX < rect.left || click.clientX > rect.right || click.clientY < rect.top || click.clientY > rect.bottom) contactDialog.close();
     });
-    listen(pageScroll, 'scroll', () => {
-      if (!autoOpened && contactMobile.matches && pageScroll.scrollTop - scrollStart >= scrollThreshold) openContact();
+    listen(win as Window, 'scroll', () => {
+      if (!autoOpened && contactMobile.matches && win.scrollY - scrollStart >= scrollThreshold) openContact();
     });
     listen(contactMobile, 'change', syncContactForm);
     cleanups.push(() => {
@@ -160,7 +160,7 @@ export function initInteractions(doc: Document, win: Pick<Window, 'matchMedia' |
       const scrollTop = Math.max(pageScroll?.scrollTop ?? 0, win.scrollY);
       const visible = scrollTop > 320;
       if (visible) {
-        const scrollRange = pageScroll
+        const scrollRange = pageScroll && !mobile.matches
           ? pageScroll.scrollHeight - pageScroll.clientHeight
           : doc.documentElement.scrollHeight - win.innerHeight;
         const progress = scrollRange > 0 ? (scrollTop / scrollRange) * 100 : 0;
@@ -235,7 +235,7 @@ export function initInteractions(doc: Document, win: Pick<Window, 'matchMedia' |
           initialize();
           visibility.disconnect();
         }
-      }, { root: pageScroll, rootMargin: '200px' });
+      }, { root: null, rootMargin: '200px' });
       visibility.observe(carousel);
       cleanups.push(() => visibility.disconnect());
     } else initialize();
