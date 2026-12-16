@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/sites/goportals/PageHero.astro';
 import WhereWeSell from '../../components/sites/goportals/WhereWeSell.astro';
-import { serviceOffers, serviceNavigationLabels } from '../../data/website';
+import { serviceOffers } from '../../data/website';
 import { marketplaceServices } from '../../data/marketplaceServices';
 
 const serviceShowcaseCopy: Record<string, { badge: string; note: string; title: string; description: string; outcomeLabel: string; outcome: string }> = {
@@ -93,7 +93,7 @@ const marketplaceCardLogos: Record<string, { name: string; file: string }[]> = {
                 <p class="services-showcase-description">{copy.description}</p>
                 <div class="services-showcase-outcome"><strong>{copy.outcomeLabel}</strong> {copy.outcome}</div>
               </div>
-              <a class:list={['services-showcase-cta', featured && 'is-filled']} href={service.href}>Explore {serviceNavigationLabels[service.number]} <span aria-hidden="true">→</span></a>
+              <a class:list={['services-showcase-cta', featured && 'is-filled']} href={service.href}>Explore Service Page <span aria-hidden="true">→</span></a>
             </article>
           );
         })}
