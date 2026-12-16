@@ -2778,3 +2778,28 @@ body ::-moz-selection { color: #17323c !important; background-color: #96c32c !im
   .services-showcase-outcome { padding: 8px; border-radius: 9px; font-size: 10px; line-height: 1.35; }
   .services-showcase-cta { min-height: 34px; margin-top: 10px; padding: 6px 4px; border-radius: 9px; font-size: 10px; line-height: 1.2; white-space: nowrap; }
 }
+
+/* Keep the Services introduction aligned with the breadcrumb and body copy. */
+.page-hero.theme-services .page-hero-copy > .hero-eyebrow-pill {
+  margin-left: 0;
+}
+
+.page-hero.theme-services .page-hero-copy h1 {
+  max-width: 100%;
+  margin-top: 20px;
+  font-size: clamp(30px, 3.3vw, 44px);
+  line-height: 1.12;
+  letter-spacing: -1px;
+  overflow-wrap: break-word;
+}
+
+.page-hero.theme-services .page-hero-description { margin-top: 16px; }
+.page-hero.theme-services .hero-actions { margin-top: 24px; }
+
+@media (max-width: 650px) {
+  .page-hero.theme-services .page-hero-copy h1 {
+    margin-top: 14px;
+    font-size: clamp(28px, 7.5vw, 38px);
+    letter-spacing: -.7px;
+  }
+}
