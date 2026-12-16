@@ -23,7 +23,7 @@ const { title, description, canonicalPath = Astro.url.pathname, ogImage = '/site
 const site = 'https://goportals.co';
 const canonical = new URL(canonicalPath, site).toString();
 const cleanTitle = title.replace(/\s*\|\s*GoPortals\s*$/i, '').trim();
-const fullTitle = `${cleanTitle} | GoPortals`;
+const fullTitle = canonicalPath === '/' ? `GoPortals | ${cleanTitle}` : `${cleanTitle} | GoPortals`;
 const pageService = [
   ...serviceOffers,
   ...marketplaceServices.map((service) => ({ ...service, href: `/services/${service.slug}/` })),
@@ -43,7 +43,7 @@ const structuredData = {
       description: 'E-commerce and quick-commerce growth partner helping brands launch, run and scale across marketplaces.',
       email: siteContact.email,
       telephone: '+91-85050-27350',
-      address: { '@type': 'PostalAddress', streetAddress: 'U-58, Bhimrad-Althan Rd, beside Manbhawan Sweets, Apcha Nagar', addressLocality: 'Surat', addressRegion: 'Gujarat', postalCode: '395017', addressCountry: 'IN' },
+      address: { '@type': 'PostalAddress', addressLocality: 'Surat', addressRegion: 'Gujarat', addressCountry: 'IN' },
       areaServed: ['India', 'United States', 'United Kingdom', 'United Arab Emirates'],
       sameAs: socialLinks.map((item) => item.href),
       contactPoint: { '@type': 'ContactPoint', contactType: 'sales', telephone: '+91-85050-27350', email: siteContact.email },

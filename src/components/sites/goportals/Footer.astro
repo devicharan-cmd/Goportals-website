@@ -1,5 +1,5 @@
 ---
-import { serviceOffers, siteContact, socialLinks } from '../../../data/website';
+import { serviceOffers, serviceNavigationLabels, siteContact, socialLinks } from '../../../data/website';
 
 const careersHref = new URL(siteContact.emailHref);
 careersHref.searchParams.set('su', 'Careers at GoPortals');
@@ -32,13 +32,13 @@ const isHome = Astro.url.pathname === '/';
       </nav>
     </div>
     <div class="footer-links">
-      <div><h2>Explore</h2>
+      <nav aria-label="Explore GoPortals"><h2>Explore</h2>
         {explorePages.map((page) => <a class="footer-explore-link" href={page.href}>
           {page.label}{isHome && <small>{page.description}</small>}
         </a>)}
         <a href={careersHref.toString()}>Careers</a>
-      </div>
-      <div><h2>Services</h2>{serviceOffers.map((service) => <a href={service.href}>{service.body}</a>)}</div>
+      </nav>
+      <nav aria-label="Marketplace services"><h2>Services</h2>{serviceOffers.map((service) => <a href={service.href}>{serviceNavigationLabels[service.number]}</a>)}</nav>
       <div><h2>Get in touch</h2><a class="footer-contact-item" href={siteContact.emailHref} target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m4 7 8 6 8-6" /></svg>{siteContact.email}</a><a class="footer-contact-item" href={siteContact.phoneHref}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5 9 3l2 5-2.2 1.8a15.8 15.8 0 0 0 5.4 5.4L16 13l5 2-.5 2.4a3 3 0 0 1-3.4 2.4C10.8 19 5 13.2 4.2 6.9A3 3 0 0 1 6.6 3.5Z" /></svg>{siteContact.phone}</a><span class="footer-contact-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z" /><circle cx="12" cy="9" r="2.2" /></svg>{siteContact.city}</span>
         <nav class="footer-socials" aria-label="Follow GoPortals">
           {socialLinks.map((social) => <a class:list={['footer-social-icon', `social-${social.name.toLowerCase()}`]} href={social.href} target="_blank" rel="noopener noreferrer" aria-label={`GoPortals on ${social.name}`} title={social.name}>

@@ -4,7 +4,6 @@ export const siteContact = {
   phoneHref: 'tel:+918505027350',
   emailHref: 'https://mail.google.com/mail/?view=cm&fs=1&to=support%40goportals.co&su=Marketplace%20growth%20enquiry',
   whatsapp: 'https://wa.me/918505027350?text=Hi%20GoPortals%2C%20I%27d%20like%20to%20discuss%20marketplace%20growth.',
-  address: 'U-58, Bhimrad-Althan Rd, beside Manbhawan Sweets, Apcha Nagar, Surat, Gujarat 395017',
   mapsHref: 'https://www.google.com/maps/place/GoPortal+Solutions/@21.1437141,72.8048402,17z/data=!3m1!4b1!4m6!3m5!1s0x3be053fafdee7ee5:0xd7ef18d69e115f56!8m2!3d21.1437141!4d72.8048402!16s%2Fg%2F11vjjct0h5',
   city: 'Surat, Gujarat, India',
 } as const;
@@ -28,6 +27,16 @@ export const primaryNavigation = [
   { label: 'Insights', href: '/insights/' },
   { label: 'Contact us', href: '/contact/' },
 ] as const;
+
+export const serviceNavigationLabels: Record<string, string> = {
+  '01': 'Marketplace seller onboarding',
+  '02': 'Listing and catalogue management',
+  '03': 'Marketplace account management',
+  '04': 'Marketplace advertising and scaling',
+  '05': 'On-demand marketplace support',
+  '06': 'E-commerce consultation',
+  '07': 'Marketplace seller training',
+};
 
 export const services = [
   {

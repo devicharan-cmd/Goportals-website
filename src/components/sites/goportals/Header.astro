@@ -1,5 +1,5 @@
 ---
-import { primaryNavigation, serviceOffers } from '../../../data/website';
+import { primaryNavigation, serviceOffers, serviceNavigationLabels } from '../../../data/website';
 import Button from './Button.astro';
 
 const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
@@ -33,7 +33,7 @@ const serviceMenuDescriptions: Record<string, string> = {
               <div class="nav-service-list">
                 {serviceOffers.map((service) => (
                   <a href={service.href}>
-                    <span class="nav-service-copy"><strong>{service.number}. {service.body}</strong><small>{serviceMenuDescriptions[service.number]}</small></span>
+                    <span class="nav-service-copy"><strong>{serviceNavigationLabels[service.number]}</strong><small>{serviceMenuDescriptions[service.number]}</small></span>
                     <span class="nav-service-stage" data-stage={service.stage.toLowerCase()}>{service.stage.charAt(0)}{service.stage.slice(1).toLowerCase()}</span>
                   </a>
                 ))}

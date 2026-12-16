@@ -1416,7 +1416,7 @@ html:has(.contact-enquiry-dialog[open]) .page-scroll { overflow: hidden; }
 .footer-lead p { margin-top: 16px; color: #fff; font-family: Outfit, Arial, sans-serif; font-size: 22px; line-height: 1.2; }
 .footer-lead span { font-size: 12px; }
 .footer-links { display: grid; grid-template-columns: .8fr 1.2fr 1fr; gap: 24px; }
-.footer-links > div { display: flex; flex-direction: column; align-items: start; gap: 9px; }
+.footer-links > div, .footer-links > nav { display: flex; flex-direction: column; align-items: start; gap: 9px; }
 .footer-links h2 { margin-bottom: 6px; color: var(--green); font-family: Outfit, Arial, sans-serif; font-size: 14px; font-weight: 500; }
 .footer-links a, .footer-links span { color: rgba(255,255,255,.88); }
 .footer-contact-item { display: inline-flex; align-items: center; gap: 8px; }
