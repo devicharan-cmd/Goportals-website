@@ -1423,6 +1423,7 @@ html:has(.contact-enquiry-dialog[open]) .page-scroll { overflow: hidden; }
 .footer-contact-item svg { width: 16px; height: 16px; flex: 0 0 16px; fill: none; stroke: var(--green); stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
 .site-footer .footer-bottom > p { color: rgba(255,255,255,.78); }
 .footer-links a:hover { color: var(--green); }
+.footer-explore-link small { display: block; margin-top: 2px; color: rgba(255,255,255,.72); font-size: 13px; line-height: 1.4; }
 .footer-links .footer-contact-item:hover { color: #fff; }
 .footer-bottom { display: flex; justify-content: space-between; align-items: center; gap: 25px; padding-top: 17px; border-top: 1px solid var(--line); }
 .footer-bottom p, .footer-bottom a { color: var(--muted); }
