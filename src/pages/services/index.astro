@@ -57,6 +57,15 @@ const serviceShowcaseCopy: Record<string, { badge: string; note: string; title: 
 };
 
 const trainingService = serviceOffers.find((service) => service.number === '07');
+const marketplaceCardLogos: Record<string, { name: string; file: string }[]> = {
+  'amazon-account-management': [{ name: 'Amazon', file: 'marketplace-amazon-135w.webp' }],
+  'flipkart-account-management': [{ name: 'Flipkart', file: 'marketplace-flipkart-135w.webp' }],
+  'quick-commerce-management': [
+    { name: 'Blinkit', file: 'marketplace-blinkit-135w.webp' },
+    { name: 'Zepto', file: 'marketplace-zepto-135w.webp' },
+    { name: 'Swiggy Instamart', file: 'marketplace-instamart-135w.webp' },
+  ],
+};
 ---
 <BaseLayout title="E-commerce Marketplace Services" description="Explore GoPortals marketplace services for onboarding, product listing optimization, account management, advertising, consultation and training." canonicalPath="/services/">
   <PageHero eyebrow="OUR SERVICES" title="Marketplace expertise for every stage of growth." breadcrumb="Services" description="From marketplace listings and account operations to advertising, SEO and brand guidance, choose the support your business needs." theme="services" showAudiences={true} />
@@ -105,13 +114,19 @@ const trainingService = serviceOffers.find((service) => service.number === '07')
       )}
     </div>
   </section>
-  <section class="content-section section-white">
+  <WhereWeSell />
+  <section class="content-section section-white marketplace-cards-section" aria-labelledby="marketplace-cards-title">
     <div class="page-container section-stack">
-      <div><p class="eyebrow">MARKETPLACE SUPPORT</p><h2>Explore services by marketplace</h2></div>
-      <nav class="marketplace-service-links" aria-label="Marketplace services">
-        {marketplaceServices.map((service) => <a href={`/services/${service.slug}/`}>{service.body}</a>)}
+      <div><p class="eyebrow">MARKETPLACE SUPPORT</p><h2 id="marketplace-cards-title">Explore services by marketplace</h2></div>
+      <nav class="marketplace-cards" aria-label="Marketplace services">
+        {marketplaceServices.map((service) => <a class="marketplace-card" href={`/services/${service.slug}/`}>
+          <span class="marketplace-card-logos">
+            {marketplaceCardLogos[service.slug].map((logo) => <img src={`/sites/goportals/${logo.file}`} alt={logo.name} width="135" height="64" loading="lazy" decoding="async" />)}
+          </span>
+          <span class="marketplace-card-title">{service.body}</span>
+          <span class="marketplace-card-action">Explore service <span aria-hidden="true">→</span></span>
+        </a>)}
       </nav>
     </div>
   </section>
-  <WhereWeSell />
 </BaseLayout>
