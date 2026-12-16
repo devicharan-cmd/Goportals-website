@@ -6,6 +6,8 @@ import FloatingWhatsApp from '../components/sites/goportals/FloatingWhatsApp.ast
 import FloatingBackToTop from '../components/sites/goportals/FloatingBackToTop.astro';
 import SpeedInsights from '@vercel/speed-insights/astro';
 import { serviceOffers, siteContact, socialLinks } from '../data/website';
+import { homeHeroImageSrc, homeHeroImageSrcset, homeHeroImageSizes } from '../data/homeHeroImage';
+import { journalHeroImageSrc, journalHeroImageSrcset, journalHeroImageSizes } from '../data/journalHeroImage';
 
 interface Props {
   title: string;
@@ -62,9 +64,18 @@ const structuredData = {
       rel="preload"
       as="image"
       type="image/webp"
-      href="/sites/goportals/hero-marketplace-scene-480w.webp"
-      imagesrcset="/sites/goportals/hero-marketplace-scene-480w.webp 480w, /sites/goportals/hero-marketplace-scene-720w.webp 720w, /sites/goportals/hero-marketplace-scene-1451w.webp 1451w"
-      imagesizes="(max-width: 760px) calc(100vw - 48px), (max-width: 1400px) 32vw, 40vw"
+      href={homeHeroImageSrc}
+      imagesrcset={homeHeroImageSrcset}
+      imagesizes={homeHeroImageSizes}
+      fetchpriority="high"
+    />}
+    {canonicalPath === '/insights/' && <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href={journalHeroImageSrc}
+      imagesrcset={journalHeroImageSrcset}
+      imagesizes={journalHeroImageSizes}
       fetchpriority="high"
     />}
     <meta name="description" content={description} />
@@ -89,9 +100,9 @@ const structuredData = {
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/sites/goportals/favicon.png?v=2" type="image/png" sizes="128x128" />
     <link rel="apple-touch-icon" href="/sites/goportals/favicon.png" />
-    <link rel="preload" href="/sites/goportals/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+    {canonicalPath !== '/' && canonicalPath !== '/services/' && canonicalPath !== '/case-studies/' && <link rel="preload" href="/sites/goportals/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin />}
     <link rel="preload" href="/sites/goportals/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/sites/goportals/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    {canonicalPath !== '/services/' && <link rel="preload" href="/sites/goportals/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />}
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
     <title>{fullTitle}</title>
   </head>

@@ -34,6 +34,18 @@ const logoForBrand = (name: string) => {
     return candidate === target || candidate.includes(target) || target.includes(candidate);
   });
 };
+
+const logoSources = (file: string) => {
+  const base = '/sites/goportals/';
+  if (file === 'client-rekhae-maniyar-transparent.png') {
+    const stem = `${base}client-rekhae-maniyar-wordmark`;
+    return { src: `${stem}-144w.webp`, srcset: `${stem}-144w.webp 144w, ${stem}-288w.webp 288w, ${stem}-432w.webp 432w` };
+  }
+  if (!file.endsWith('.webp')) return { src: `${base}${file}`, srcset: undefined };
+  const stem = `${base}${file.slice(0, -5)}`;
+  const large = file === 'client-wakeup.webp' ? `${base}${file} 300w` : `${stem}-288w.webp 288w`;
+  return { src: `${stem}-144w.webp`, srcset: `${stem}-144w.webp 144w, ${large}` };
+};
 ---
 
 <BaseLayout title="Marketplace growth case studies" description="See three GoPortals marketplace case studies: Rekha Maniyar, Troovy and Wakeup India, with revenue growth, timelines, challenges and work performed." canonicalPath="/case-studies/">
@@ -63,7 +75,7 @@ const logoForBrand = (name: string) => {
             return (
               <article class={`case-proof-card case-proof-${study.theme}`} data-case-card data-category={study.category} data-case-name={study.name} data-case-before={study.revenueBefore} data-case-after={study.revenueAfter} data-case-growth={study.growth} data-case-duration={study.duration}>
                 <div class="case-proof-card-top">
-                  <div class="case-proof-logo" style="width: 128px; height: 42px; flex: 0 0 128px; min-width: 0;"><img src={`/sites/goportals/${study.file}`} alt={`${study.name} logo`} width="144" height="72" style="display: block; width: 100%; height: 100%; object-fit: contain;" loading={index === 0 ? 'eager' : 'lazy'} decoding="async" /></div>
+                  <div class="case-proof-logo" style="width: 128px; height: 42px; flex: 0 0 128px; min-width: 0;"><img {...logoSources(study.file)} sizes="128px" alt={`${study.name} logo`} width="144" height="72" style="display: block; width: 100%; height: 100%; object-fit: contain;" loading="lazy" decoding="async" /></div>
                   <span class="case-proof-growth">{study.growth}</span>
                 </div>
                 <p class="case-proof-kicker">CASE STUDY 0{index + 1} <span aria-hidden="true">·</span> {study.category}</p>
@@ -125,7 +137,7 @@ const logoForBrand = (name: string) => {
           <ul class="case-international-grid">
             {internationalBrands.map((brand) => (
               <li class="case-international-brand">
-                {brand.file && <img src={`/sites/goportals/${brand.file}`} alt="" loading="lazy" decoding="async" />}
+                {brand.file && <img {...logoSources(brand.file)} sizes="76px" alt="" loading="lazy" decoding="async" />}
                 <strong>{brand.name}</strong>
               </li>
             ))}
@@ -148,7 +160,7 @@ const logoForBrand = (name: string) => {
             {categories.flatMap((category) => category.brands.map((name) => {
               const brand = logoForBrand(name);
               return <article class="case-roster-brand" data-roster-card data-category={category.name}>
-                {brand?.file && <img src={`/sites/goportals/${brand.file}`} alt={`${brand.name} logo`} loading="lazy" decoding="async" />}
+                {brand?.file && <img {...logoSources(brand.file)} sizes="144px" alt={`${brand.name} logo`} loading="lazy" decoding="async" />}
                 <span>{category.name}</span><strong>{name}</strong>
               </article>;
             }))}

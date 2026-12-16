@@ -82,7 +82,7 @@ const marketplaceLogoSrcset = (file: (typeof marketplaces)[number]['logo']) => {
             >
               <picture>
                 <source type="image/webp" srcset={marketplaceLogoSrcset(marketplace.logo)} sizes="135px" />
-                <img src={`/sites/goportals/${marketplace.logo}`} alt={marketplace.name} width={marketplaceLogoDimensions[marketplace.logo].width} height={marketplaceLogoDimensions[marketplace.logo].height} loading={index === 0 ? 'eager' : 'lazy'} />
+                <img src={`/sites/goportals/${marketplace.logo}`} alt={marketplace.name} width={marketplaceLogoDimensions[marketplace.logo].width} height={marketplaceLogoDimensions[marketplace.logo].height} loading="lazy" decoding="async" />
               </picture>
               <span>{marketplace.markets}</span>
               <b aria-hidden="true">→</b>

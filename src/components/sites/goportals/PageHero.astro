@@ -1,5 +1,6 @@
 ---
 import Breadcrumbs from './Breadcrumbs.astro';
+import { journalHeroImageSrcset, journalHeroImageSizes } from '../../../data/journalHeroImage';
 
 interface Props {
   eyebrow: string;
@@ -68,7 +69,7 @@ const servicesAudiences = [
     </div>
     {image && <figure class="page-hero-visual">
       <picture>
-        {image === 'mosaic-packing.jpg' && <source type="image/webp" srcset="/sites/goportals/mosaic-packing-480w.webp 480w, /sites/goportals/mosaic-packing-720w.webp 720w, /sites/goportals/mosaic-packing-901w.webp 901w" sizes="(max-width: 760px) calc(100vw - 48px), (max-width: 1200px) 42vw, 600px" />}
+        {image === 'mosaic-packing.jpg' && <source type="image/webp" srcset={journalHeroImageSrcset} sizes={journalHeroImageSizes} />}
         <img src={`/sites/goportals/${image}`} alt={imageAlt} width="1200" height="900" fetchpriority="high" />
       </picture>
       {visualLabel && <figcaption>{visualLabel}</figcaption>}
