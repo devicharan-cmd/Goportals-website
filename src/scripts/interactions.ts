@@ -120,13 +120,13 @@ export function initInteractions(doc: Document, win: Pick<Window, 'matchMedia' |
     const isHomeEnquiry = Boolean(contactSlot.closest('[data-home-enquiry]'));
     const scrollThreshold = isHomeEnquiry ? 300 : 60;
     let autoOpened = false;
-    let scrollStart = pageScroll.scrollTop;
+    let scrollStart = 0;
     const syncContactForm = () => {
       if (contactMobile.matches) {
         scrollStart = pageScroll.scrollTop;
       } else {
         if (contactDialog.open) contactDialog.close();
-        contactSlot.append(contactContent);
+        if (contactContent.parentElement !== contactSlot) contactSlot.append(contactContent);
       }
     };
     const openContact = () => {
@@ -150,7 +150,6 @@ export function initInteractions(doc: Document, win: Pick<Window, 'matchMedia' |
       if (!autoOpened && contactMobile.matches && pageScroll.scrollTop - scrollStart >= scrollThreshold) openContact();
     });
     listen(contactMobile, 'change', syncContactForm);
-    syncContactForm();
     cleanups.push(() => {
       if (contactDialog.open) contactDialog.close();
       contactSlot.append(contactContent);
@@ -160,13 +159,14 @@ export function initInteractions(doc: Document, win: Pick<Window, 'matchMedia' |
     let previousVisible = false;
     const updateBackToTop = () => {
       const scrollTop = Math.max(pageScroll?.scrollTop ?? 0, win.scrollY);
-      const scrollRange = Math.max(
-        (pageScroll?.scrollHeight ?? 0) - (pageScroll?.clientHeight ?? 0),
-        doc.documentElement.scrollHeight - win.innerHeight,
-      );
-      const progress = scrollRange > 0 ? (scrollTop / scrollRange) * 100 : 0;
-      backToTop.style.setProperty('--scroll-progress', `${Math.min(100, Math.max(0, progress))}%`);
       const visible = scrollTop > 320;
+      if (visible) {
+        const scrollRange = pageScroll
+          ? pageScroll.scrollHeight - pageScroll.clientHeight
+          : doc.documentElement.scrollHeight - win.innerHeight;
+        const progress = scrollRange > 0 ? (scrollTop / scrollRange) * 100 : 0;
+        backToTop.style.setProperty('--scroll-progress', `${Math.min(100, Math.max(0, progress))}%`);
+      }
       if (visible === previousVisible) return;
       previousVisible = visible;
       backToTop.classList.toggle('is-visible', visible);
@@ -176,7 +176,10 @@ export function initInteractions(doc: Document, win: Pick<Window, 'matchMedia' |
     if (pageScroll) listen(pageScroll, 'scroll', updateBackToTop);
     listen(win as Window, 'scroll', updateBackToTop);
     listen(win as Window, 'resize', updateBackToTop);
-    updateBackToTop();
+    // Scroll and resize events update the control without forcing startup layout.
+    listen(win as Window, 'pageshow', (event) => {
+      if ((event as PageTransitionEvent).persisted) updateBackToTop();
+    });
   }
 
   doc.querySelectorAll<HTMLElement>('[data-case-carousel]').forEach((carousel) => {
@@ -211,18 +214,36 @@ export function initInteractions(doc: Document, win: Pick<Window, 'matchMedia' |
         update();
       });
     };
-    refreshSlideOffsets();
-    if (typeof ResizeObserver !== 'undefined') {
-      const resizeObserver = new ResizeObserver(refreshSlideOffsets);
-      resizeObserver.observe(track);
-      slides.forEach((slide) => resizeObserver.observe(slide));
-      cleanups.push(() => resizeObserver.disconnect());
-    } else {
-      win.addEventListener('resize', refreshSlideOffsets);
-      cleanups.push(() => win.removeEventListener('resize', refreshSlideOffsets));
-    }
+    let initialized = false;
+    const initialize = () => {
+      if (initialized) return;
+      initialized = true;
+      refreshSlideOffsets();
+      if (typeof ResizeObserver !== 'undefined') {
+        const resizeObserver = new ResizeObserver(refreshSlideOffsets);
+        resizeObserver.observe(track);
+        slides.forEach((slide) => resizeObserver.observe(slide));
+        cleanups.push(() => resizeObserver.disconnect());
+      } else {
+        win.addEventListener('resize', refreshSlideOffsets);
+        cleanups.push(() => win.removeEventListener('resize', refreshSlideOffsets));
+      }
+    };
+    // Measuring an off-screen carousel forces layout of the page during startup.
+    if (typeof IntersectionObserver !== 'undefined') {
+      const visibility = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          initialize();
+          visibility.disconnect();
+        }
+      }, { root: pageScroll, rootMargin: '200px' });
+      visibility.observe(carousel);
+      cleanups.push(() => visibility.disconnect());
+    } else initialize();
+    listen(carousel, 'focusin', initialize);
     const move = (direction: number) => {
-      if (slideOffsets.length !== slides.length) refreshSlideOffsets();
+      initialize();
+      if (slideOffsets.length !== slides.length) slideOffsets = slides.map((slide) => slide.offsetLeft);
       const index = (activeIndex() + direction + slides.length) % slides.length;
       track.scrollTo({ left: slideOffsets[index] ?? 0, behavior: win.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
       update();

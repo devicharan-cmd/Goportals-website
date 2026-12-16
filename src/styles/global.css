@@ -12,7 +12,7 @@
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
-  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20B8,U+20BA-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
 }
 @font-face {
   font-family: Inter;
@@ -45,6 +45,25 @@
   font-weight: 400 800;
   font-display: swap;
   unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* Keep the rupee symbol in the original typefaces without loading the full
+   extended Latin fonts for this single character. */
+@font-face {
+  font-family: Inter;
+  src: url('/sites/goportals/fonts/inter-latin-ext-wght-normal-rupee.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+20B9;
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('/sites/goportals/fonts/plus-jakarta-sans-latin-ext-rupee.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  unicode-range: U+20B9;
 }
 
 :root {
@@ -576,15 +595,18 @@ p { color: var(--muted); }
 
 /* Navigation */
 .site-header { position: fixed; inset: 0 0 auto; z-index: 100; width: 100%; background-color: rgb(247 249 242 / 95%); border-bottom: 1px solid #dce3d1; box-shadow: 0 4px 12px rgba(16,56,73,.08); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
-.page-scroll { position: absolute; inset: var(--header-height) 0 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior-y: contain; scrollbar-width: thin; scrollbar-color: var(--green) var(--paper); scroll-behavior: smooth; scroll-padding-block-start: 20px; }
+.page-scroll { position: absolute; inset: var(--header-height) 0 0; overflow-x: hidden; overflow-y: auto; contain: strict; overscroll-behavior-y: contain; scrollbar-width: thin; scrollbar-color: var(--green) var(--paper); scroll-behavior: smooth; scroll-padding-block-start: 20px; }
 
 /* Keep below-the-fold sections out of the initial rendering and paint work. This
    reduces scroll-time layout/paint cost without changing their measured layout. */
-.page-scroll > main > .client-proof,
-.page-scroll > main > .home-process-section,
-.page-scroll > main > .home-industries-section {
+.page-scroll > main > :is(section, article):not(:first-child) {
   content-visibility: auto;
-  contain-intrinsic-size: 800px;
+  contain-intrinsic-block-size: auto 1000px;
+}
+.marketplace-services .service-offer,
+.service-detail-page > section:not(:first-child) {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 1000px;
 }
 .menu-is-open .page-scroll { overflow: hidden; }
 .page-scroll:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
