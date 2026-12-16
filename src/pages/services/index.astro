@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/sites/goportals/PageHero.astro';
 import WhereWeSell from '../../components/sites/goportals/WhereWeSell.astro';
 import { serviceOffers } from '../../data/website';
+import { marketplaceServices } from '../../data/marketplaceServices';
 
 const serviceShowcaseCopy: Record<string, { badge: string; note: string; title: string; description: string; outcomeLabel: string; outcome: string }> = {
   '01': {
@@ -102,6 +103,14 @@ const trainingService = serviceOffers.find((service) => service.number === '07')
           <a href={trainingService.href}>Explore Training Page <span aria-hidden="true">→</span></a>
         </article>
       )}
+    </div>
+  </section>
+  <section class="content-section section-white">
+    <div class="page-container section-stack">
+      <div><p class="eyebrow">MARKETPLACE SUPPORT</p><h2>Explore services by marketplace</h2></div>
+      <nav class="marketplace-service-links" aria-label="Marketplace services">
+        {marketplaceServices.map((service) => <a href={`/services/${service.slug}/`}>{service.body}</a>)}
+      </nav>
     </div>
   </section>
   <WhereWeSell />

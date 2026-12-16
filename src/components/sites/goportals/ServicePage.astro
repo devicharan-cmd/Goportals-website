@@ -3,12 +3,22 @@ import { serviceOffers, siteContact } from '../../../data/website';
 import { servicePageContent } from '../../../data/servicePageContent';
 import ContactForm from './ContactForm.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
+import { marketplaceServices } from '../../../data/marketplaceServices';
 
 interface Props {
   service: typeof serviceOffers[number];
 }
 
 const { service } = Astro.props;
+const serviceHeadings: Record<string, string> = {
+  '01': 'Marketplace Seller Onboarding Services',
+  '02': 'Marketplace Listing Optimization & Catalogue Management',
+  '03': 'E-commerce Marketplace Account Management',
+  '04': 'Marketplace Advertising & PPC Management',
+  '05': 'On-Demand Marketplace Seller Support',
+  '06': 'E-commerce Brand Consultation & Marketplace Audits',
+  '07': 'E-commerce Marketplace Seller Training',
+};
 const detail = servicePageContent[Number(service.number) - 1];
 const currentIndex = Number(service.number) - 1;
 const previousService = serviceOffers[currentIndex - 1];
@@ -62,7 +72,7 @@ if (!detail) {
       <div class="service-detail-hero-grid">
         <div class="service-detail-intro">
           <p class="service-detail-hero-kicker hero-eyebrow-pill">{detail.kicker}</p>
-          <h1 id="service-detail-title">{detail.title}</h1>
+          <h1 id="service-detail-title">{serviceHeadings[service.number]}</h1>
           <p class="service-detail-subtitle">{detail.subtitle}</p>
           <div class="service-detail-honest-take">
             <p>A Friend’s Honest Take</p>
@@ -176,6 +186,15 @@ if (!detail) {
       </div>
     </div>
   </section>
+
+  {service.number === '03' && <section class="content-section section-white">
+    <div class="page-container section-stack">
+      <div><p class="eyebrow">MARKETPLACE SUPPORT</p><h2>Account management by marketplace</h2></div>
+      <div class="marketplace-service-links">
+        {marketplaceServices.map((item) => <a href={`/services/${item.slug}/`}>{item.body}</a>)}
+      </div>
+    </div>
+  </section>}
 
   <section class="service-detail-section service-detail-faq content-section section-white" aria-labelledby="service-faq-title">
     <div class="page-container service-detail-faq-layout">

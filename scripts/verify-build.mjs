@@ -7,6 +7,7 @@ const output = new URL('../dist/', import.meta.url);
 const routes = [
   '/', '/about/', '/services/', '/onboarding/', '/services/listing/', '/services/account-management/',
   '/services/ads-scaling/', '/services/consultation/', '/services/training/', '/case-studies/', '/insights/', '/contact/',
+  '/services/amazon-account-management/', '/services/flipkart-account-management/', '/services/quick-commerce-management/',
 ];
 const redirectRoutes = [
   '/sale/', '/blog/', '/services/custom-on-demand/', '/services/brand-audit/', '/listing/', '/account-management/', '/ads-scaling/',

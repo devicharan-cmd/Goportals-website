@@ -6,6 +6,7 @@ import FloatingWhatsApp from '../components/sites/goportals/FloatingWhatsApp.ast
 import FloatingBackToTop from '../components/sites/goportals/FloatingBackToTop.astro';
 import SpeedInsights from '@vercel/speed-insights/astro';
 import { serviceOffers, siteContact, socialLinks } from '../data/website';
+import { marketplaceServices } from '../data/marketplaceServices';
 import { homeHeroImageSrc, homeHeroImageSrcset, homeHeroImageSizes } from '../data/homeHeroImage';
 import { journalHeroImageSrc, journalHeroImageSrcset, journalHeroImageSizes } from '../data/journalHeroImage';
 
@@ -23,7 +24,10 @@ const site = 'https://goportals.co';
 const canonical = new URL(canonicalPath, site).toString();
 const cleanTitle = title.replace(/\s*\|\s*GoPortals\s*$/i, '').trim();
 const fullTitle = `${cleanTitle} | GoPortals`;
-const pageService = serviceOffers.find((service) => service.href === canonicalPath);
+const pageService = [
+  ...serviceOffers,
+  ...marketplaceServices.map((service) => ({ ...service, href: `/services/${service.slug}/` })),
+].find((service) => service.href === canonicalPath);
 const pageImage = `${site}${ogImage}`;
 const structuredData = {
   '@context': 'https://schema.org',

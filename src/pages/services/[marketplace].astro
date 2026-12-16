@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/sites/goportals/Breadcrumbs.astro';
+import { marketplaceServices } from '../../data/marketplaceServices';
+
+export function getStaticPaths() {
+  return marketplaceServices.map((service) => ({
+    params: { marketplace: service.slug },
+    props: { service },
+  }));
+}
+
+const { service } = Astro.props;
+const path = `/services/${service.slug}/`;
+---
+
+<BaseLayout title={service.title} description={service.description} canonicalPath={path}>
+  <section class="content-section section-paper marketplace-service-hero">
+    <div class="page-container">
+      <Breadcrumbs current={service.body} parent={{ label: 'Services', href: '/services/' }} />
+      <div class="marketplace-service-intro">
+        <p class="eyebrow">MARKETPLACE SERVICES</p>
+        <h1>{service.title}</h1>
+        <p class="marketplace-service-summary">{service.summary}</p>
+        <p>{service.audience}</p>
+        <a class="button button-arrow" href="/contact/">Discuss your account <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+  <section class="content-section section-white">
+    <div class="page-container section-stack">
+      <div><p class="eyebrow">WHAT WE MANAGE</p><h2>Scope of {service.body}</h2></div>
+      <div class="marketplace-service-work">
+        {service.work.map((item) => <article><h3>{item.title}</h3><p>{item.description}</p></article>)}
+      </div>
+    </div>
+  </section>
+  <section class="content-section section-paper">
+    <div class="page-container section-stack">
+      <div><p class="eyebrow">HOW WE WORK</p><h2>From account review to ongoing management</h2></div>
+      <ol class="marketplace-service-steps">
+        {service.workflow.map((step) => <li>{step}</li>)}
+      </ol>
+    </div>
+  </section>
+  <section class="content-section section-white">
+    <div class="page-container section-stack">
+      <div><p class="eyebrow">COMMON QUESTIONS</p><h2>{service.body} FAQs</h2></div>
+      <div class="service-detail-faq-list">
+        {service.questions.map((item) => <details><summary>{item.question}<span aria-hidden="true">+</span></summary><p>{item.answer}</p></details>)}
+      </div>
+      <nav class="marketplace-service-links" aria-label="Related marketplace services">
+        <a href="/services/account-management/">Marketplace account management</a>
+        <a href="/services/listing/">Listing optimization</a>
+        <a href="/services/ads-scaling/">Marketplace advertising</a>
+        {marketplaceServices.filter((item) => item.slug !== service.slug).map((item) => <a href={`/services/${item.slug}/`}>{item.body}</a>)}
+      </nav>
+    </div>
+  </section>
+</BaseLayout>
