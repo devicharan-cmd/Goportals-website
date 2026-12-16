@@ -137,7 +137,7 @@ const logoSources = (file: string) => {
           <ul class="case-international-grid">
             {internationalBrands.map((brand) => (
               <li class="case-international-brand">
-                {brand.file && <img {...logoSources(brand.file)} sizes="76px" alt="" loading="lazy" decoding="async" />}
+                {brand.file && <span class="case-brand-logo case-brand-logo-inline" style={brand.background ? `--brand-logo-bg: ${brand.background}` : undefined}><img {...logoSources(brand.file)} sizes="76px" alt="" loading="lazy" decoding="async" /></span>}
                 <strong>{brand.name}</strong>
               </li>
             ))}
@@ -160,7 +160,7 @@ const logoSources = (file: string) => {
             {categories.flatMap((category) => category.brands.map((name) => {
               const brand = logoForBrand(name);
               return <article class="case-roster-brand" data-roster-card data-category={category.name}>
-                {brand?.file && <img {...logoSources(brand.file)} sizes="144px" alt={`${brand.name} logo`} loading="lazy" decoding="async" />}
+                {brand?.file && <span class="case-brand-logo" style={brand.background ? `--brand-logo-bg: ${brand.background}` : undefined}><img {...logoSources(brand.file)} sizes="144px" alt={`${brand.name} logo`} loading="lazy" decoding="async" /></span>}
                 <span>{category.name}</span><strong>{name}</strong>
               </article>;
             }))}

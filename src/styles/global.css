@@ -1051,6 +1051,9 @@ p { color: var(--muted); }
 .case-roster-brand { min-width: 0; min-height: 108px; display: flex; flex-direction: column; align-items: start; justify-content: center; gap: 5px; padding: 13px 15px; border: 1px solid var(--line); border-radius: 15px; background: var(--paper); }
 .case-roster-brand[hidden] { display: none; }
 .case-roster-brand img { width: 100%; height: 34px; margin-bottom: 2px; object-fit: contain; object-position: left center; }
+.case-brand-logo { display: grid; place-items: center; width: min(100%, 136px); height: 42px; padding: 5px 8px; margin-bottom: 2px; overflow: hidden; border-radius: 8px; background: var(--brand-logo-bg, #fff); }
+.case-roster-brand .case-brand-logo img, .case-international-brand .case-brand-logo img { display: block; width: 100%; height: 100%; min-width: 0; margin: 0; object-fit: contain; object-position: center; }
+.case-brand-logo-inline { width: 76px; height: 42px; flex: 0 0 76px; margin: 0; }
 .case-roster-brand span { color: var(--blue); font-size: 10px; font-weight: 800; text-transform: uppercase; }
 .case-roster-brand strong { color: var(--teal); font-size: 13px; font-weight: 700; }
 .case-study-dialog { width: min(768px, calc(100% - 32px)); max-height: min(85vh, 800px); padding: 0; overflow: hidden; border: 1px solid #d6dfd0; border-radius: 24px; background: #fff; color: #0e2433; box-shadow: 0 12px 30px -20px rgba(14, 36, 51, .22); }
