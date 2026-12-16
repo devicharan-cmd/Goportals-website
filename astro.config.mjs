@@ -1,8 +1,15 @@
 import { defineConfig } from 'astro/config';
+import { pruneHomeStyles } from './scripts/prune-home-styles.mjs';
 
 export default defineConfig({
   site: 'https://goportals.co',
   output: 'static',
+  integrations: [{
+    name: 'homepage-style-pruning',
+    hooks: {
+      'astro:build:done': async ({ dir }) => pruneHomeStyles(dir),
+    },
+  }],
   redirects: {
     '/sale/': '/case-studies/',
     '/listing/': '/services/listing/',

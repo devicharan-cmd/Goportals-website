@@ -102,6 +102,7 @@ const structuredData = {
     <link rel="apple-touch-icon" href="/sites/goportals/favicon.png" />
     {canonicalPath !== '/' && canonicalPath !== '/services/' && canonicalPath !== '/case-studies/' && <link rel="preload" href="/sites/goportals/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin />}
     {['/', '/services/', '/case-studies/'].includes(canonicalPath) && <link rel="preload" href="/sites/goportals/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin media="(min-width: 1101px)" />}
+    {canonicalPath === '/' && <link rel="preload" href="/sites/goportals/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin media="(max-width: 1100px)" />}
     <link rel="preload" href="/sites/goportals/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     {canonicalPath !== '/services/' && <link rel="preload" href="/sites/goportals/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />}
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
