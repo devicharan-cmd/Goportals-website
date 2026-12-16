@@ -1,5 +1,6 @@
 ---
 import { serviceOffers } from '../../../data/website';
+import { marketplaceServices } from '../../../data/marketplaceServices';
 import ServiceOfferCard from './ServiceOfferCard.astro';
 
 const marketplaces = [
@@ -58,6 +59,15 @@ const marketplaceLogoSrcset = (file: (typeof marketplaces)[number]['logo']) => {
   return marketplaceLogoWidths[file].map((width) => `/sites/goportals/${stem}-${width}w.webp ${width}w`).join(', ');
 };
 
+const serviceSlugByMarketplace: Record<string, string> = {
+  amazon: 'amazon-account-management',
+  flipkart: 'flipkart-account-management',
+  blinkit: 'quick-commerce-management',
+  zepto: 'quick-commerce-management',
+  instamart: 'quick-commerce-management',
+  'flipkart-minutes': 'quick-commerce-management',
+};
+
 
 ---
 
@@ -111,7 +121,10 @@ const marketplaceLogoSrcset = (file: (typeof marketplaces)[number]['logo']) => {
             <div class:list={['marketplace-country-list', { 'marketplace-country-list--multiple': marketplace.countries.length > 1 }]} aria-label={`${marketplace.name} markets`}>{marketplace.countries.map((country) => <span>{country}</span>)}</div>
             <p class="marketplace-detail-description">{marketplace.description}</p>
             <ul>{marketplace.points.map((point) => <li>{point}</li>)}</ul>
-            <div class="marketplace-detail-actions"><a class="button button-lime" href="/services/">View full details <span aria-hidden="true">→</span></a><a class="marketplace-audit-link" href="/contact/">Free audit</a></div>
+            <div class="marketplace-detail-actions">{(() => {
+              const service = marketplaceServices.find((item) => item.slug === serviceSlugByMarketplace[marketplace.id]);
+              return <a class="button button-lime" href={service ? `/services/${service.slug}/` : '/services/'}>{service ? service.body : 'Explore marketplace services'} <span aria-hidden="true">→</span></a>;
+            })()}<a class="marketplace-audit-link" href="/contact/">Free audit</a></div>
           </article>
         ))}
       </div>

@@ -1,5 +1,6 @@
 ---
 import { primaryNavigation, serviceOffers, serviceNavigationLabels } from '../../../data/website';
+import { marketplaceServices } from '../../../data/marketplaceServices';
 import Button from './Button.astro';
 
 const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
@@ -31,6 +32,11 @@ const serviceMenuDescriptions: Record<string, string> = {
             <summary aria-label="Browse service pages" aria-controls="navigation-panel-services"><span class="chevron" aria-hidden="true"></span></summary>
             <div class="nav-panel" id="navigation-panel-services">
               <div class="nav-service-list">
+                {marketplaceServices.map((service) => (
+                  <a href={`/services/${service.slug}/`}>
+                    <span class="nav-service-copy"><strong>{service.body}</strong><small>Marketplace services</small></span>
+                  </a>
+                ))}
                 {serviceOffers.map((service) => (
                   <a href={service.href}>
                     <span class="nav-service-copy"><strong>{serviceNavigationLabels[service.number]}</strong><small>{serviceMenuDescriptions[service.number]}</small></span>
