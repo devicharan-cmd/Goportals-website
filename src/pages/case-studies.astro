@@ -137,7 +137,11 @@ const logoForBrand = (name: string) => {
             <div><p class="case-studies-eyebrow">CLIENT ROSTER · COMPANY PROFILE</p><h2 id="case-roster-title">Brands we grow, category by category</h2><p>From the 150+ brands onboarded, managed or advised by GoPortals.</p></div>
             <div class="case-roster-filters" role="group" aria-label="Filter client brands">
               <button type="button" class="is-active" data-roster-filter="all" aria-pressed="true">All</button>
-              {categories.map((category) => <button type="button" data-roster-filter={category.name} aria-pressed="false">{category.name}</button>)}
+              {categories.slice(0, 4).map((category) => <button type="button" data-roster-filter={category.name} aria-pressed="false">{category.name}</button>)}
+              <span class="case-roster-filter-pair">
+                {categories.slice(4, 6).map((category) => <button type="button" data-roster-filter={category.name} aria-pressed="false">{category.name}</button>)}
+              </span>
+              {categories.slice(6).map((category) => <button type="button" data-roster-filter={category.name} aria-pressed="false">{category.name}</button>)}
             </div>
           </header>
           <div class="case-roster-grid" data-roster-grid>
@@ -156,7 +160,7 @@ const logoForBrand = (name: string) => {
 
     <dialog class="case-study-dialog" aria-labelledby="case-dialog-title" data-case-dialog>
       <div class="case-study-dialog-scroll">
-        <div class="case-dialog-heading"><div><p data-case-dialog-kicker></p><h2 id="case-dialog-title" data-case-dialog-title></h2></div><button type="button" data-case-dialog-close aria-label="Close case study">Close <span aria-hidden="true">✕</span></button></div>
+        <div class="case-dialog-heading"><div><p data-case-dialog-kicker></p><h2 id="case-dialog-title" data-case-dialog-title></h2></div><button type="button" data-case-dialog-close aria-label="Close case study"><span class="case-dialog-close-label">Close</span> <span aria-hidden="true">✕</span></button></div>
         <div class="case-dialog-body" data-case-dialog-body></div>
       </div>
     </dialog>

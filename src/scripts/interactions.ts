@@ -111,6 +111,51 @@ export function initInteractions(doc: Document, win: Pick<Window, 'matchMedia' |
 
   const backToTop = doc.querySelector<HTMLAnchorElement>('.floating-back-to-top');
   const pageScroll = doc.querySelector<HTMLElement>('#page-scroll');
+  const contactSlot = doc.querySelector<HTMLElement>('[data-contact-form-slot]');
+  const contactContent = contactSlot?.querySelector<HTMLElement>('[data-contact-form-content]');
+  const contactDialog = doc.querySelector<HTMLDialogElement>('[data-contact-enquiry-dialog]');
+  const contactModalContent = contactDialog?.querySelector<HTMLElement>('[data-contact-modal-content]');
+  if (contactSlot && contactContent && contactDialog && contactModalContent && pageScroll) {
+    const contactMobile = win.matchMedia('(max-width: 680px)');
+    const isHomeEnquiry = Boolean(contactSlot.closest('[data-home-enquiry]'));
+    const scrollThreshold = isHomeEnquiry ? 300 : 60;
+    let autoOpened = false;
+    let scrollStart = pageScroll.scrollTop;
+    const syncContactForm = () => {
+      if (contactMobile.matches) {
+        scrollStart = pageScroll.scrollTop;
+      } else {
+        if (contactDialog.open) contactDialog.close();
+        contactSlot.append(contactContent);
+      }
+    };
+    const openContact = () => {
+      if (!contactMobile.matches || contactDialog.open) return;
+      autoOpened = true;
+      contactModalContent.append(contactContent);
+      contactDialog.showModal();
+    };
+    listen(contactDialog, 'close', () => contactSlot.append(contactContent));
+    listen(contactDialog, 'click', (event) => {
+      if (event.target instanceof Element && event.target.closest('[data-contact-modal-close]')) {
+        contactDialog.close();
+        return;
+      }
+      if (event.target !== contactDialog) return;
+      const rect = contactDialog.getBoundingClientRect();
+      const click = event as MouseEvent;
+      if (click.clientX < rect.left || click.clientX > rect.right || click.clientY < rect.top || click.clientY > rect.bottom) contactDialog.close();
+    });
+    listen(pageScroll, 'scroll', () => {
+      if (!autoOpened && contactMobile.matches && pageScroll.scrollTop - scrollStart >= scrollThreshold) openContact();
+    });
+    listen(contactMobile, 'change', syncContactForm);
+    syncContactForm();
+    cleanups.push(() => {
+      if (contactDialog.open) contactDialog.close();
+      contactSlot.append(contactContent);
+    });
+  }
   if (backToTop) {
     let previousVisible = false;
     const updateBackToTop = () => {

@@ -100,7 +100,7 @@ if (!detail) {
         ))}
       </div>
       <div class="service-detail-outcome"><strong>{detail.outcome.split(':')[0]}:</strong>{detail.outcome.split(':').slice(1).join(':')}</div>
-      <a class="service-detail-text-link" href="#service-enquiry">Discuss this service <span aria-hidden="true">→</span></a>
+      <a class="service-detail-text-link service-detail-discuss-link" href="#service-enquiry"><span>Discuss this service</span> <span aria-hidden="true">→</span></a>
     </div>
   </section>
 
@@ -202,8 +202,8 @@ if (!detail) {
   </section>
 
   <nav class="service-detail-pagination page-container" aria-label="Other service pages">
-    {previousService ? <a href={previousService.href}>← {previousService.body}</a> : <span></span>}
-    <a href="/services/">All services</a>
-    {nextService ? <a href={nextService.href}>{nextService.body} →</a> : <a href={siteContact.whatsapp}>Talk on WhatsApp ↗</a>}
+    {previousService ? <a href={previousService.href}><span aria-hidden="true">←</span> <span class="service-pagination-label">{previousService.body}</span></a> : <span></span>}
+    <a href="/services/"><span class="service-pagination-label">All services</span></a>
+    {nextService ? <a href={nextService.href}><span class="service-pagination-label">{nextService.body}</span> <span aria-hidden="true">→</span></a> : <a href={siteContact.whatsapp}><span class="service-pagination-label">Talk on WhatsApp</span> <span aria-hidden="true">↗</span></a>}
   </nav>
 </div>

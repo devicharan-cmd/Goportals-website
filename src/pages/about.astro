@@ -5,14 +5,20 @@ import SectionHeading from '../components/sites/goportals/SectionHeading.astro';
 import FounderProfiles from '../components/sites/goportals/FounderProfiles.astro';
 import ExpertiseIcon from '../components/sites/goportals/ExpertiseIcon.astro';
 import GoogleReviews from '../components/sites/goportals/GoogleReviews.astro';
-import { processSteps, services, siteContact } from '../data/website';
+import { processSteps, serviceOffers, services, siteContact } from '../data/website';
 
-const expertiseCards = [...services, {
-  number: '07',
-  shortTitle: 'Custom, On-Demand',
-  summary: 'Flexible marketplace support for focused fixes, reinstatement and catalogue tasks.',
-  href: '/contact/',
-}];
+const expertiseCards = [...serviceOffers]
+  .sort((a, b) => a.number.localeCompare(b.number))
+  .map((offer) => {
+    const service = services.find((item) => item.number === offer.number);
+    return {
+      number: offer.number,
+      shortTitle: service?.shortTitle ?? offer.body,
+      summary: service?.summary ?? offer.summary,
+      href: offer.href,
+    };
+  });
+const expertiseIconKinds = [0, 6, 1, 2, 4, 3, 5];
 ---
 <BaseLayout title="About" description="Meet GoPortals, an e-commerce and quick-commerce marketplace growth partner based in Surat, India, supporting 150+ brands across India and selected international markets." canonicalPath="/about/">
   <PageHero eyebrow="ABOUT GOPORTALS" title="We Don't Just List Products. We Build Brands." titleLines={["We Don't Just List Products.", "We Build Brands."]} breadcrumb="About Us" description="GoPortals is an e-commerce and quick-commerce growth partner based in Surat, India. We help brands launch, run and scale marketplace operations through account setup, listings, account management, advertising and training. Our team has supported 150+ brands across India and selected international markets." image="mosaic-packing.jpg" imageAlt="Marketplace orders prepared for dispatch" visualLabel="A marketplace growth team, close to the day-to-day work" theme="about" />
@@ -26,7 +32,7 @@ const expertiseCards = [...services, {
       <div class="about-expertise-grid">
         {expertiseCards.map((service, index) => (
           <a class={`about-expertise-card expertise-card-${(index % 6) + 1}`} href={service.href}>
-            <span class="about-expertise-icon"><ExpertiseIcon kind={index} /></span>
+            <span class="about-expertise-icon"><ExpertiseIcon kind={expertiseIconKinds[index] ?? 0} /></span>
             <span class="about-expertise-number">{service.number}</span>
             <h3>{service.shortTitle}</h3>
             <p>{service.summary}</p>

@@ -5,6 +5,8 @@ import SectionHeading from '../components/sites/goportals/SectionHeading.astro';
 import MarketplaceServices from '../components/sites/goportals/MarketplaceServices.astro';
 import ClientGrowth from '../components/sites/goportals/ClientGrowth.astro';
 import GoogleReviews from '../components/sites/goportals/GoogleReviews.astro';
+import ContactForm from '../components/sites/goportals/ContactForm.astro';
+import ContactEnquiryDialog from '../components/sites/goportals/ContactEnquiryDialog.astro';
 import { categories, clients, processSteps, siteContact } from '../data/website';
 
 const description = 'GoPortals helps brands launch, manage and scale on 17+ e-commerce and quick-commerce marketplaces across India and selected global markets.';
@@ -128,5 +130,12 @@ for (const row of clientRows) {
       <div class="category-grid">{categoryBrands.map((category, index) => <article class="category-card"><div class="category-card-heading"><span class="category-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={categoryIconPaths[index]} /></svg></span><h3>{category.name}</h3></div><div class="category-brand-grid" aria-label={`${category.name} brands`}>{category.brands.map((brand) => <div class="category-brand"><span class="category-brand-logo" style={brand.background ? `--category-brand-bg: ${brand.background}` : undefined}>{brand.file && <img src={`/sites/goportals/${brand.file}`} alt="" loading="lazy" width="72" height="30" />}</span><span>{brand.name}</span></div>)}</div></article>)}</div>
     </div>
   </section>
+
+  <section class="content-section home-enquiry-entry" aria-label="Enquiry" data-home-enquiry>
+    <div class="page-container contact-form-slot" data-contact-form-slot>
+      <div data-contact-form-content><ContactForm /></div>
+    </div>
+  </section>
+  <ContactEnquiryDialog />
 
 </BaseLayout>

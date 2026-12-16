@@ -54,6 +54,6 @@ const responseTarget = `goportals-contact-response-${variant}`;
   ) : (
     <p class="form-privacy">This form is not connected yet. Contact us by <a href={siteContact.emailHref}>email</a> or <a href={siteContact.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a>.</p>
   )}
-  <div class="form-actions"><button class="button" type="submit" data-form-submit disabled={!endpointConfigured}>{variant === 'service-audit' ? 'Book Free Service Audit' : 'Submit enquiry'} <span class="button-icon" aria-hidden="true">→</span></button><p class="form-status" id="form-status" role="status" aria-live="polite"></p></div>
+  <div class="form-actions"><button class="button" type="submit" data-form-submit disabled={!endpointConfigured}>{variant === 'service-audit' ? 'Book Free Service Audit' : 'Submit enquiry'} <span class="button-icon" aria-hidden="true">→</span></button>{variant === 'contact' && <button class="contact-form-close" type="button" data-contact-modal-close>Close</button>}<p class="form-status" id="form-status" role="status" aria-live="polite"></p></div>
 </form>
 <iframe class="contact-form-response" name={responseTarget} title="Enquiry submission response" tabindex="-1" aria-hidden="true"></iframe>

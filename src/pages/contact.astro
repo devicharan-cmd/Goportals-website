@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/sites/goportals/Breadcrumbs.astro';
 import ContactForm from '../components/sites/goportals/ContactForm.astro';
+import ContactEnquiryDialog from '../components/sites/goportals/ContactEnquiryDialog.astro';
 import FounderProfiles from '../components/sites/goportals/FounderProfiles.astro';
 import { siteContact } from '../data/website';
 ---
@@ -14,7 +15,10 @@ import { siteContact } from '../data/website';
       <div class="contact-method contact-address"><svg class="contact-method-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></svg><span class="contact-method-copy"><span>OFFICE LOCATION</span><a href={siteContact.mapsHref} target="_blank" rel="noopener noreferrer" aria-label={`Open ${siteContact.address} in Google Maps`}><strong>{siteContact.address}<span class="contact-address-arrow" aria-hidden="true"> ↗</span></strong></a></span></div>
       <div class="contact-founders"><p class="eyebrow">THE PEOPLE BEHIND GOPORTALS</p><FounderProfiles compact /></div>
     </div>
-    <ContactForm />
+    <div class="contact-form-slot" data-contact-form-slot>
+      <div data-contact-form-content><ContactForm /></div>
+    </div>
   </div>
   </section>
+  <ContactEnquiryDialog />
 </BaseLayout>
