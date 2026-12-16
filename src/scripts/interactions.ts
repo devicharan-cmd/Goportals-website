@@ -117,8 +117,7 @@ export function initInteractions(doc: Document, win: Pick<Window, 'matchMedia' |
   const contactModalContent = contactDialog?.querySelector<HTMLElement>('[data-contact-modal-content]');
   if (contactSlot && contactContent && contactDialog && contactModalContent && pageScroll) {
     const contactMobile = win.matchMedia('(max-width: 680px)');
-    const isHomeEnquiry = Boolean(contactSlot.closest('[data-home-enquiry]'));
-    const scrollThreshold = isHomeEnquiry ? 300 : 60;
+    const scrollThreshold = 60;
     let autoOpened = false;
     let scrollStart = 0;
     const syncContactForm = () => {
