@@ -1,0 +1,47 @@
+export const insightGuides = [
+  {
+    slug: 'amazon-seller-growth-guide',
+    title: 'Amazon Seller Growth Guide',
+    category: 'Marketplace operations',
+    description: 'A practical guide to improving product listings, managing stock and measuring growth on Amazon.in.',
+    image: 'contact-labels.jpg',
+    imageAlt: 'Product labels prepared for ecommerce orders',
+    sections: [
+      { title: 'Start with the product detail page', body: 'Check whether your product already has a matching Amazon catalogue entry. If it does, confirm the identifiers and product details before adding your offer. For a new product, prepare a clear title, accurate attributes, useful bullet points and images that show the actual item.' },
+      { title: 'Make the offer easy to understand', body: 'Explain size, materials, compatibility and what is included. Review the page on a phone and compare it with the questions customers ask. Keep claims specific and supported by product information.' },
+      { title: 'Plan inventory and fulfilment', body: 'Track stock by SKU and plan replenishment around lead times. Compare available fulfilment options and their costs, then monitor delivery promises, cancellations and returns. Check the current fees in your seller account before setting prices.' },
+      { title: 'Measure changes in context', body: 'Review traffic, conversion, sales and returns together. If visits rise while orders remain flat, investigate price, availability and listing clarity. Change one element at a time where possible and record the dates so you can compare results.' },
+    ],
+    sources: [{ label: 'Amazon India — listing products', url: 'https://sell.amazon.in/sell-online/list-your-products' }],
+  },
+  {
+    slug: 'india-quick-commerce-report',
+    title: 'India Quick Commerce Report',
+    category: 'Market insights',
+    description: 'A source-based overview of quick commerce in India and the operational questions brands should ask before expanding.',
+    image: 'mosaic-delivery.jpg',
+    imageAlt: 'Ecommerce parcels prepared for delivery',
+    sections: [
+      { title: 'What the research shows', body: 'Bain and Flipkart’s How India Shops Online 2026 estimates India’s quick-commerce gross merchandise value at $10–11 billion in 2025, or 16–17% of e-retail GMV. These are market estimates. The report also notes that sustainable economics outside leading metros and Tier 1 cities remain uncertain. Validate demand for your own category and locations.' },
+      { title: 'Choose a focused assortment', body: 'Consider which products customers may need quickly, how often they reorder and whether packaging survives local handling. Start with a manageable selection and check platform category rules before committing inventory.' },
+      { title: 'Plan local availability', body: 'Quick commerce relies on inventory close to customers. Map replenishment lead times, minimum shelf life and stock requirements for each location. For perishable products, include expiry tracking and a plan for unsold stock.' },
+      { title: 'Evaluate the economics', body: 'Model net revenue after platform charges, promotions, fulfilment and returns. Compare contribution by SKU and location. Use a small pilot to test availability and repeat demand before expanding the assortment.' },
+    ],
+    sources: [{ label: 'Bain and Flipkart — How India Shops Online 2026', url: 'https://storage.googleapis.com/flipkart-stories-media/How_India_Shops_Online_2026_060094273e/How_India_Shops_Online_2026_060094273e.pdf' }],
+  },
+  {
+    slug: 'd2c-marketplace-launch-checklist',
+    title: 'D2C Marketplace Launch Checklist',
+    category: 'Launch planning',
+    description: 'A step-by-step checklist for preparing a direct-to-consumer brand to launch and operate on marketplaces.',
+    image: 'mosaic-packing-480w.webp',
+    imageAlt: 'Orders being packed for ecommerce dispatch',
+    sections: [
+      { title: '1. Select a channel and product range', body: 'Compare the marketplace audience, category requirements, fees and fulfilment options. Choose a small launch assortment and calculate margin after shipping, returns and promotions. Confirm current registration and compliance requirements directly with each platform.' },
+      { title: '2. Prepare your catalogue', body: 'Collect product identifiers, dimensions, variants, accurate descriptions and clear photographs. Check that titles and images follow each platform’s rules. Review every listing on mobile before publishing.' },
+      { title: '3. Set up operations', body: 'Assign responsibility for stock updates, dispatch, customer questions and returns. Test an order workflow and ensure packaging, labels and tracking are ready. Keep a record of platform service targets.' },
+      { title: '4. Review the first weeks', body: 'Monitor visits, conversion, stockouts, returns and contribution by SKU. Record why customers return products and use that feedback to improve descriptions or packaging. Expand only when operations and unit economics support it.' },
+    ],
+    sources: [{ label: 'Shopify — ecommerce launch checklist', url: 'https://www.shopify.com/blog/shopify-store-launch-checklist' }],
+  },
+] as const;

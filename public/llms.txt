@@ -40,6 +40,9 @@
 - [About GoPortals](https://goportals.co/about/): company approach and co-founders.
 - [Services overview](https://goportals.co/services/): seven offers across onboarding, listing setup, account management, ads, custom support, consultation and training.
 - [Insights](https://goportals.co/insights/): practical ecommerce guidance.
+- [Amazon Seller Growth Guide](https://goportals.co/insights/amazon-seller-growth-guide/): listings, inventory and measurement.
+- [India Quick Commerce Report](https://goportals.co/insights/india-quick-commerce-report/): sourced market context and operational planning.
+- [D2C Marketplace Launch Checklist](https://goportals.co/insights/d2c-marketplace-launch-checklist/): launch preparation and performance review.
 - [Contact](https://goportals.co/contact/): email, phone and WhatsApp. The frontend inquiry form does not transmit or store submissions.
 
 ## Contact

@@ -8,6 +8,7 @@ const routes = [
   '/', '/about/', '/services/', '/onboarding/', '/services/listing/', '/services/account-management/',
   '/services/ads-scaling/', '/services/consultation/', '/services/training/', '/case-studies/', '/insights/', '/contact/',
   '/services/amazon-account-management/', '/services/flipkart-account-management/', '/services/quick-commerce-management/',
+  '/insights/amazon-seller-growth-guide/', '/insights/india-quick-commerce-report/', '/insights/d2c-marketplace-launch-checklist/',
 ];
 const redirectRoutes = [
   '/sale/', '/blog/', '/services/custom-on-demand/', '/services/brand-audit/', '/listing/', '/account-management/', '/ads-scaling/',
