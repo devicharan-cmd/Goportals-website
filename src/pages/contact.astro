@@ -6,7 +6,7 @@ import ContactEnquiryDialog from '../components/sites/goportals/ContactEnquiryDi
 import FounderProfiles from '../components/sites/goportals/FounderProfiles.astro';
 import { siteContact } from '../data/website';
 ---
-<BaseLayout title="Contact GoPortals" description="Talk to GoPortals about marketplace listings, account management, advertising and SEO, brand consultation, audits or e-commerce training." canonicalPath="/contact/">
+<BaseLayout title="Contact Us" description="Talk to GoPortals about marketplace listings, account management, advertising and SEO, brand consultation, audits or e-commerce training." canonicalPath="/contact/">
   <section class="content-section contact-page-section section-paper"><div class="page-container"><Breadcrumbs current="Contact us" /></div><div class="page-container contact-layout">
     <div class="contact-direct"><p class="eyebrow">REACH THE TEAM</p><h1>Let’s talk about growing your brand</h1><p class="section-lede">Based in {siteContact.city}. We work with brands selling in India and selected international markets.</p>
       <a class="contact-method" href={siteContact.phoneHref}><svg class="contact-method-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h3l2 5-2.2 1.8a15 15 0 0 0 5.9 5.9l1.8-2.2 5 2v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 3 5.7 2 2 0 0 1 5 3.5Z" /></svg><span class="contact-method-copy"><span>CALL</span><strong>{siteContact.phone}</strong><small>Talk with the team</small></span></a>
