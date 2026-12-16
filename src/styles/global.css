@@ -2589,7 +2589,7 @@ body ::-moz-selection { color: #17323c !important; background-color: #96c32c !im
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  margin: 0 0 -0.8em 5px;
+  margin: 0 0 -0.8em;
   padding: 6px 12px;
   border: 1px solid #cde2ae;
   border-radius: 999px;
