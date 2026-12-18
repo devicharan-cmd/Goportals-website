@@ -14,7 +14,7 @@ const { guide } = Astro.props;
   <section class="content-section section-paper insight-guide-page">
     <div class="page-container">
       <Breadcrumbs current={guide.title} parent={{ label: 'Insights', href: '/insights/' }} />
-      <p class="eyebrow">{guide.category}</p>
+      <p class="eyebrow hero-eyebrow-pill">{guide.category}</p>
       <h1>{guide.title}</h1>
       <p class="insight-guide-lede">{guide.description}</p>
       <img class="insight-guide-cover" src={`/sites/goportals/${guide.image}`} srcset={`/sites/goportals/${guide.imageSmall} 640w, /sites/goportals/${guide.image} ${guide.image.startsWith('guide-amazon') ? 1200 : 1000}w`} sizes="(max-width: 850px) 100vw, 1000px" alt={guide.imageAlt} width="1000" height="667" />

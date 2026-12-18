@@ -4,13 +4,12 @@ import { serviceOffers, serviceNavigationLabels, siteContact, socialLinks } from
 const careersHref = new URL(siteContact.emailHref);
 careersHref.searchParams.set('su', 'Careers at GoPortals');
 const explorePages = [
-  { label: 'About GoPortals', href: '/about/', description: 'Our company, founders and approach.' },
-  { label: 'Marketplace services', href: '/services/', description: 'Onboarding, listings, account management and ads.' },
-  { label: 'Case studies', href: '/case-studies/', description: 'Marketplace growth results from brand engagements.' },
-  { label: 'Insights', href: '/insights/', description: 'Practical guidance for e-commerce sellers.' },
-  { label: 'Contact us', href: '/contact/', description: 'Get in touch about marketplace growth.' },
+  { label: 'About GoPortals', href: '/about/' },
+  { label: 'Marketplace services', href: '/services/' },
+  { label: 'Case studies', href: '/case-studies/' },
+  { label: 'Insights', href: '/insights/' },
+  { label: 'Contact us', href: '/contact/' },
 ] as const;
-const isHome = Astro.url.pathname === '/';
 ---
 <footer class="site-footer">
   <div class="footer-top page-container">
@@ -33,9 +32,7 @@ const isHome = Astro.url.pathname === '/';
     </div>
     <div class="footer-links">
       <nav aria-label="Explore GoPortals"><h2>Explore</h2>
-        {explorePages.map((page) => <a class="footer-explore-link" href={page.href}>
-          {page.label}{isHome && <small>{page.description}</small>}
-        </a>)}
+        {explorePages.map((page) => <a href={page.href}>{page.label}</a>)}
         <a href={careersHref.toString()}>Careers</a>
       </nav>
       <nav aria-label="Marketplace services"><h2>Services</h2>{serviceOffers.map((service) => <a href={service.href}>{serviceNavigationLabels[service.number]}</a>)}</nav>
