@@ -1,8 +1,8 @@
 export const siteContact = {
-  email: 'support@goportals.co',
+  email: 'sales@goportals.co',
   phone: '+91 85050 27350',
   phoneHref: 'tel:+918505027350',
-  emailHref: 'https://mail.google.com/mail/?view=cm&fs=1&to=support%40goportals.co&su=Marketplace%20growth%20enquiry',
+  emailHref: 'https://mail.google.com/mail/?view=cm&fs=1&to=sales%40goportals.co&su=Marketplace%20growth%20enquiry',
   whatsapp: 'https://wa.me/918505027350?text=Hi%20GoPortals%2C%20I%27d%20like%20to%20discuss%20marketplace%20growth.',
   mapsHref: 'https://www.google.com/maps/place/GoPortal+Solutions/@21.1437141,72.8048402,17z/data=!3m1!4b1!4m6!3m5!1s0x3be053fafdee7ee5:0xd7ef18d69e115f56!8m2!3d21.1437141!4d72.8048402!16s%2Fg%2F11vjjct0h5',
   city: 'Surat, Gujarat, India',
@@ -16,8 +16,8 @@ export const socialLinks = [
 ] as const;
 
 export const founders = [
-  { name: 'Sahil Gupta', role: 'Co-founder', image: 'founder-sahil.jpg', linkedin: 'https://www.linkedin.com/in/sahil-gupta-6a2230150/', phone: '+91 85050 27350', phoneHref: 'tel:+918505027350' },
-  { name: 'Amit Kr. Taunk', role: 'Co-founder', image: 'founder-amit.jpg', linkedin: 'https://www.linkedin.com/in/amit-r-taunk-2a9bb2a2/', phone: '+91 70416 70015', phoneHref: 'tel:+917041670015' },
+  { name: 'Sahil Gupta', role: 'Co-founder', image: 'founder-sahil.jpg', email: 'sahilgupta@goportals.co', linkedin: 'https://www.linkedin.com/in/sahil-gupta-6a2230150/', phone: '+91 85050 27350', phoneHref: 'tel:+918505027350' },
+  { name: 'Amit Kr. Taunk', role: 'Co-founder', image: 'founder-amit.jpg', email: siteContact.email, linkedin: 'https://www.linkedin.com/in/amit-r-taunk-2a9bb2a2/', phone: '+91 70416 70015', phoneHref: 'tel:+917041670015' },
 ] as const;
 
 export const primaryNavigation = [
