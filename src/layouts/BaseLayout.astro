@@ -6,6 +6,7 @@ import FloatingWhatsApp from '../components/sites/goportals/FloatingWhatsApp.ast
 import FloatingBackToTop from '../components/sites/goportals/FloatingBackToTop.astro';
 import SpeedInsights from '@vercel/speed-insights/astro';
 import { serviceOffers, siteContact, socialLinks } from '../data/website';
+import ContactSuccessDialog from '../components/sites/goportals/ContactSuccessDialog.astro';
 import { marketplaceServices } from '../data/marketplaceServices';
 import { homeHeroImageSrc, homeHeroImageSrcset, homeHeroImageSizes } from '../data/homeHeroImage';
 import { journalHeroImageSrc, journalHeroImageSrcset, journalHeroImageSizes } from '../data/journalHeroImage';
@@ -120,6 +121,7 @@ const structuredData = {
     </div>
     <FloatingWhatsApp />
     <FloatingBackToTop />
+    <ContactSuccessDialog />
     <SpeedInsights />
     <script>
       import { initInteractions } from '../scripts/interactions';

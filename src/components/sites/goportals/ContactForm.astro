@@ -22,7 +22,7 @@ const responseTarget = `goportals-contact-response-${variant}`;
     <div class="form-grid service-audit-form-grid">
       <div class="form-field"><label class="field-label" for="contact-name">Your Name</label><input id="contact-name" name="name" autocomplete="name" placeholder="e.g. Rohan Sharma" /></div>
       <div class="form-field"><label class="field-label" for="contact-brand">Brand / Store Name</label><input id="contact-brand" name="brandName" autocomplete="organization" placeholder="e.g. NaturePure Foods" /></div>
-      <div class="form-field"><label class="field-label" for="contact-phone">Phone / WhatsApp Number <span class="required-indicator" aria-hidden="true">*</span></label><input id="contact-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+91 98765 43210" pattern="[+0-9 ()-]{8,}" required aria-describedby="phone-error" /><span class="field-error" id="phone-error"></span></div>
+      <div class="form-field"><label class="field-label" for="contact-phone">Phone / WhatsApp Number <span class="required-indicator" aria-hidden="true">*</span></label><input id="contact-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+91 98765 43210" required aria-describedby="phone-error" /><span class="field-error" id="phone-error"></span></div>
       <div class="form-field"><label class="field-label" for="contact-email">Work Email</label><input id="contact-email" name="email" type="email" autocomplete="email" placeholder="founder@yourbrand.com" /></div>
     </div>
   ) : (
@@ -30,7 +30,7 @@ const responseTarget = `goportals-contact-response-${variant}`;
       <div class="form-field"><label class="field-label" for="contact-name">Your name</label><input id="contact-name" name="name" autocomplete="name" /></div>
       <div class="form-field"><label class="field-label" for="contact-brand">Brand / Store Name</label><input id="contact-brand" name="brandName" autocomplete="organization" /></div>
       <div class="form-field"><label class="field-label" for="contact-email">Work email</label><input id="contact-email" name="email" type="email" autocomplete="email" /></div>
-      <div class="form-field"><label class="field-label" for="contact-phone">Phone number <span class="required-indicator" aria-hidden="true">*</span></label><input id="contact-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" pattern="[+0-9 ()-]{8,}" required aria-describedby="phone-error" /><span class="field-error" id="phone-error"></span></div>
+      <div class="form-field"><label class="field-label" for="contact-phone">Phone number <span class="required-indicator" aria-hidden="true">*</span></label><input id="contact-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="phone-error" /><span class="field-error" id="phone-error"></span></div>
       <div class="form-field"><label class="field-label" for="contact-service">What would you like help with?</label>
         <div class="service-select">
           <input id="contact-service" class="service-select-input" name="service" type="text" value="" placeholder="Select a service" readonly role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="service-options" data-service-select />

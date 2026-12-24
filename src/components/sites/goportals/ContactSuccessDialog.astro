@@ -1,0 +1,17 @@
+---
+import { siteContact } from '../../../data/website';
+---
+
+<dialog class="contact-success-dialog" data-contact-success-dialog aria-labelledby="contact-success-title" aria-describedby="contact-success-description">
+  <button class="contact-success-x" type="button" data-contact-success-close aria-label="Close confirmation">×</button>
+  <span class="contact-success-check" aria-hidden="true">✓</span>
+  <p class="contact-success-eyebrow">ENQUIRY RECEIVED</p>
+  <h2 id="contact-success-title">Thank you for reaching out.</h2>
+  <p id="contact-success-description">Your enquiry was submitted successfully. Our team will review it and get back to you.</p>
+  <div class="contact-success-details">
+    <span>Want to talk sooner?</span>
+    <a href="mailto:sales@goportals.co">sales@goportals.co</a>
+    <a href={siteContact.phoneHref}>{siteContact.phone}</a>
+  </div>
+  <button class="contact-success-done" type="button" data-contact-success-close>Close</button>
+</dialog>

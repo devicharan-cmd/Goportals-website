@@ -1338,7 +1338,7 @@ p { color: var(--muted); }
 .founder-grid-featured .founder-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; padding: 8px 12px; border-radius: 7px; background: var(--teal); color: #fff !important; font-size: 13px; text-decoration: none; }
 .founder-grid-featured .linkedin-icon { display: inline-grid; width: 16px; height: 16px; place-items: center; border-radius: 3px; background: #fff; color: var(--teal); font-family: Arial, sans-serif; font-size: 11px; font-weight: 800; line-height: 1; }
 .founder-grid-featured .founder-phone { display: none; }
-.founder-grid .founder-email { display: block; margin: 3px 0 5px; color: var(--blue); font-size: 12px; line-height: 1.3; overflow-wrap: anywhere; text-decoration: underline; text-underline-offset: 2px; }
+.founder-grid .founder-email { display: block; margin: 3px 0 7px; color: var(--blue); font-size: 16px; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; text-decoration: underline; text-underline-offset: 3px; }
 .founder-led-copy { display: grid; gap: 22px; padding-top: 4px; }
 .founder-led-copy article { padding: 0 0 22px; border-bottom: 1px solid var(--line); }
 .founder-led-copy article:last-child { border-bottom: 0; }
@@ -1370,6 +1370,19 @@ p { color: var(--muted); }
 .contact-enquiry-dialog { width: min(480px, calc(100% - 24px)); max-height: calc(100dvh - 32px); margin: auto; padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 20px; background: var(--paper); color: var(--ink); }
 .contact-enquiry-dialog-scroll { max-height: calc(100dvh - 34px); overflow: auto; border-radius: inherit; scrollbar-width: thin; scrollbar-color: var(--green) transparent; }
 .contact-enquiry-dialog::backdrop { background: rgba(16, 56, 73, .36); backdrop-filter: blur(6px); }
+.contact-success-dialog { width: min(440px, calc(100% - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 32px; overflow: auto; border: 1px solid var(--line); border-radius: 20px; background: #fff; color: var(--ink); box-shadow: 0 24px 80px rgba(16, 56, 73, .22); }
+.contact-success-dialog::backdrop { background: rgba(16, 56, 73, .48); backdrop-filter: blur(5px); }
+.contact-success-x { position: absolute; top: 15px; right: 15px; display: grid; width: 36px; height: 36px; place-items: center; border: 0; border-radius: 50%; background: var(--paper); color: var(--teal); font-size: 27px; line-height: 1; cursor: pointer; }
+.contact-success-check { display: grid; width: 58px; height: 58px; place-items: center; border-radius: 50%; background: #e4f4db; color: #19834b; font-size: 34px; font-weight: 800; line-height: 1; }
+.contact-success-eyebrow { margin: 24px 0 8px; color: #19834b; font-size: 12px; font-weight: 800; letter-spacing: .09em; }
+.contact-success-dialog h2 { margin: 0; color: var(--teal); font-size: clamp(25px, 5vw, 31px); line-height: 1.15; }
+.contact-success-dialog p:not(.contact-success-eyebrow) { margin: 14px 0 0; color: var(--muted); line-height: 1.55; }
+.contact-success-details { display: grid; gap: 7px; margin-top: 24px; padding: 16px; border-radius: 12px; background: var(--paper); }
+.contact-success-details span { color: var(--teal); font-size: 13px; font-weight: 700; }
+.contact-success-details a { width: fit-content; color: var(--blue); font-weight: 700; overflow-wrap: anywhere; }
+.contact-success-done { width: 100%; min-height: 46px; margin-top: 24px; border: 0; border-radius: 10px; background: var(--teal); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.contact-success-dialog button:focus-visible, .contact-success-dialog a:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+@media (max-width: 480px) { .contact-success-dialog { padding: 24px; } }
 .contact-enquiry-dialog-heading { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; background: var(--teal); color: white; }
 .contact-enquiry-dialog-heading h2 { margin: 0; color: #fff; font-size: 19px; line-height: 1.3; }
 .contact-enquiry-dialog-heading button { display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid rgba(255, 255, 255, .4); border-radius: 9px; background: transparent; color: white; }
@@ -1535,7 +1548,7 @@ html:has(.contact-enquiry-dialog[open]) .page-scroll { overflow: hidden; }
 .floating-whatsapp:hover { transform: translateY(-3px); background: #26bf61; color: #fff; box-shadow: 0 14px 32px rgba(16,56,73,.3); }
 .floating-whatsapp:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
 .floating-whatsapp svg { width: 31px; height: 31px; fill: currentColor; }
-.floating-whatsapp > span { color: #103849; }
+.floating-whatsapp > span { color: #fff; }
 .floating-back-to-top { position: fixed; right: 30px; bottom: 118px; z-index: 89; display: grid; width: 48px; height: 48px; place-items: center; border: 1px solid rgba(255,255,255,.4); border-radius: 50%; background: var(--teal); color: #fff; box-shadow: 0 8px 22px rgba(16,56,73,.2); opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(8px); transition: opacity .18s ease, visibility .18s ease, transform .18s ease; }
 .floating-back-to-top::before { position: absolute; inset: -7px; border-radius: 50%; background: conic-gradient(var(--green) 0 var(--scroll-progress, 0%), transparent 0 100%); content: ''; pointer-events: none; -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px)); mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px)); }
 .floating-back-to-top.is-visible { opacity: 1; visibility: visible; pointer-events: auto; transform: none; }
@@ -2272,9 +2285,9 @@ body ::-moz-selection { color: #17323c !important; background-color: #96c32c !im
 }
 
 /* Match the supplied HTML's lime audit button in the shared header. */
-.header-contact .button { min-height: 40px; height: auto; gap: 8px; padding: 10px 16px; border: 1px solid transparent; border-radius: 8px; background: #8bc53f; color: #0e2433; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 800; line-height: 20px; box-shadow: 0 1px 2px rgba(0,0,0,.05); transition: background-color .15s ease; }
-.header-contact-arrow { margin-left: 0; }
-.header-contact .button:hover { border-color: transparent; background: #74ab2e; color: #0e2433; transform: none; box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+.header-contact .button { min-height: 40px; height: auto; gap: 8px; padding: 10px 16px; border: 1px solid transparent; border-radius: 8px; background: #8bc53f; color: #fff; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 800; line-height: 20px; box-shadow: 0 1px 2px rgba(0,0,0,.05); transition: background-color .15s ease; }
+.header-contact-arrow { margin-left: 0; color: inherit; font-size: 1.3em; font-weight: 800; line-height: 1; }
+.header-contact .button:hover { border-color: transparent; background: #74ab2e; color: #fff; transform: none; box-shadow: 0 1px 2px rgba(0,0,0,.05); }
 @media (max-width: 639px) {
   .header-contact .button { min-height: 36px; font-size: 12px; line-height: 16px; }
 }
@@ -2494,7 +2507,7 @@ body ::-moz-selection { color: #17323c !important; background-color: #96c32c !im
 @media (max-width: 650px) {
   .contact-founders .founder-grid-compact h3 { font-size: 15px; line-height: 1.2; }
   .contact-founders .founder-grid-compact .eyebrow { margin: 2px 0; font-size: 9px !important; line-height: 1.2; letter-spacing: .04em; }
-  .contact-founders .founder-grid-compact .founder-email { font-size: 11px; }
+  .contact-founders .founder-grid-compact .founder-email { font-size: 13px; }
   .contact-founders .founder-grid-compact .founder-link { font-size: 11px; }
   .founder-profile-column { overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: #fff; box-shadow: 0 8px 20px rgba(16,56,73,.08); }
   .founder-profile-column .founder-grid-featured article { grid-template-columns: clamp(112px, 38%, 132px) minmax(0, 1fr); border: 0; border-radius: 0; box-shadow: none; }

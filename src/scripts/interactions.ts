@@ -317,6 +317,14 @@ export function initInteractions(doc: Document, win: Pick<Window, 'matchMedia' |
     if (icon) icon.textContent = paused ? '▶' : 'Ⅱ';
   });
 
+  const contactSuccessDialog = doc.querySelector<HTMLDialogElement>('[data-contact-success-dialog]');
+  if (contactSuccessDialog) {
+    listen(contactSuccessDialog, 'click', (event) => {
+      const target = event.target as Element | null;
+      if (target?.closest('[data-contact-success-close]')) contactSuccessDialog.close();
+    });
+  }
+
   doc.querySelectorAll<HTMLElement>('[data-contact-form]').forEach((form) => {
     const serviceSelect = form.querySelector<HTMLInputElement>('[data-service-select]');
     const serviceOptions = [...form.querySelectorAll<HTMLElement>('.service-select-options [role="option"]')];
@@ -335,7 +343,10 @@ export function initInteractions(doc: Document, win: Pick<Window, 'matchMedia' |
       startedAtField.value = String(Date.now());
       listen(win, 'message', (event) => {
         const response = event as MessageEvent<unknown>;
-        if (response.source !== responseFrame.contentWindow || !response.data || typeof response.data !== 'object') return;
+        // Apps Script's HTML response runs inside a Google-managed nested frame.
+        // Its message source is not the outer iframe's contentWindow.
+        if (!pendingRequestId || !/^(?:null|https:\/\/(?:script\.google\.com|(?:[a-z0-9-]+\.)*googleusercontent\.com))$/.test(response.origin)
+          || !response.data || typeof response.data !== 'object') return;
         const payload = response.data as { type?: unknown; requestId?: unknown; ok?: unknown };
         if (payload.type !== 'goportals-contact-result' || payload.requestId !== pendingRequestId || typeof payload.ok !== 'boolean') return;
 
@@ -351,7 +362,11 @@ export function initInteractions(doc: Document, win: Pick<Window, 'matchMedia' |
         nativeForm.reset();
         startedAtField.value = String(Date.now());
         serviceOptions.forEach((option) => option.setAttribute('aria-selected', 'false'));
-        if (status) status.textContent = 'Thank you. Your enquiry has been sent to the GoPortals team.';
+        form.querySelectorAll<HTMLElement>('[aria-invalid="true"]').forEach((field) => field.removeAttribute('aria-invalid'));
+        form.querySelectorAll<HTMLElement>('.field-error').forEach((error) => { error.textContent = ''; });
+        if (status) status.textContent = '';
+        if (contactDialog?.open) contactDialog.close();
+        contactSuccessDialog?.showModal();
       });
 
       listen(nativeForm, 'submit', (event) => {
@@ -380,7 +395,7 @@ export function initInteractions(doc: Document, win: Pick<Window, 'matchMedia' |
         responseTimeout = win.setTimeout(() => {
           pendingRequestId = '';
           submitButton.disabled = false;
-          if (status) status.textContent = 'We could not confirm delivery. Please contact us by email or WhatsApp before trying again.';
+          if (status) status.textContent = 'Submission is taking longer than expected. Please call or email our team before trying again.';
         }, 30000);
       });
     }
@@ -459,11 +474,7 @@ export function initInteractions(doc: Document, win: Pick<Window, 'matchMedia' |
     const getError = (field: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement): string => {
       if (field.name !== 'phone') return '';
       const value = field.value.trim();
-      if (field.required && !value) {
-        if (field.name === 'phone') return 'Enter your phone number.';
-        return 'This field is required.';
-      }
-      if (field.name === 'phone' && value && (field.validity.patternMismatch || (value.match(/[0-9]/g)?.length ?? 0) < 8)) return 'Enter a valid phone number with at least 8 digits.';
+      if (field.required && !value) return 'Enter your phone number.';
       return '';
     };
     const setError = (field: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement) => {

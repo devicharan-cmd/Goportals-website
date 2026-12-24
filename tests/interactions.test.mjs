@@ -62,3 +62,37 @@ test('contact form exposes required fields without submitting during checks', as
   assert.equal(document.querySelector('#form-status').textContent, '');
   assert.equal(window.location.pathname, '/contact/');
 });
+
+test('contact form accepts international phone text and clears only after a matching success response', async (t) => {
+  const { document, window } = await page(t, '/contact/');
+  const form = document.querySelector('[data-contact-form]');
+  const phone = form.querySelector('[name="phone"]');
+  const name = form.querySelector('[name="name"]');
+  const requestId = form.querySelector('[data-request-id]');
+  const confirmation = document.querySelector('[data-contact-success-dialog]');
+
+  assert.equal(phone.checkValidity(), false);
+  phone.value = '+1 ext ABC 004';
+  name.value = 'Form response test';
+  assert.equal(phone.checkValidity(), true);
+  form.querySelector('[data-started-at]').value = String(Date.now() - 2000);
+  form.dispatchEvent(new window.Event('submit', { bubbles: true, cancelable: true }));
+  assert.equal(confirmation.open, false);
+  assert.equal(form.querySelector('[data-form-submit]').disabled, true);
+
+  window.dispatchEvent(new window.MessageEvent('message', {
+    origin: 'https://n-test.script.googleusercontent.com',
+    data: { type: 'goportals-contact-result', requestId: 'unrelated', ok: true },
+  }));
+  assert.equal(phone.value, '+1 ext ABC 004');
+
+  window.dispatchEvent(new window.MessageEvent('message', {
+    origin: 'https://n-test.script.googleusercontent.com',
+    data: { type: 'goportals-contact-result', requestId: requestId.value, ok: true },
+  }));
+  assert.equal(phone.value, '');
+  assert.equal(name.value, '');
+  assert.equal(confirmation.open, true);
+  confirmation.querySelector('[data-contact-success-close]').click();
+  assert.equal(confirmation.open, false);
+});

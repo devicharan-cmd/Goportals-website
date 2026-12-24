@@ -4,9 +4,9 @@ This integration sends the GoPortals contact and service-audit forms to a privat
 
 ## 1. Connect the existing private spreadsheet
 
-The workbook file is **Goportals Website Enquiry Form Data**. Its worksheet tab is **Goportals-enquiry-formdata**. The script uses the workbook ID from its URL and appends submissions to the tab named by `CONTACT_TAB_NAME` in `Code.gs`; it does not create a second submissions tab.
+The workbook file is **Goportals Website Enquiry Form Data**. Its worksheet tab is **Goportals-enquiry-formdata**. The script uses the workbook ID from its URL and appends submissions to the tab named by `CONTACT_TAB_NAME` in `Code.gs`; it does not create a second submissions tab. Phone numbers are stored as text so international prefixes and leading zeroes remain intact.
 
-Keep the workbook sharing access restricted to the GoPortals admins who need to review enquiries. Do not enable “Anyone with the link”. Set the `SPREADSHEET_ID` script property to the ID in this workbook’s URL (the value between `/d/` and `/edit`). The tab’s columns are ordered: Name, Brand / Store Name, Work email, Phone number, Service, About the brand, and Submitted at. Phone number is required; name, brand/store name, work email, service and brand details are optional. The optional service value must match one of the seven current website options: Onboarding; Listing, Setup & Approvals; Account Management; Ads & Scaling; Custom, On-Demand; Consultation; or Training.
+Keep the workbook sharing access restricted to the GoPortals admins who need to review enquiries. Do not enable “Anyone with the link”. Set the `SPREADSHEET_ID` script property to the ID in this workbook’s URL (the value between `/d/` and `/edit`). The tab’s columns are ordered: Name, Brand / Store Name, Work email, Phone number, Service, About the brand, Submitted date, and Submitted time. Time uses 12-hour format with AM or PM in the spreadsheet’s timezone. Run `migrateExistingEnquiries` once in the Apps Script editor to split existing Submitted at values and align existing rows to the top; the submission handler also performs this migration if it finds the old header. Phone number is required; name, brand/store name, work email, service and brand details are optional. The optional service value must match one of the seven current website options: Onboarding; Listing, Setup & Approvals; Account Management; Ads & Scaling; Custom, On-Demand; Consultation; or Training.
 
 ## 2. Install the Apps Script
 
@@ -26,7 +26,7 @@ Keep the workbook sharing access restricted to the GoPortals admins who need to 
 4. Set **Who has access** to **Anyone** so a visitor who is not signed in to Google can submit the public contact form. This makes the endpoint publicly reachable; server-side validation, the honeypot, rate limiting, and keeping the Sheet private help reduce abuse. If the Google Workspace account does not offer anonymous access, the account administrator must allow it or this deployment cannot accept public submissions.
 5. Deploy, complete Google’s authorization prompts, and copy the web app URL ending in `/exec`.
 
-The public endpoint can accept submissions, but it cannot list or read Sheet rows. Do not share the Sheet itself publicly. Protect the Google account with two-step verification and only grant Sheet access to the people handling enquiries.
+The public endpoint can accept submissions, but it cannot list or read Sheet rows. Do not share the Sheet itself publicly. Protect the Google account with two-step verification and only grant Sheet access to the people handling enquiries. The script's HTML response sends a per-request success or failure message from Google's nested iframe to the website; the site clears the form and shows its confirmation dialog only after a success message for the current request.
 
 ## 4. Connect the website
 
