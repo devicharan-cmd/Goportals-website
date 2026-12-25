@@ -1,0 +1,62 @@
+.story-section[class*="story-"]:not(.platform-guide) .story-wrap { display: flex; flex-direction: column; gap: clamp(20px, 3vw, 40px); }
+.story-wrap > header { margin-bottom: 0; order: 0; }
+.story-wrap > .service-exhibit { order: 1; }
+.story-wrap > .story-scope { order: 2; }
+.story-wrap > .story-matrix, .story-wrap > .listing-specimen, .story-wrap > .funnel-label,
+.story-wrap > .learning-path, .story-wrap > .story-note { order: 3; }
+.story-wrap > .story-journey { order: 4; margin-top: 0; }
+.story-wrap > .story-editorial { order: 5; margin: 0; }
+.story-wrap > .story-links, .story-wrap > .story-note:where(details), .story-wrap > .button { order: 6; }
+.story-wrap > .button { align-self: start; }
+.service-exhibit { border: 1px solid #cbdad5; border-radius: 20px; padding: clamp(20px, 3vw, 36px); background: #f5f6ef; }
+.service-exhibit h3 { margin: 8px 0 20px; }
+.exhibit-checks, .exhibit-funnel { list-style: none; padding: 0; margin: 0; }
+.exhibit-checks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.exhibit-checks li { display: grid; gap: 8px; border-top: 3px solid #176781; padding: 16px 0; }
+.exhibit-checks span, .exhibit-learning p { line-height: 1.6; }
+.exhibit-product { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px; }
+.exhibit-product-image { min-height: 150px; display: grid; place-content: center; text-align: center; background: #dce9ed; color: #103849; border-radius: 14px; font-weight: 700; }
+.exhibit-product-image svg { width: 110px; height: 92px; margin: auto; }
+.exhibit-product dl, .exhibit-report { margin: 0; }
+.exhibit-product dl > div, .exhibit-report > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid #cbdad5; }
+.service-exhibit dt { color: #176781; font-weight: 700; }
+.service-exhibit dd { margin: 0; line-height: 1.6; }
+.exhibit-2 { background: #fff; border-left: 5px solid #176781; }
+.exhibit-3 { background: #f5f6ef; }
+.exhibit-funnel { display: grid; justify-items: center; gap: 4px; }
+.exhibit-funnel li { width: 100%; padding: 14px; text-align: center; background: #dce9ed; }
+.exhibit-funnel li:nth-child(2) { width: 80%; background: #bdd6df; }
+.exhibit-funnel li:nth-child(3) { width: 60%; background: #103849; color: white; }
+.story-3 .service-exhibit { order: 2; }
+.story-3 .story-scope { order: 3; }
+.exhibit-4 { background: #103849; color: white; }
+.exhibit-4 h3 { color: white; }
+.exhibit-4 dt { color: #c5e779; }
+.exhibit-5 .exhibit-report > div { grid-template-columns: minmax(0, 2fr) minmax(0, 5fr); }
+.exhibit-learning { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.exhibit-learning article { border-top: 4px solid #176781; padding: 16px; background: white; }
+.exhibit-issue-comparison, .exhibit-connectors { display: grid; gap: 16px; margin: 24px 0 0; }
+.exhibit-issue-comparison { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.exhibit-issue-comparison article { padding: 20px; border-left: 4px solid #176781; background: #f5f6ef; }
+.exhibit-connectors { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 0; list-style: none; }
+.exhibit-connectors li { position: relative; display: grid; gap: 8px; padding: 16px; border-top: 3px solid #96c32c; background: #17465a; }
+.exhibit-connectors li:not(:last-child)::after { content: '→'; position: absolute; right: -14px; top: 12px; color: #c5e779; }
+.exhibit-6 .exhibit-report { margin-top: 24px; }
+.story-0 .story-scope { order: 1; }
+.story-0 .service-exhibit { order: 2; }
+.story-1 .service-exhibit { order: 1; background: white; }
+.story-2 .story-journey { order: 2; }
+.story-2 .story-scope { order: 3; }
+.story-2 .story-matrix { order: 4; }
+.story-4 .story-note:where(details) { order: 2; }
+.story-4 .service-exhibit { order: 3; }
+.story-5 .story-scope { order: 1; }
+.story-5 .service-exhibit { order: 2; background: #f5f6ef; }
+.story-6 .story-scope { order: 1; }
+.story-6 .service-exhibit { order: 2; }
+@media (max-width: 768px) {
+  .exhibit-checks, .exhibit-product, .exhibit-learning, .exhibit-issue-comparison, .exhibit-connectors { grid-template-columns: minmax(0, 1fr); }
+  .exhibit-connectors li:not(:last-child)::after { content: '↓'; right: 16px; top: auto; bottom: -15px; }
+  .exhibit-funnel li:nth-child(n) { width: 100%; }
+  .exhibit-product dl > div, .exhibit-report > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}

@@ -1,0 +1,17 @@
+export const platformSources: Record<string, { label: string; href: string }> = {
+  'myntra-account-management': { label: 'Myntra partner portal', href: 'https://partners.myntrainfo.com/' },
+  'nykaa-account-management': { label: 'Nykaa seller terms', href: 'https://seller.nykaa.com/terms-and-conditions' },
+  'tira-account-management': { label: 'About Tira', href: 'https://www.tirabeauty.com/page/about-us' },
+  'ajio-account-management': { label: 'AJIO Commerce seller portal', href: 'https://seller.ajio.com/ajiocommerce/' },
+  'jiomart-account-management': { label: 'JioMart seller FAQs', href: 'https://identity.seller.jiomart.com/jiomartseller/faqs' },
+  'blinkit-account-management': { label: 'Blinkit Seller Hub', href: 'https://seller.blinkit.com/' },
+  'zepto-account-management': { label: 'Zepto brands portal', href: 'https://brands.zepto.co.in/' },
+  'instamart-account-management': { label: 'Swiggy Instamart partners', href: 'https://www.swiggy.com/instamart-partner' },
+  'flipkart-minutes-account-management': { label: 'Flipkart Minutes overview', href: 'https://stories.flipkart.com/announcement/flipkart-minutes-crosses-1-000-micro-fulfilment-centers-in-under-two-years' },
+  'amazon-now-account-management': { label: 'Amazon Now India programme terms', href: 'https://sellercentral.amazon.in/help/hub/reference/external/GCPA5WSBW7M2MCL8' },
+  'walmart-account-management': { label: 'Walmart seller registration guide', href: 'https://marketplace.walmart.com/seller-registration-guide/' },
+  'etsy-account-management': { label: 'Etsy creativity standards', href: 'https://www.etsy.com/legal/creativity/' },
+  'noon-account-management': { label: 'Noon seller onboarding FAQ', href: 'https://help.noon.com/portal/en/kb/articles/seller-onboarding-faq' },
+  'takealot-account-management': { label: 'Sell on Takealot', href: 'https://www.takealot.com/sell/17/' },
+  'amazon-global-account-management': { label: 'Amazon Global Selling', href: 'https://sell.amazon.com/global-selling' },
+};

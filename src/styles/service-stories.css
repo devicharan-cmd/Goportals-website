@@ -1,0 +1,187 @@
+.story-section { background: #fff; color: #103849; padding: clamp(40px, 7vw, 100px) 20px; }
+.story-wrap { max-width: 1200px; margin: auto; }
+.story-wrap > header { max-width: 760px; margin-bottom: clamp(32px, 5vw, 72px); }
+.story-wrap h2 { font-size: clamp(28px, 3.2vw, 40px); line-height: 1.15; margin: 12px 0; }
+.story-wrap h3 { font-size: 24px; line-height: 1.25; }
+.story-wrap h4 { font-size: 20px; margin: 0; }
+.story-wrap p { line-height: 1.6; }
+.story-scope { display: grid; grid-template-columns: 5fr 7fr; gap: 24px; padding: clamp(20px, 3vw, 36px); background: #f5f6ef; border: 1px solid #d5dfd3; border-radius: 18px; }
+.story-items { display: grid; gap: 12px; min-width: 0; }
+.story-items article { display: flex; gap: 16px; padding: 16px; background: white; border: 1px solid #d5dfd3; border-radius: 14px; }
+.story-number { color: #176781; font-weight: 800; }
+.story-journey { margin-top: 48px; background: #103849; color: white; padding: clamp(20px, 3vw, 36px); border-radius: 18px; }
+.story-journey h3, .story-journey li { color: inherit; }
+.story-journey ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 18px; padding: 0; list-style: none; counter-reset: step; }
+.story-journey li { counter-increment: step; }
+.story-journey li::before { content: counter(step, decimal-leading-zero); display: block; color: #b5df56; font-weight: 800; margin-bottom: 8px; }
+.story-note { margin: 24px 0; border-left: 3px solid #96c32c; padding-left: 16px; }
+.story-links { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0; }
+.story-links a { padding: 10px 14px; min-height: 44px; color: #176781; text-transform: capitalize; border: 1px solid #d5dfd3; border-radius: 10px; }
+.story-1 .story-items, .story-5 .story-items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.story-2 .story-items article, .story-6 .story-items article { border-left: 4px solid #176781; }
+.story-3 .story-journey ol, .story-4 .story-journey ol { border-top: 1px solid #78919a; padding-top: 18px; }
+.story-4 .story-items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.story-0 .story-scope { grid-template-columns: 7fr 5fr; background: #fff; }
+.story-0 .story-items { grid-row: 2; grid-column: 1; }
+.readiness-panel { padding: 24px; border-radius: 14px; background: #f5f6ef; }
+.story-0 .readiness-panel { grid-column: 2; grid-row: 2; }
+.story-1 .story-scope { grid-template-columns: 8fr 4fr; }
+.story-1 .story-items article { border-left: 3px solid #176781; }
+.story-2 .story-scope { display: block; }
+.story-2 .story-items { margin-top: 20px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.story-2 .story-items article { flex-direction: column; }
+.story-3 .story-items article { border-radius: 4px 18px 18px 4px; border-left: 5px solid #176781; }
+.story-3 .story-note { background: #103849; color: white; padding: 24px; border-radius: 14px; }
+.story-3 .story-note p { color: white; }
+.story-4 .story-items article:nth-child(even) { background: #fff; border-color: #176781; }
+.story-5 .story-items article { border-radius: 0; border-width: 0 0 1px; background: transparent; }
+.story-6 .story-items { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.story-6 .story-items article { flex-direction: column; }
+.channel-story .marketplace-service-work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.channel-intro-note { padding: 20px; border-left: 4px solid #176781; background: #f5f6ef; border-radius: 12px; color: #103849; font-weight: 700; }
+.platform-guide .story-scope { border-left: 4px solid #176781; }
+.platform-guide:nth-of-type(even) .story-journey { border-top: 4px solid #96c32c; }
+.myntra-account-management .story-scope, .etsy-account-management .story-scope { background: #fff; border: 2px solid #176781; }
+.nykaa-account-management .story-note, .tira-account-management .story-note { background: #f5f6ef; padding: 20px; }
+.ajio-account-management .story-journey ol, .flipkart-minutes-account-management .story-journey ol { border-top: 1px solid #a4bac1; padding-top: 20px; }
+.jiomart-account-management .story-scope, .zepto-account-management .story-scope { border-radius: 0; border-bottom: 4px solid #96c32c; }
+.blinkit-account-management .story-journey, .amazon-now-account-management .story-journey { border-left: 6px solid #96c32c; }
+.instamart-account-management .story-scope, .takealot-account-management .story-scope { grid-template-columns: 1fr 2fr; }
+.noon-account-management .story-journey, .amazon-global-account-management .story-journey { background: #176781; }
+.flipkart-account-management .channel-intro-note { border-left-color: #96c32c; }
+.quick-commerce-management .channel-intro-note { background: #103849; color: white; }
+.amazon-account-management .marketplace-service-work article { border-left: 4px solid #176781; }
+.flipkart-account-management .marketplace-service-work article:nth-child(even) { background: #f5f6ef; }
+.quick-commerce-management .marketplace-service-work { grid-template-columns: 1fr; }
+body:has(.story-section) .floating-whatsapp { position: relative; inset: auto; display: flex; width: fit-content; margin: 12px 20px 12px auto; }
+.story-editorial { display: grid; grid-template-columns: 7fr 5fr; gap: 32px; align-items: start; margin: clamp(32px, 5vw, 72px) 0; }
+.story-editorial aside { padding: 24px; border: 1px solid #cbdad5; border-radius: 16px; background: #f5f6ef; }
+.story-editorial aside p { margin-bottom: 0; }
+.listing-specimen { display: flex; align-items: center; gap: 16px; padding: 20px; border: 1px solid #cbdad5; border-radius: 16px; margin: 16px 0; background: white; }
+.listing-specimen div { display: grid; gap: 4px; }
+.specimen-image { display: grid; place-items: center; width: 70px; height: 80px; border-radius: 10px; background: #dce9ed; color: #176781; }
+.story-1 .story-scope { display: block; background: white; border: 2px solid #176781; }
+.story-1 .story-items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.story-2 .story-scope { background: #f5f6ef; }
+.story-2 .story-items article { border-left: 4px solid #176781; }
+.story-3 .story-scope { display: block; }
+.story-3 .story-items { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 20px; }
+.funnel-label { color: #176781; font-weight: 700; margin: 12px 0; }
+.story-4 .story-items article:nth-child(odd) { transform: translateY(0); border-left: 4px solid #176781; }
+.story-5 .story-scope { display: block; }
+.story-5 .story-items { margin-top: 16px; }
+.story-6 .story-journey { background: #176781; }
+.story-note summary { cursor: pointer; min-height: 44px; padding: 10px 0; }
+.platform-checkpoints { margin: 0; padding: 0; list-style: none; counter-reset: checkpoint; }
+.platform-checkpoints li { counter-increment: checkpoint; padding: 12px; border-bottom: 1px solid #cbdad5; }
+.platform-checkpoints li::before { content: counter(checkpoint, decimal-leading-zero) " · "; color: #176781; font-weight: 800; }
+.platform-map .platform-checkpoints { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-column: 1 / -1; }
+.platform-map .platform-checkpoints li { border: 1px solid #cbdad5; background: white; border-radius: 12px; }
+.platform-sheet .story-scope { border-radius: 4px; border-left: 5px solid #176781; }
+.platform-path .platform-checkpoints li { border-left: 3px solid #96c32c; }
+.platform-timeline .story-scope { display: block; background: #103849; color: white; }
+.platform-timeline .platform-checkpoints { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.platform-timeline .platform-checkpoints li::before { color: #c5e779; }
+.platform-lanes .platform-checkpoints li { border-left: 5px solid #176781; background: white; margin-bottom: 8px; }
+.platform-guide .story-editorial { margin-top: 24px; }
+.platform-guide .story-journey { margin-top: 28px; }
+.platform-diagram { padding: clamp(20px, 3vw, 36px); margin: 32px 0; border: 1px solid #cbdad5; border-radius: 18px; background: #f5f6ef; }
+.platform-diagram h3 { margin: 8px 0 20px; }
+.platform-diagram ol, .platform-diagram dl { margin: 0; padding: 0; list-style: none; }
+.platform-diagram ol.diagram-map, .platform-diagram ol.diagram-timeline { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.diagram-map li { display: grid; gap: 12px; padding: 20px; background: white; border: 1px solid #cbdad5; border-radius: 14px; }
+.diagram-map li span, .diagram-lanes span { color: #176781; font-weight: 700; }
+.platform-diagram.diagram-sheet dl > div { display: grid; grid-template-columns: 1fr 3fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid #cbdad5; }
+.diagram-sheet dt { color: #176781; font-weight: 700; }
+.diagram-sheet dd, .market-comparison dd { margin: 0; }
+.diagram-path li { padding: 12px 20px; border-left: 3px solid #96c32c; }
+.platform-diagram.diagram-timeline { background: #103849; color: white; }
+.diagram-timeline li { padding: 16px 0; border-top: 3px solid #96c32c; }
+.platform-diagram .diagram-lanes > div { display: grid; grid-template-columns: 1fr 3fr; gap: 16px; padding: 14px; margin-top: 8px; background: white; border-left: 4px solid #176781; }
+.market-comparison dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.market-comparison dl > div { padding: 18px; border: 1px solid #cbdad5; border-radius: 14px; }
+.market-comparison dt { font-weight: 700; margin-bottom: 8px; }
+.myntra-account-management .diagram-map li:first-child { border-top: 4px solid #176781; }
+.nykaa-account-management .diagram-sheet dl > div { grid-template-columns: 2fr 3fr; }
+.tira-account-management .diagram-path li { margin-bottom: 12px; background: white; }
+.ajio-account-management .diagram-timeline li { border-top-color: #176781; }
+.jiomart-account-management .diagram-lanes > div { border-left-color: #96c32c; }
+.blinkit-account-management .diagram-map li { border-radius: 0; border-bottom: 4px solid #96c32c; }
+.zepto-account-management .diagram-lanes > div { grid-template-columns: 2fr 5fr; }
+.instamart-account-management .diagram-sheet dl > div { border-left: 4px solid #176781; padding-left: 14px; }
+.flipkart-minutes-account-management .diagram-timeline li { padding: 20px; background: #17465a; }
+.amazon-now-account-management .diagram-path { border-left: 4px solid #176781; }
+.walmart-account-management .diagram-path li { border-left-color: #176781; border-bottom: 1px solid #cbdad5; }
+.etsy-account-management .diagram-map li { background: #103849; color: white; }
+.etsy-account-management .diagram-map li span { color: #c5e779; }
+.noon-account-management .diagram-lanes > div { border-left-width: 8px; }
+.takealot-account-management .diagram-sheet dl > div { grid-template-columns: 1fr 2fr; }
+.amazon-global-account-management .diagram-timeline { gap: 4px; }
+.channel-editorial { padding: clamp(40px, 6vw, 96px) 0; background: white; color: #103849; }
+.channel-editorial .page-container > p { max-width: 760px; }
+.channel-diagram { display: grid; gap: 16px; margin: 32px 0; }
+.channel-diagram article { display: flex; gap: 16px; border: 1px solid #cbdad5; border-radius: 16px; padding: 22px; background: #f5f6ef; }
+.channel-diagram h3 { font-size: 21px; margin: 0; }
+.channel-diagram p { margin-bottom: 0; line-height: 1.6; }
+.channel-map .channel-diagram { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.channel-map .channel-diagram article { flex-direction: column; border-top: 4px solid #176781; }
+.channel-event .channel-diagram { grid-template-columns: 1fr repeat(3, minmax(0, 1fr)); }
+.channel-event .channel-diagram article:first-child { background: #103849; color: white; }
+.channel-cycle .channel-diagram { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.channel-cycle .channel-diagram article { border-left: 5px solid #176781; }
+.story-0 .story-scope { align-items: start; border: 0; padding: 0; gap: 24px; }
+.story-0 .story-items article { width: 94%; }
+.story-0 .story-items article:nth-child(even) { margin-left: 6%; }
+.story-1 .story-scope { display: grid; grid-template-columns: 8fr 4fr; gap: 16px; border: 0; padding: 0; }
+.story-1 .story-scope > h3 { grid-column: 1 / -1; }
+.story-1 .story-items { grid-template-columns: 1fr; }
+.story-1 .readiness-panel { background: #103849; color: white; }
+.story-1 .readiness-panel h4, .story-1 .readiness-panel p,
+.platform-diagram.diagram-timeline h3, .platform-diagram.diagram-timeline .service-detail-kicker,
+.channel-event .channel-diagram article:first-child h3, .channel-event .channel-diagram article:first-child p,
+.story-1 .readiness-panel h3 { color: white; }
+.story-1 .story-journey { background: #f5f6ef; color: #103849; }
+.story-1 .story-journey li::before { color: #176781; }
+.story-2 .story-items { grid-template-columns: 1fr; gap: 0; }
+.story-2 .story-items article { border-radius: 0; border-width: 0 0 1px 4px; background: transparent; }
+.story-2 .story-journey { border-radius: 0; }
+.story-3 .story-items { align-items: stretch; }
+.story-3 .story-items article:nth-child(2) { margin-top: 12px; }
+.story-3 .story-items article:nth-child(3) { margin-top: 24px; }
+.story-3 .funnel-label { padding: 18px; border-left: 4px solid #176781; background: #f5f6ef; }
+.story-4 .story-items article:first-child { grid-column: span 2; }
+.story-4 .story-items article { border-radius: 12px; }
+.story-4 .story-journey ol { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.story-5 .story-items { gap: 0; }
+.story-5 .story-items article { display: grid; grid-template-columns: 40px 1fr; }
+.story-5 .story-items article h4 { color: #176781; }
+.story-6 .story-items article { border-top: 4px solid #176781; }
+.learning-path { display: flex; gap: 12px; margin: 24px 0; }
+.learning-path span { flex: 1; padding: 14px; border-bottom: 3px solid #96c32c; background: #f5f6ef; font-weight: 700; }
+.story-matrix { margin: 32px 0; padding: clamp(20px, 3vw, 36px); border: 1px solid #cbdad5; border-radius: 16px; }
+.story-matrix dl { margin: 0; }
+.story-matrix dl > div { display: grid; grid-template-columns: 1fr 3fr; gap: 20px; padding: 16px 0; border-top: 1px solid #cbdad5; }
+.story-matrix dt { color: #176781; font-weight: 700; }
+.story-matrix dd { margin: 0; line-height: 1.6; }
+.funnel-label { display: grid; justify-items: center; gap: 4px; list-style: none; }
+.funnel-label li { text-align: center; padding: 10px; background: #dbe9ed; width: 100%; }
+.funnel-label li:nth-child(2) { width: 80%; background: #bed6df; }
+.funnel-label li:nth-child(3) { width: 60%; background: #103849; color: white; }
+.story-links a:focus-visible, .story-note summary:focus-visible { outline: 3px solid #176781; outline-offset: 3px; }
+@media (max-width: 768px) {
+  .story-scope, .story-1 .story-items, .story-5 .story-items, .story-4 .story-items { grid-template-columns: minmax(0, 1fr); }
+  .story-journey ol { grid-template-columns: 1fr; }
+  .channel-story .marketplace-service-work { grid-template-columns: 1fr; }
+  .story-0 .story-scope, .story-1 .story-scope, .story-2 .story-items, .story-6 .story-items { grid-template-columns: 1fr; }
+  .story-0 .story-items, .story-0 .story-scope::after { grid-row: auto; grid-column: auto; }
+  .story-editorial, .story-1 .story-items, .story-3 .story-items { grid-template-columns: minmax(0, 1fr); }
+  .platform-map .platform-checkpoints, .platform-timeline .platform-checkpoints { grid-template-columns: minmax(0, 1fr); }
+  .story-0 .readiness-panel { grid-column: auto; grid-row: auto; }
+  .platform-diagram ol.diagram-map, .platform-diagram ol.diagram-timeline, .market-comparison dl { grid-template-columns: minmax(0, 1fr); }
+  .story-1 .story-scope, .story-4 .story-journey ol { grid-template-columns: minmax(0, 1fr); }
+  .story-4 .story-items article:first-child { grid-column: auto; }
+  .story-3 .story-items article:nth-child(n) { margin-top: 0; }
+  .learning-path { flex-direction: column; }
+  .story-matrix dl > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .channel-map .channel-diagram, .channel-event .channel-diagram, .channel-cycle .channel-diagram { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,0 +1,23 @@
+---
+import type { PlatformEditorial } from '../../../data/platformEditorial';
+interface Props { editorial: PlatformEditorial; name: string }
+const { editorial, name } = Astro.props;
+---
+<section class:list={['platform-diagram', 'diagram-' + editorial.layout]} aria-label={name + ' review diagram'}>
+  <div class="diagram-heading"><p class="service-detail-kicker">ILLUSTRATIVE WORKFLOW</p><h3>{name} review checkpoints</h3></div>
+  {editorial.layout === 'map' && <ol class="diagram-map">
+    {editorial.checkpoints.map((point, i) => <li><span>{String(i + 1).padStart(2, '0')}</span><strong>{point}</strong></li>)}
+  </ol>}
+  {editorial.layout === 'sheet' && <dl class="diagram-sheet">
+    {editorial.checkpoints.map((point, i) => <div><dt>Review {i + 1}</dt><dd>{point}</dd></div>)}
+  </dl>}
+  {editorial.layout === 'path' && <ol class="diagram-path">
+    {editorial.checkpoints.map((point) => <li>{point}</li>)}
+  </ol>}
+  {editorial.layout === 'timeline' && <ol class="diagram-timeline">
+    {editorial.checkpoints.map((point) => <li>{point}</li>)}
+  </ol>}
+  {editorial.layout === 'lanes' && <div class="diagram-lanes">
+    {editorial.checkpoints.map((point, i) => <div><span>{['Input', 'Review', 'Handoff'][i]}</span><strong>{point}</strong></div>)}
+  </div>}
+</section>

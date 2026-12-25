@@ -2,16 +2,18 @@ import { readFile, stat } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 import { Window } from 'happy-dom';
+import { platformGuides } from '../src/data/platformGuides.ts';
 
 const output = new URL('../dist/', import.meta.url);
 const routes = [
   '/', '/about/', '/services/', '/onboarding/', '/services/listing/', '/services/account-management/',
-  '/services/ads-scaling/', '/services/consultation/', '/services/training/', '/case-studies/', '/insights/', '/contact/',
+  '/services/ads-scaling/', '/services/custom-on-demand/', '/services/consultation/', '/services/training/', '/case-studies/', '/insights/', '/contact/',
   '/services/amazon-account-management/', '/services/flipkart-account-management/', '/services/quick-commerce-management/',
   '/insights/amazon-seller-growth-guide/', '/insights/india-quick-commerce-report/', '/insights/d2c-marketplace-launch-checklist/',
+  ...platformGuides.map((guide) => `/services/${guide.slug}/`),
 ];
 const redirectRoutes = [
-  '/sale/', '/blog/', '/services/custom-on-demand/', '/services/brand-audit/', '/listing/', '/account-management/', '/ads-scaling/',
+  '/sale/', '/blog/', '/services/brand-audit/', '/listing/', '/account-management/', '/ads-scaling/',
   '/consultation/', '/brand-audit/', '/training/', '/custom-on-demand/',
 ];
 const localRoutes = [...routes, ...redirectRoutes];
@@ -75,5 +77,21 @@ for (const asset of manifest.assets) {
 for (const file of ['llms.txt', 'robots.txt', 'sitemap.xml']) assert.ok((await stat(new URL(file, output))).size > 0, `Missing SEO file: ${file}`);
 assert.match(await readFile(new URL('llms.txt', output), 'utf8'), /^# GoPortals\n\n> /, 'llms.txt must start with a summary');
 const sitemap = await readFile(new URL('sitemap.xml', output), 'utf8');
+const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+assert.equal(new Set(sitemapUrls).size, sitemapUrls.length, 'Sitemap contains duplicate URLs');
+assert.equal(sitemapUrls.length, sitemapRoutes.length, 'Sitemap must contain only canonical content routes');
 for (const route of sitemapRoutes) assert.ok(sitemap.includes(`https://goportals.co${route}</loc>`), `Sitemap is missing ${route}`);
+const vercelConfig = JSON.parse(await readFile(new URL('../vercel.json', import.meta.url), 'utf8'));
+const redirectSources = new Set();
+for (const redirect of vercelConfig.redirects) {
+  assert.ok(!redirectSources.has(redirect.source), `Duplicate Vercel redirect: ${redirect.source}`);
+  redirectSources.add(redirect.source);
+  assert.equal(redirect.permanent, true, `Expected permanent redirect: ${redirect.source}`);
+  assert.notEqual(redirect.source, redirect.destination, 'Redirect must not loop');
+  assert.ok(sitemapRoutes.includes(redirect.destination), `Redirect target must be a canonical content route: ${redirect.destination}`);
+  assert.ok((await stat(new URL(`${redirect.destination.slice(1)}index.html`, output))).size > 0);
+}
+for (const path of ['/hello-world/', '/projects/', '/about-leaders/']) {
+  assert.ok(!sitemap.includes(`https://goportals.co${path}</loc>`), `Legacy URL must not be in sitemap: ${path}`);
+}
 console.log(`Verified ${routes.length} content routes, ${redirectRoutes.length} redirects, ${localFiles.size} local resources, ${manifest.assets.length} source assets, metadata, links and structured data.`);

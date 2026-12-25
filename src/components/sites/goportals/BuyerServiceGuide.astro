@@ -1,0 +1,26 @@
+---
+const needs = [
+  { title: 'Launch an ecommerce brand on a marketplace', text: 'If you have products but no active seller account, start with platform eligibility, business documents and catalogue readiness. Registration and product approval are controlled by the marketplace.', href: '/onboarding/', label: 'Marketplace seller onboarding' },
+  { title: 'Fix product listings that shoppers cannot find', text: 'Check category placement, missing attributes, variants and suppressed listings before rewriting titles. Prioritize accurate product information and compare search terms against the actual product.', href: '/services/listing/', label: 'Product listing and catalogue management' },
+  { title: 'Hire an ongoing marketplace management partner', text: 'For an active seller account, define ownership of catalogue updates, inventory checks, account alerts and reporting. Ask who approves pricing changes and how unresolved platform issues are escalated.', href: '/services/account-management/', label: 'Ecommerce account management' },
+  { title: 'Review marketplace PPC spending', text: 'Compare campaign spend and attributed sales over the same reporting window. Check stock and contribution margin before increasing budgets, and agree on who can approve changes.', href: '/services/ads-scaling/', label: 'Marketplace advertising management' },
+  { title: 'Evaluate a new country or marketplace', text: 'For India, the US, UK or UAE, compare seller eligibility, local pricing, fulfilment and returns for the destination platform. A strategy review can identify questions to resolve before committing inventory.', href: '/services/consultation/', label: 'Ecommerce marketplace consulting' },
+  { title: 'Build an in-house marketplace operations team', text: 'If your team will run accounts internally, identify the workflows they need to practise. Catalogue quality checks, account alerts and reporting can be scoped around the platforms your team uses.', href: '/services/training/', label: 'Marketplace seller training' },
+  { title: 'Get help with one specific marketplace task', text: 'For a defined catalogue correction or research task, share the affected products, current evidence and desired deliverable. Agree on scope and dependencies before work starts.', href: '/services/custom-on-demand/', label: 'On-demand marketplace support' },
+];
+---
+
+<section class="story-section" aria-labelledby="buyer-service-guide-title">
+  <div class="story-wrap">
+    <h2 id="buyer-service-guide-title">Choose an ecommerce marketplace service</h2>
+    <p>Start with the work your brand needs. Each service can be discussed separately or scoped alongside other marketplace support.</p>
+    <div class="story-matrix">
+      <dl>
+        {needs.map((need) => <div>
+          <dt>{need.title}</dt>
+          <dd><p>{need.text}</p><nav class="story-links" aria-label={need.title}><a href={need.href}>{need.label}</a></nav></dd>
+        </div>)}
+      </dl>
+    </div>
+  </div>
+</section>

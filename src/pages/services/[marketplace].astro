@@ -2,19 +2,28 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/sites/goportals/Breadcrumbs.astro';
 import { marketplaceServices } from '../../data/marketplaceServices';
+import { platformGuides } from '../../data/platformGuides';
+import PlatformGuidePage from '../../components/sites/goportals/PlatformGuidePage.astro';
+import ChannelEditorial from '../../components/sites/goportals/ChannelEditorial.astro';
+import '../../styles/service-stories.css';
+import '../../styles/channel-compositions.css';
 
 export function getStaticPaths() {
-  return marketplaceServices.map((service) => ({
+  return [...marketplaceServices.map((service) => ({
     params: { marketplace: service.slug },
-    props: { service },
-  }));
+    props: { service, guide: undefined },
+  })), ...platformGuides.map((guide) => ({
+    params: { marketplace: guide.slug },
+    props: { guide, service: undefined },
+  }))];
 }
 
-const { service } = Astro.props;
-const path = `/services/${service.slug}/`;
+const { service, guide } = Astro.props;
+const path = `/services/${guide?.slug ?? service?.slug}/`;
 ---
 
-<BaseLayout title={service.title} description={service.description} canonicalPath={path}>
+{guide && <PlatformGuidePage guide={guide} />}
+{service && <BaseLayout title={service.title + ' | GoPortals'} description={service.description} canonicalPath={path}>
   <section class="content-section section-paper marketplace-service-hero">
     <div class="page-container">
       <Breadcrumbs current={service.body} parent={{ label: 'Services', href: '/services/' }} />
@@ -27,15 +36,20 @@ const path = `/services/${service.slug}/`;
       </div>
     </div>
   </section>
-  <section class="content-section section-white">
+  <div class:list={['channel-composition', service.slug]}>
+  <ChannelEditorial slug={service.slug} />
+  <section class:list={['content-section section-white', 'channel-story', 'channel-scope', service.slug]}>
     <div class="page-container section-stack">
       <div><p class="eyebrow">WHAT WE MANAGE</p><h2>Scope of {service.body}</h2></div>
+      <div class="channel-intro-note">
+        {service.slug === 'amazon-account-management' ? 'Operating map · Catalogue → Account health → Orders → Advertising and reporting' : service.slug === 'flipkart-account-management' ? 'Event readiness · Prepare → Monitor → Review alongside daily operations' : 'Category cycle · Location → Assortment → Availability → Review'}
+      </div>
       <div class="marketplace-service-work">
         {service.work.map((item) => <article><h3>{item.title}</h3><p>{item.description}</p></article>)}
       </div>
     </div>
   </section>
-  <section class="content-section section-paper">
+  <section class="content-section section-paper channel-process">
     <div class="page-container section-stack">
       <div><p class="eyebrow">HOW WE WORK</p><h2>From account review to ongoing management</h2></div>
       <ol class="marketplace-service-steps">
@@ -43,7 +57,7 @@ const path = `/services/${service.slug}/`;
       </ol>
     </div>
   </section>
-  <section class="content-section section-white">
+  <section class="content-section section-white channel-faq">
     <div class="page-container section-stack">
       <div><p class="eyebrow">COMMON QUESTIONS</p><h2>{service.body} FAQs</h2></div>
       <div class="service-detail-faq-list">
@@ -57,4 +71,14 @@ const path = `/services/${service.slug}/`;
       </nav>
     </div>
   </section>
-</BaseLayout>
+  <section class="story-section channel-close">
+    <div class="story-wrap">
+      <p class="story-note">Platform eligibility and approvals remain with the platform. Confirm scope and responsibilities before work begins.</p>
+      {service.slug === 'quick-commerce-management' && <nav class="story-links" aria-label="Quick commerce platforms">
+        {platformGuides.filter((g) => ['blinkit', 'zepto', 'instamart', 'flipkart-minutes', 'amazon-now'].some((key) => g.slug.startsWith(key))).map((g) => <a href={'/services/' + g.slug + '/'}>{g.name}</a>)}
+      </nav>}
+      <a class="button" href="/contact/">Discuss {service.body} →</a>
+    </div>
+  </section>
+  </div>
+</BaseLayout>}

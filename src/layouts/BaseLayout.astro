@@ -8,6 +8,9 @@ import SpeedInsights from '@vercel/speed-insights/astro';
 import { serviceOffers, siteContact, socialLinks } from '../data/website';
 import ContactSuccessDialog from '../components/sites/goportals/ContactSuccessDialog.astro';
 import { marketplaceServices } from '../data/marketplaceServices';
+import { platformGuides } from '../data/platformGuides';
+import { platformDepth } from '../data/platformDepth';
+import { searchMetadata, platformSearchTitles } from '../data/searchIntent';
 import { homeHeroImageSrc, homeHeroImageSrcset, homeHeroImageSizes } from '../data/homeHeroImage';
 import { journalHeroImageSrc, journalHeroImageSrcset, journalHeroImageSizes } from '../data/journalHeroImage';
 
@@ -20,7 +23,10 @@ interface Props {
   ogType?: 'website' | 'article';
 }
 
-const { title, description, canonicalPath = Astro.url.pathname, ogImage = '/sites/goportals/challenge-launch.jpg', ogImageAlt = 'Marketplace products being prepared for launch', ogType = 'website' } = Astro.props;
+const { title: suppliedTitle, description: suppliedDescription, canonicalPath = Astro.url.pathname, ogImage = '/sites/goportals/challenge-launch.jpg', ogImageAlt = 'Marketplace products being prepared for launch', ogType = 'website' } = Astro.props;
+const platformSlug = canonicalPath.match(/^\/services\/([^/]+)\/$/)?.[1];
+const title = searchMetadata[canonicalPath]?.title ?? (platformSlug && platformSearchTitles[platformSlug]) ?? suppliedTitle;
+const description = searchMetadata[canonicalPath]?.description ?? suppliedDescription;
 const site = 'https://goportals.co';
 const canonical = new URL(canonicalPath, site).toString();
 const cleanTitle = title.replace(/\s*\|\s*GoPortals\s*$/i, '').trim();
@@ -29,6 +35,7 @@ const pageService = [
   ...serviceOffers,
   ...marketplaceServices.map((service) => ({ ...service, href: `/services/${service.slug}/` })),
 ].find((service) => service.href === canonicalPath);
+const platformGuide = platformGuides.find((guide) => '/services/' + guide.slug + '/' === canonicalPath);
 const pageImage = `${site}${ogImage}`;
 const structuredData = {
   '@context': 'https://schema.org',
@@ -57,6 +64,7 @@ const structuredData = {
     { '@type': 'WebSite', '@id': `${site}/#website`, url: `${site}/`, name: 'GoPortals', publisher: { '@id': `${site}/#organization` }, inLanguage: 'en-IN' },
     { '@type': 'WebPage', '@id': `${canonical}#webpage`, url: canonical, name: fullTitle, description, isPartOf: { '@id': `${site}/#website` }, primaryImageOfPage: { '@type': 'ImageObject', url: pageImage }, inLanguage: 'en-IN' },
     ...(pageService ? [{ '@type': 'Service', '@id': `${canonical}#service`, name: pageService.body, description: pageService.summary, url: canonical, provider: { '@id': `${site}/#organization` }, areaServed: ['India', 'United States', 'United Kingdom', 'United Arab Emirates'] }] : []),
+    ...(platformGuide ? [{ '@type': 'Service', '@id': `${canonical}#service`, name: platformDepth[platformGuide.slug].title, description: platformDepth[platformGuide.slug].description, url: canonical, provider: { '@id': `${site}/#organization` } }] : []),
   ],
 };
 ---

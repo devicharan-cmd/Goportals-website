@@ -1,0 +1,84 @@
+---
+import type { PlatformGuide } from '../../../data/platformGuides';
+import { platformExamples } from '../../../data/platformExamples';
+import { platformEditorial } from '../../../data/platformEditorial';
+import '../../../styles/platform-visuals.css';
+interface Props { guide: PlatformGuide }
+const { guide } = Astro.props;
+const key = guide.slug.replace('-account-management', '');
+const example = platformExamples[guide.slug];
+const points = platformEditorial[guide.slug].checkpoints;
+const records = example.records;
+const titles: Record<string, string> = {
+  myntra: 'Style, colour and size map', nykaa: 'Beauty asset review sheet',
+  tira: 'Brand readiness pathway', ajio: 'Seasonal assortment timeline',
+  jiomart: 'SKU-to-stock lanes', blinkit: 'Location availability loop',
+  zepto: 'Replenishment exception board', instamart: 'Assortment handoff sheet',
+  'flipkart-minutes': 'Promotion readiness timeline', 'amazon-now': 'Availability escalation route',
+  walmart: 'US setup and performance path', etsy: 'Listing story anatomy',
+  noon: 'Country operations comparison', takealot: 'Catalogue to fulfilment handoff',
+  'amazon-global': 'Destination store comparison',
+};
+---
+<section class:list={['platform-visual', 'visual-' + key]} aria-label={titles[key]}>
+  <p class="service-detail-kicker">ILLUSTRATIVE WORKFLOW</p>
+  <h2>{titles[key]}</h2>
+  {key === 'myntra' && <div class="visual-table">
+    <table><thead><tr><th>Style</th><th>Colour</th><th>Size check</th></tr></thead>
+      <tbody><tr><th scope="row">Style A</th><td data-label="Colour">Blue</td><td data-label="Size check">Confirm chart for this fit</td></tr>
+        <tr><th scope="row">Style A</th><td data-label="Colour">Green</td><td data-label="Size check">Match colour image</td></tr>
+        <tr><th scope="row">Style B</th><td data-label="Colour">Blue</td><td data-label="Size check">Review separate measurements</td></tr></tbody></table>
+  </div>}
+  {key === 'nykaa' && <div class="visual-assets">
+    {records.map(([item, observation, action], i) => <article>
+      <div class={'asset-swatch swatch-' + i} aria-hidden="true"></div>
+      <div><h3>{item}</h3><p>{observation}</p></div><p class="visual-action">{action}</p>
+    </article>)}
+  </div>}
+  {key === 'tira' && <ol class="visual-gates">
+    {points.map((point, i) => <li><span>Review {i + 1}</span><strong>{point}</strong></li>)}
+  </ol>}
+  {key === 'ajio' && <ol class="visual-season">
+    {records.map(([item, observation, action], i) => <li><span>Stage {i + 1}</span>
+      <h3>{item}</h3><p>{observation}</p><p class="visual-action">{action}</p></li>)}
+  </ol>}
+  {key === 'jiomart' && <div class="visual-lanes">
+    {records.map(([item, observation, action]) => <div><strong>{item}</strong><span>{observation}</span><span>{action}</span></div>)}
+  </div>}
+  {key === 'blinkit' && <div class="visual-location">
+    <div class="visual-location-core">Location review</div>
+    <ol>{points.map((point) => <li>{point}</li>)}</ol>
+  </div>}
+  {key === 'zepto' && <div class="visual-board">
+    {records.map(([item, observation, action]) => <article><h3>{item}</h3><p>{observation}</p><p class="visual-action">{action}</p></article>)}
+  </div>}
+  {key === 'instamart' && <div class="visual-table">
+    <table><thead><tr><th>Assortment</th><th>Review</th><th>Handoff</th></tr></thead>
+      <tbody>{records.map(([item, observation, action]) => <tr><th scope="row">{item}</th><td data-label="Review">{observation}</td><td data-label="Handoff">{action}</td></tr>)}</tbody></table>
+  </div>}
+  {key === 'flipkart-minutes' && <ol class="visual-event">
+    {records.map(([item, observation, action]) => <li><h3>{item}</h3><p>{observation}</p><strong>{action}</strong></li>)}
+  </ol>}
+  {key === 'amazon-now' && <ol class="visual-escalation">
+    {records.map(([item, observation, action]) => <li><strong>{item}</strong><span>{observation}</span><span>{action}</span></li>)}
+  </ol>}
+  {key === 'walmart' && <ol class="visual-stairs">
+    {points.map((point, i) => <li><span>0{i + 1}</span><strong>{point}</strong></li>)}
+  </ol>}
+  {key === 'etsy' && <div class="visual-story">
+    <div class="visual-story-title"><span>Listing story</span><strong>Origin · images · policies</strong></div>
+    <dl>{records.map(([item, observation, action]) => <div><dt>{item}</dt><dd>{observation}. {action}.</dd></div>)}</dl>
+  </div>}
+  {key === 'noon' && <div class="visual-countries">
+    {records.map(([item, observation, action]) => <article><h3>{item}</h3><dl>
+      <div><dt>Open question</dt><dd>{observation}</dd></div>
+      <div><dt>Check</dt><dd>{action}</dd></div></dl></article>)}
+  </div>}
+  {key === 'takealot' && <ol class="visual-handoff">
+    {records.map(([item, observation, action]) => <li><strong>{item}</strong><p>{observation}</p><p class="visual-action">{action}</p></li>)}
+  </ol>}
+  {key === 'amazon-global' && <div class="visual-table">
+    <table><thead><tr><th>Store</th><th>Open question</th><th>Next check</th></tr></thead>
+      <tbody>{records.map(([item, observation, action]) => <tr><th scope="row">{item}</th><td data-label="Open question">{observation}</td><td data-label="Next check">{action}</td></tr>)}</tbody></table>
+  </div>}
+</section>

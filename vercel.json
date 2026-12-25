@@ -1,0 +1,25 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    { "source": "/projects", "destination": "/case-studies/", "permanent": true },
+    { "source": "/projects/", "destination": "/case-studies/", "permanent": true },
+    { "source": "/training", "destination": "/services/training/", "permanent": true },
+    { "source": "/training/", "destination": "/services/training/", "permanent": true },
+    { "source": "/listing", "destination": "/services/listing/", "permanent": true },
+    { "source": "/listing/", "destination": "/services/listing/", "permanent": true },
+    { "source": "/account-management", "destination": "/services/account-management/", "permanent": true },
+    { "source": "/account-management/", "destination": "/services/account-management/", "permanent": true },
+    { "source": "/ads-scaling", "destination": "/services/ads-scaling/", "permanent": true },
+    { "source": "/ads-scaling/", "destination": "/services/ads-scaling/", "permanent": true },
+    { "source": "/consultation", "destination": "/services/consultation/", "permanent": true },
+    { "source": "/consultation/", "destination": "/services/consultation/", "permanent": true },
+    { "source": "/brand-audit", "destination": "/services/consultation/", "permanent": true },
+    { "source": "/brand-audit/", "destination": "/services/consultation/", "permanent": true },
+    { "source": "/custom-on-demand", "destination": "/services/custom-on-demand/", "permanent": true },
+    { "source": "/custom-on-demand/", "destination": "/services/custom-on-demand/", "permanent": true },
+    { "source": "/sale", "destination": "/case-studies/", "permanent": true },
+    { "source": "/sale/", "destination": "/case-studies/", "permanent": true },
+    { "source": "/about-leaders", "destination": "/about/", "permanent": true },
+    { "source": "/about-leaders/", "destination": "/about/", "permanent": true }
+  ]
+}

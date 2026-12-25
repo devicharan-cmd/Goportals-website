@@ -1,0 +1,40 @@
+---
+import type { PlatformGuide } from '../../../data/platformGuides';
+import { platformDepth } from '../../../data/platformDepth';
+import { platformEditorial } from '../../../data/platformEditorial';
+import { platformProcesses } from '../../../data/platformProcesses';
+import { platformExamples } from '../../../data/platformExamples';
+import PlatformVisual from './PlatformVisual.astro';
+interface Props { guide: PlatformGuide; section: string }
+const { guide, section } = Astro.props;
+const depth = platformDepth[guide.slug];
+const editorial = platformEditorial[guide.slug];
+const example = platformExamples[guide.slug];
+const diagramIncludesRecords = ['nykaa', 'ajio', 'jiomart', 'zepto', 'instamart', 'flipkart-minutes',
+  'amazon-now', 'etsy', 'noon', 'takealot', 'amazon-global'].includes(guide.slug.replace('-account-management', ''));
+---
+{section === 'problem' && <section class="platform-block platform-problem">
+  <div><p class="service-detail-kicker">SELLER CHALLENGE</p><h2>{guide.focus}</h2><p>{editorial.problem}</p></div>
+  <aside><h3>Inputs for the review</h3><p>{guide.inputs}</p></aside>
+</section>}
+{section === 'diagram' && <PlatformVisual guide={guide} />}
+{section === 'scope' && <section class="platform-block platform-scope">
+  <p class="service-detail-kicker">AGREED SCOPE</p><h2>What the review can deliver</h2><p>{editorial.deliverable}</p>
+  <p>{guide.limit}</p>
+</section>}
+{section === 'example' && !diagramIncludesRecords && <section class="platform-block platform-example">
+  <p class="service-detail-kicker">ILLUSTRATIVE RECORD · HYPOTHETICAL</p><h2>{example.caseLabel}</h2>
+  <div class="example-records">
+    {example.records.map(([item, observation, action]) => <article>
+      <h3>{item}</h3><dl><div><dt>Observation</dt><dd>{observation}</dd></div><div><dt>Next action</dt><dd>{action}</dd></div></dl>
+    </article>)}
+  </div>
+</section>}
+{section === 'process' && <section class="platform-block platform-process">
+  <p class="service-detail-kicker">REVIEW AND HANDOFF</p><h2>{guide.name} working sequence</h2>
+  <ol>{platformProcesses[guide.slug].map((step) => <li>{step}</li>)}</ol>
+</section>}
+{section === 'decision' && <section class="platform-block platform-decision">
+  <div><p class="service-detail-kicker">DECISION CONTEXT</p><h2>{depth.decision}</h2><p>{depth.detail}</p></div>
+  <aside><h3>Responsibilities</h3><p>GoPortals can coordinate the agreed review and proposed corrections. Your team approves product facts and commercial decisions. The platform controls acceptance.</p></aside>
+</section>}

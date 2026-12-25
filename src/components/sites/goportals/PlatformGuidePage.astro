@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import type { PlatformGuide } from '../../../data/platformGuides';
+import { platformGuides } from '../../../data/platformGuides';
+import { platformEditorial } from '../../../data/platformEditorial';
+import { platformDepth } from '../../../data/platformDepth';
+import { platformSources } from '../../../data/platformSources';
+import { platformExamples } from '../../../data/platformExamples';
+import PlatformSection from './PlatformSection.astro';
+import '../../../styles/service-stories.css';
+import '../../../styles/platform-compositions.css';
+interface Props { guide: PlatformGuide }
+const { guide } = Astro.props;
+const depth = platformDepth[guide.slug];
+const title = depth.title;
+const editorial = platformEditorial[guide.slug];
+const source = platformSources[guide.slug];
+---
+<BaseLayout title={title + ' | GoPortals'} description={depth.description} canonicalPath={'/services/' + guide.slug + '/'}>
+  <section class="content-section section-paper">
+    <div class="page-container">
+      <Breadcrumbs current={title} parent={{ label: 'Services', href: '/services/' }} />
+      <div class="marketplace-service-intro">
+        <p class="eyebrow">{depth.market}</p>
+        <h1>{title}</h1>
+        <p>{guide.focus}</p>
+        <a class="button" href="/contact/">Discuss {guide.name} support →</a>
+      </div>
+    </div>
+  </section>
+  <section class:list={['story-section', 'platform-guide', guide.slug, 'platform-' + editorial.layout]}>
+    <div class="story-wrap">
+      {platformExamples[guide.slug].order.map((section) => <PlatformSection guide={guide} section={section} />)}
+      {source && <p>Platform reference · <a href={source.href}>{source.label}</a></p>}
+      {guide.slug === 'amazon-global-account-management' && <section class="market-comparison">
+        <h3>Compare the destination stores</h3>
+        <dl>
+          <div><dt>US · Amazon.com</dt><dd>Review US product requirements, dollar pricing and fulfilment options for the target customer.</dd></div>
+          <div><dt>UK · Amazon.co.uk</dt><dd>Check UK product and tax requirements, sterling pricing and local returns arrangements.</dd></div>
+          <div><dt>UAE · Amazon.ae</dt><dd>Confirm UAE eligibility, applicable tax questions, dirham pricing and fulfilment arrangements.</dd></div>
+        </dl>
+      </section>}
+      <h3>What should we agree first?</h3>
+      <div class="service-detail-faq-list">
+        <details><summary>{depth.faq.split('?')[0]}?</summary><p>{depth.faq.split('?').slice(1).join('?').trim()}</p></details>
+        <details><summary>{editorial.question}</summary><p>{editorial.answer}</p></details>
+        <details><summary>What work can be included?</summary><p>Discuss catalogue review, account operations and reporting. Advertising and execution depend on the agreed scope.</p></details>
+        <details><summary>Can approval or sales be guaranteed?</summary><p>No. The platform controls approval and results depend on market conditions.</p></details>
+      </div>
+      <nav class="story-links" aria-label="Related services">
+        <a href="/services/account-management/">Account management</a>
+        <a href="/services/listing/">Listing optimisation</a>
+        <a href="/services/consultation/">Marketplace consultation</a>
+        <a href="/onboarding/">Seller onboarding</a>
+        <a href="/insights/d2c-marketplace-launch-checklist/">D2C marketplace launch checklist</a>
+        {['blinkit', 'zepto', 'instamart', 'flipkart-minutes', 'amazon-now'].some((key) => guide.slug.startsWith(key)) && <a href="/services/quick-commerce-management/">Quick commerce category</a>}
+        {platformGuides.filter((item) => item.slug !== guide.slug && item.slug.split('-')[0] === guide.slug.split('-')[0]).map((item) => <a href={'/services/' + item.slug + '/'}>{item.name}</a>)}
+      </nav>
+      <a class="button" href="/contact/">Discuss {guide.name} management →</a>
+    </div>
+  </section>
+</BaseLayout>

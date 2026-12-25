@@ -1,0 +1,113 @@
+.platform-visual {
+  padding: clamp(20px, 3vw, 36px);
+  background: #f5f6ef;
+  border: 1px solid #cbdad5;
+  border-radius: 20px;
+  color: #103849;
+}
+.platform-visual h2 { margin: 8px 0 24px; }
+.platform-visual p { line-height: 1.6; }
+.platform-visual ol, .platform-visual dl { margin: 0; }
+.platform-visual .visual-action { font-weight: 700; color: #176781; }
+.visual-table { overflow-x: auto; }
+.visual-table table { width: 100%; border-collapse: collapse; text-align: left; }
+.visual-table th, .visual-table td { padding: 14px; border-bottom: 1px solid #cbdad5; vertical-align: top; }
+.visual-table thead { background: #103849; color: white; }
+.visual-myntra tbody tr:nth-child(2) { background: #e6efdd; }
+.visual-assets { display: grid; gap: 12px; }
+.visual-assets article { display: grid; grid-template-columns: 72px minmax(0, 2fr) minmax(0, 3fr); gap: 16px; align-items: center; background: white; padding: 16px; }
+.asset-swatch { height: 64px; border-radius: 50% 50% 12px 12px; background: #d5a995; }
+.swatch-1 { background: #ac787c; }
+.swatch-2 { background: #dce9ed; }
+.visual-gates, .visual-season, .visual-event, .visual-stairs, .visual-handoff {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding: 0; list-style: none;
+}
+.visual-gates li, .visual-stairs li { display: grid; gap: 8px; padding: 18px; border-left: 4px solid #176781; background: white; }
+.visual-gates li span, .visual-season li span, .visual-stairs li span { color: #176781; font-weight: 700; }
+.visual-season li, .visual-event li { padding: 18px; border-top: 4px solid #96c32c; background: white; }
+.visual-season li:nth-child(2) { margin-top: 12px; }
+.visual-season li:nth-child(3) { margin-top: 24px; }
+.visual-lanes > div, .visual-escalation li {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 2fr);
+  gap: 16px; padding: 16px; border-bottom: 1px solid #cbdad5;
+}
+.visual-lanes > div:nth-child(odd) { background: white; }
+.visual-location { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 24px; align-items: center; }
+.visual-location-core { padding: 28px; border-radius: 50%; background: #103849; color: white; text-align: center; font-weight: 700; }
+.visual-location ol { display: grid; gap: 12px; padding-left: 24px; }
+.visual-location li { padding: 12px; background: white; border-left: 4px solid #96c32c; }
+.visual-board, .visual-countries { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.visual-board article, .visual-countries article { padding: 20px; background: white; border: 1px solid #cbdad5; }
+.visual-board article { border-top: 5px solid #176781; }
+.visual-countries article { border-radius: 16px; }
+.visual-countries dt, .visual-story dt { font-weight: 700; color: #176781; }
+.visual-countries dd, .visual-story dd { margin: 4px 0 12px; }
+.visual-event li { background: #103849; color: white; }
+.visual-event h3, .visual-event .visual-action { color: white; }
+.visual-escalation { padding: 0; list-style: none; }
+.visual-escalation li { border-left: 4px solid #176781; background: white; margin-bottom: 8px; }
+.visual-stairs li:nth-child(2) { margin-top: 12px; }
+.visual-stairs li:nth-child(3) { margin-top: 24px; }
+.visual-story { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px; }
+.visual-story-title { display: grid; align-content: center; gap: 12px; padding: 24px; background: #103849; color: white; border-radius: 16px; }
+.visual-story dl > div { padding: 12px 0; border-bottom: 1px solid #cbdad5; }
+.visual-handoff li { padding: 20px; border-left: 4px solid #176781; background: white; }
+.platform-guide .platform-visual { margin: 0; }
+.myntra-account-management .platform-problem { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); }
+.nykaa-account-management .platform-scope { background: #fff; border: 1px solid #cbdad5; border-left: 5px solid #176781; }
+.tira-account-management .visual-gates { grid-template-columns: 1fr; border-left: 3px solid #96c32c; padding-left: 20px; }
+.ajio-account-management .platform-process { background: #103849; color: white; padding: 24px; border-radius: 18px; }
+.ajio-account-management .platform-process h2 { color: white; }
+.jiomart-account-management .platform-decision { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+.blinkit-account-management .visual-location { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.zepto-account-management .visual-board { grid-template-columns: 1fr; }
+.zepto-account-management .visual-board article { display: grid; grid-template-columns: 1fr 2fr 2fr; gap: 16px; border-top: 0; border-left: 5px solid #176781; }
+.instamart-account-management .visual-instamart { border-radius: 4px; }
+.flipkart-minutes-account-management .visual-event { border-left: 3px solid #96c32c; padding-left: 16px; }
+.amazon-now-account-management .visual-escalation li { border-left-color: #96c32c; }
+.walmart-account-management .platform-scope { background: #103849; color: white; }
+.walmart-account-management .platform-scope h2, .walmart-account-management .platform-scope p { color: white; }
+.etsy-account-management .visual-story-title { border-radius: 0 20px 20px 0; }
+.noon-account-management .visual-countries article { border-top: 4px solid #176781; }
+.takealot-account-management .visual-handoff li { border-left: 0; border-bottom: 4px solid #176781; }
+.amazon-global-account-management .visual-table thead { background: #176781; }
+@media (min-width: 1000px) {
+  .story-section.platform-guide .story-wrap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .platform-guide .story-wrap > * { grid-column: 1 / -1; min-width: 0; }
+  .myntra-account-management .platform-scope, .nykaa-account-management .platform-scope,
+  .tira-account-management .platform-problem, .ajio-account-management .platform-process,
+  .jiomart-account-management .platform-decision, .blinkit-account-management .platform-decision,
+  .zepto-account-management .platform-problem, .instamart-account-management .platform-scope,
+  .flipkart-minutes-account-management .platform-problem, .amazon-now-account-management .platform-problem,
+  .walmart-account-management .platform-problem, .etsy-account-management .platform-problem,
+  .noon-account-management .platform-problem, .takealot-account-management .platform-problem,
+  .amazon-global-account-management .platform-decision { grid-column: span 7; }
+  .myntra-account-management .platform-example, .nykaa-account-management .platform-decision,
+  .tira-account-management .platform-scope, .ajio-account-management .platform-scope,
+  .jiomart-account-management .platform-scope, .blinkit-account-management .platform-process,
+  .zepto-account-management .platform-scope, .instamart-account-management .platform-problem,
+  .flipkart-minutes-account-management .platform-scope, .amazon-now-account-management .platform-process,
+  .walmart-account-management .platform-example, .etsy-account-management .platform-process,
+  .noon-account-management .platform-decision, .takealot-account-management .platform-scope,
+  .amazon-global-account-management .platform-problem { grid-column: span 5; }
+  .platform-guide .story-wrap > [class*="platform-"] { align-self: start; }
+  .platform-guide .platform-problem, .platform-guide .platform-decision,
+  .platform-guide .platform-process ol { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 768px) {
+  .visual-assets article, .visual-gates, .visual-season, .visual-event, .visual-stairs, .visual-handoff,
+  .visual-lanes > div, .visual-escalation li, .visual-location, .visual-board, .visual-countries, .visual-story {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .visual-season li:nth-child(n), .visual-stairs li:nth-child(n) { margin-top: 0; }
+  .visual-location-core { border-radius: 16px; }
+  .visual-table table, .visual-table tbody, .visual-table tr, .visual-table tbody th, .visual-table td { display: block; }
+  .visual-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .visual-table tbody tr { padding: 12px; margin-bottom: 12px; background: white; border: 1px solid #cbdad5; border-radius: 12px; }
+  .visual-table tbody th, .visual-table td { padding: 6px 0; border: 0; }
+  .visual-table td::before { content: attr(data-label) ' · '; font-weight: 700; color: #176781; }
+  .myntra-account-management .platform-problem, .jiomart-account-management .platform-decision,
+  .blinkit-account-management .visual-location, .zepto-account-management .visual-board article {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,56 @@
+---
+import '../../../styles/service-stories.css';
+const markets = [
+  {
+    name: 'India',
+    body: 'For Indian marketplace sellers, launch planning can include Amazon India, Flipkart and category-specific channels. Quick-commerce work also requires location and assortment checks.',
+    links: [
+      { label: 'Flipkart seller account management', href: '/services/flipkart-account-management/' },
+      { label: 'Quick-commerce management', href: '/services/quick-commerce-management/' },
+    ],
+  },
+  {
+    name: 'United States',
+    body: 'For brands considering US marketplace expansion, review product eligibility, dollar pricing, fulfilment and returns for each destination store.',
+    links: [
+      { label: 'Amazon US and international selling', href: '/services/amazon-global-account-management/' },
+      { label: 'Walmart Marketplace account support', href: '/services/walmart-account-management/' },
+    ],
+  },
+  {
+    name: 'United Kingdom',
+    body: 'For Amazon UK expansion, compare the destination catalogue, sterling pricing and fulfilment arrangements. Confirm local compliance with qualified advisers.',
+    links: [
+      { label: 'Amazon UK marketplace support', href: '/services/amazon-global-account-management/' },
+      { label: 'Ecommerce marketplace consulting', href: '/services/consultation/' },
+    ],
+  },
+  {
+    name: 'United Arab Emirates',
+    body: 'For UAE marketplace operations, review Amazon.ae or noon seller eligibility, product data and the applicable fulfilment model before planning account work.',
+    links: [
+      { label: 'Noon UAE seller support', href: '/services/noon-account-management/' },
+      { label: 'Amazon UAE marketplace support', href: '/services/amazon-global-account-management/' },
+    ],
+  },
+];
+---
+<section class="story-section" aria-labelledby="market-support-title">
+  <div class="story-wrap">
+    <h2 id="market-support-title">Marketplace support by market</h2>
+    <p>GoPortals supports ecommerce brands in India and selected international markets. Discuss your destination, products and account stage to confirm the scope of work.</p>
+    <div class="story-matrix">
+      <dl>
+        {markets.map((market) => <div>
+          <dt>{market.name}</dt>
+          <dd>
+            <p>{market.body}</p>
+            <nav class="story-links" aria-label={market.name + ' marketplace support'}>
+              {market.links.map((link) => <a href={link.href}>{link.label}</a>)}
+            </nav>
+          </dd>
+        </div>)}
+      </dl>
+    </div>
+  </div>
+</section>

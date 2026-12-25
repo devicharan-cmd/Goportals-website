@@ -1,0 +1,41 @@
+.platform-guide .story-wrap { display: flex; flex-direction: column; gap: clamp(28px, 4vw, 64px); }
+.platform-block { min-width: 0; }
+.platform-block h2 { margin: 0 0 16px; }
+.platform-block p { line-height: 1.65; }
+.platform-problem, .platform-decision { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px; align-items: start; }
+.platform-problem aside, .platform-decision aside { padding: clamp(20px, 3vw, 32px); background: #e8eee9; border: 1px solid #cbdad5; border-radius: 18px; }
+.platform-scope { border-left: 4px solid #176781; padding: 20px 24px; background: #f5f6ef; }
+.platform-example { padding: clamp(20px, 3vw, 36px); border: 1px solid #cbdad5; border-radius: 20px; background: #fff; }
+.example-records { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.example-records article { padding: 20px; border: 1px solid #cbdad5; border-radius: 16px; background: #f5f6ef; }
+.example-records dl { margin: 0; }
+.example-records dt { color: #176781; font-size: 14px; font-weight: 700; }
+.example-records dd { margin: 4px 0 14px; line-height: 1.5; }
+.platform-process ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding-left: 24px; }
+.platform-process li { padding: 16px; border-top: 3px solid #96c32c; line-height: 1.6; }
+.platform-guide .platform-diagram { margin: 0; }
+.myntra-account-management .example-records article { border-top: 4px solid #176781; }
+.nykaa-account-management .example-records { grid-template-columns: 1fr; }
+.nykaa-account-management .example-records article { display: grid; grid-template-columns: 1fr 3fr; gap: 16px; }
+.tira-account-management .platform-scope { border-radius: 0 20px 20px 0; }
+.ajio-account-management .platform-process { background: #103849; color: #fff; padding: 24px; border-radius: 18px; }
+.ajio-account-management .platform-process h2, .walmart-account-management .platform-scope h2 { color: #fff; }
+.jiomart-account-management .example-records article, .zepto-account-management .example-records article { border-left: 5px solid #176781; border-radius: 4px; }
+.blinkit-account-management .platform-example { background: #e8eee9; }
+.instamart-account-management .example-records { grid-template-columns: 1fr; }
+.instamart-account-management .example-records article { display: grid; grid-template-columns: 1fr 3fr; gap: 16px; }
+.flipkart-minutes-account-management .platform-process li { background: #103849; color: #fff; }
+.amazon-now-account-management .platform-example { border-left: 5px solid #176781; }
+.walmart-account-management .platform-scope { background: #103849; color: #fff; border-radius: 16px; }
+.etsy-account-management .example-records article { border-radius: 0 20px 0 20px; }
+.noon-account-management .example-records article { border-top: 4px solid #96c32c; }
+.takealot-account-management .example-records { grid-template-columns: 1fr; }
+.takealot-account-management .example-records article { display: grid; grid-template-columns: 1fr 3fr; gap: 16px; }
+.amazon-global-account-management .platform-decision { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+@media (max-width: 768px) {
+  .platform-problem, .platform-decision, .amazon-global-account-management .platform-decision,
+  .example-records, .platform-process ol,
+  .nykaa-account-management .example-records article,
+  .instamart-account-management .example-records article,
+  .takealot-account-management .example-records article { grid-template-columns: minmax(0, 1fr); }
+}

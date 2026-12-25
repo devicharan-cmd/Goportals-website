@@ -1,0 +1,77 @@
+---
+interface Props { index: number }
+const { index } = Astro.props;
+---
+<section class:list={['service-exhibit', 'exhibit-' + index]} aria-label="Illustrative service example">
+  <p class="service-detail-kicker">ILLUSTRATIVE WORKING EXAMPLE</p>
+  {index === 0 && <><h3>Launch readiness review</h3>
+    <ol class="exhibit-checks">
+      <li><strong>Channel fit</strong><span>Confirm category and seller eligibility.</span></li>
+      <li><strong>Documents</strong><span>Match business, bank and applicable tax details.</span></li>
+      <li><strong>Brand</strong><span>Check authorisation and registry requirements.</span></li>
+      <li><strong>Fulfilment</strong><span>Agree stock, shipping and handover owners.</span></li>
+    </ol>
+  </>}
+  {index === 1 && <><h3>Annotated product record</h3>
+    <div class="exhibit-product">
+      <div class="exhibit-product-image">
+        <svg viewBox="0 0 120 100" role="img" aria-label="Illustrative blue shirt">
+          <path d="M39 14 18 24 7 47 27 56 34 41 34 89 86 89 86 41 93 56 113 47 102 24 81 14 71 10 60 19 49 10Z" fill="#176781" stroke="#103849" stroke-width="2" stroke-linejoin="round" />
+          <path d="M49 10 60 19 71 10 76 18 66 30 60 19 54 30 44 18ZM60 21V88" fill="none" stroke="#dce9ed" stroke-width="2" />
+        </svg>
+        <span>01 · Image brief</span>
+      </div>
+      <dl><div><dt>02 · Title</dt><dd>Regular-fit cotton shirt</dd></div>
+        <div><dt>03 · Attributes</dt><dd>Blue · Size M · Cotton</dd></div>
+        <div><dt>04 · Variation</dt><dd>Match the size and colour to the correct image.</dd></div>
+      </dl>
+    </div>
+  </>}
+  {index === 2 && <><h3>Sample issue report</h3>
+    <dl class="exhibit-report">
+      <div><dt>Issue</dt><dd>Size chart missing from a product variation</dd></div>
+      <div><dt>Owner</dt><dd>Catalogue team</dd></div>
+      <div><dt>Next action</dt><dd>Confirm approved size chart with the brand</dd></div>
+      <div><dt>Status</dt><dd>Awaiting brand approval</dd></div>
+    </dl>
+    <div class="exhibit-issue-comparison">
+      <article><h4>Catalogue issue</h4><p>Missing size chart. Catalogue owner checks the approved product record.</p></article>
+      <article><h4>Stock issue</h4><p>Available quantity differs from the stock source. Operations owner checks the latest feed.</p></article>
+    </div>
+  </>}
+  {index === 3 && <><h3>Advertising review funnel</h3>
+    <ol class="exhibit-funnel"><li><strong>Discover</strong> · Review targets and search terms</li>
+      <li><strong>Consider</strong> · Check content, price and stock</li>
+      <li><strong>Buy</strong> · Review attributed sales and spend</li></ol>
+  </>}
+  {index === 4 && <><h3>Task brief and acceptance</h3>
+    <dl class="exhibit-report"><div><dt>Task</dt><dd>Review incomplete catalogue attributes</dd></div>
+      <div><dt>Inputs</dt><dd>Approved product file and affected SKU list</dd></div>
+      <div><dt>Deliverable</dt><dd>Correction list with evidence and owner</dd></div>
+      <div><dt>Sign-off</dt><dd>Brand confirms the corrections against source data</dd></div></dl>
+    <ol class="exhibit-connectors">
+      <li><strong>Brief</strong><span>Identify the affected SKUs.</span></li>
+      <li><strong>Quote</strong><span>Agree scope and acceptance criteria.</span></li>
+      <li><strong>Delivery</strong><span>Share proposed corrections.</span></li>
+      <li><strong>Sign-off</strong><span>Record the brand’s approval.</span></li>
+    </ol>
+  </>}
+  {index === 5 && <><h3>Decision framework</h3>
+    <dl class="exhibit-report"><div><dt>Decision</dt><dd>Prepare a new channel or fix existing listings first?</dd></div>
+      <div><dt>Evidence</dt><dd>Compare catalogue completeness and stock readiness</dd></div>
+      <div><dt>Priority</dt><dd>Resolve missing specifications before expansion</dd></div>
+      <div><dt>Review</dt><dd>Catalogue owner confirms the updated product file</dd></div></dl>
+  </>}
+  {index === 6 && <><h3>Practice by role and level</h3>
+    <div class="exhibit-learning">
+      <article><h4>Foundation · Sellers</h4><p>Identify account responsibilities and the documents needed for setup.</p></article>
+      <article><h4>Practice · Catalogue</h4><p>Compare two product records and flag a missing attribute for confirmation.</p></article>
+      <article><h4>Review · Operations</h4><p>Explain an order exception, identify its owner and record the next action.</p></article>
+    </div>
+    <dl class="exhibit-report">
+      <div><dt>Foundation</dt><dd>Identify the relevant account owner and required inputs.</dd></div>
+      <div><dt>Working practice</dt><dd>Compare a product record with its listing and flag missing information.</dd></div>
+      <div><dt>Review outcome</dt><dd>Explain the correction, its evidence and the next responsible owner.</dd></div>
+    </dl>
+  </>}
+</section>

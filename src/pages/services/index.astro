@@ -2,6 +2,8 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/sites/goportals/PageHero.astro';
 import WhereWeSell from '../../components/sites/goportals/WhereWeSell.astro';
+import MarketSearchContext from '../../components/sites/goportals/MarketSearchContext.astro';
+import BuyerServiceGuide from '../../components/sites/goportals/BuyerServiceGuide.astro';
 import { serviceOffers } from '../../data/website';
 import { marketplaceServices } from '../../data/marketplaceServices';
 
@@ -115,6 +117,8 @@ const marketplaceCardLogos: Record<string, { name: string; file: string }[]> = {
     </div>
   </section>
   <WhereWeSell />
+  <MarketSearchContext />
+  <BuyerServiceGuide />
   <section class="content-section section-white marketplace-cards-section" aria-labelledby="marketplace-cards-title">
     <div class="page-container section-stack">
       <div><p class="eyebrow">MARKETPLACE SUPPORT</p><h2 id="marketplace-cards-title">Explore services by marketplace</h2></div>

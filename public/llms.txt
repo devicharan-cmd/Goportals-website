@@ -30,6 +30,24 @@
 - Quick commerce: Blinkit, Zepto, Swiggy Instamart, Flipkart Minutes and Amazon Now.
 - Global: Amazon Global, Walmart, Etsy, Noon and Takealot. The profile describes US, UK and UAE activity and additional Amazon stores on request.
 
+### Platform guides
+
+- [Myntra](https://goportals.co/services/myntra-account-management/)
+- [Nykaa](https://goportals.co/services/nykaa-account-management/)
+- [Tira](https://goportals.co/services/tira-account-management/)
+- [AJIO](https://goportals.co/services/ajio-account-management/)
+- [JioMart](https://goportals.co/services/jiomart-account-management/)
+- [Blinkit](https://goportals.co/services/blinkit-account-management/)
+- [Zepto](https://goportals.co/services/zepto-account-management/)
+- [Swiggy Instamart](https://goportals.co/services/instamart-account-management/)
+- [Flipkart Minutes](https://goportals.co/services/flipkart-minutes-account-management/)
+- [Amazon Now](https://goportals.co/services/amazon-now-account-management/)
+- [Walmart](https://goportals.co/services/walmart-account-management/)
+- [Etsy](https://goportals.co/services/etsy-account-management/)
+- [Noon](https://goportals.co/services/noon-account-management/)
+- [Takealot](https://goportals.co/services/takealot-account-management/)
+- [Amazon Global](https://goportals.co/services/amazon-global-account-management/)
+
 ## Case studies
 
 - [Marketplace growth case studies](https://goportals.co/case-studies/): Rekha Maniyar (women's fashion), ₹6 L to ₹31.8 L monthly sales, +430% in 7 months; Troovy (ketchup and sauces), ₹3 L to ₹13.5 L, +350% in 4 months; Wakeup India (home furniture), ₹1 Cr to ₹4.1 Cr, +310% in 3 months.

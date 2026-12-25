@@ -1,6 +1,9 @@
 ---
 import { serviceOffers, siteContact } from '../../../data/website';
 import { servicePageContent } from '../../../data/servicePageContent';
+import ServiceStory from './ServiceStory.astro';
+import ServiceSearchContext from './ServiceSearchContext.astro';
+import { serviceFaqs, serviceClosingTitles } from '../../../data/serviceEditorial';
 import ContactForm from './ContactForm.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
 import { marketplaceServices } from '../../../data/marketplaceServices';
@@ -23,41 +26,6 @@ const detail = servicePageContent[Number(service.number) - 1];
 const currentIndex = Number(service.number) - 1;
 const previousService = serviceOffers[currentIndex - 1];
 const nextService = serviceOffers[currentIndex + 1];
-const channelLogoAssets = [
-  { key: 'amazon', file: 'marketplace-amazon-135w.webp' },
-  { key: 'flipkart', file: 'marketplace-flipkart-135w.webp' },
-  { key: 'myntra', file: 'marketplace-myntra-135w.webp' },
-  { key: 'nykaa', file: 'marketplace-nykaa-135w.webp' },
-  { key: 'ajio', file: 'marketplace-ajio-135w.webp' },
-  { key: 'tira', file: 'market-tira.webp' },
-  { key: 'jiomart', file: 'marketplace-jiomart-135w.webp' },
-  { key: 'blinkit', file: 'marketplace-blinkit-135w.webp' },
-  { key: 'zepto', file: 'marketplace-zepto-135w.webp' },
-  { key: 'instamart', file: 'marketplace-instamart-135w.webp' },
-  { key: 'flipkart-minutes', file: 'marketplace-flipkart-minutes-135w.webp' },
-  { key: 'walmart', file: 'marketplace-walmart-135w.webp' },
-  { key: 'etsy', file: 'marketplace-etsy-135w.webp' },
-  { key: 'noon', file: 'marketplace-noon-135w.webp' },
-  { key: 'takealot', file: 'market-takealot.svg' },
-] as const;
-type ChannelLogo = (typeof channelLogoAssets)[number];
-const getChannelLogos = (platform: string): ChannelLogo[] => {
-  const label = platform.toLowerCase();
-  if (label === 'india marketplaces') {
-    return channelLogoAssets.filter((logo) => ['amazon', 'flipkart', 'myntra', 'nykaa', 'ajio', 'jiomart'].includes(logo.key));
-  }
-  if (label.includes('quick-commerce portals') || label.includes('blinkit / zepto / instamart')) {
-    return channelLogoAssets.filter((logo) => ['blinkit', 'zepto', 'instamart'].includes(logo.key));
-  }
-  return channelLogoAssets.filter((logo) => {
-    if (logo.key === 'flipkart-minutes') return label.includes('flipkart minutes');
-    if (logo.key === 'flipkart') return label.includes('flipkart') && !label.includes('flipkart minutes');
-    if (logo.key === 'amazon') return label.includes('amazon');
-    if (logo.key === 'instamart') return label.includes('instamart');
-    return label.includes(logo.key);
-  });
-};
-
 if (!detail) {
   throw new Error(`Missing service page content for service ${service.number}`);
 }
@@ -93,95 +61,18 @@ if (!detail) {
     </div>
   </section>
 
-  <section class="service-detail-section service-detail-deliverables content-section section-white" aria-labelledby="service-deliverables-title">
-    <div class="page-container">
-      <header class="service-detail-section-heading">
-        <p class="service-detail-kicker">WHAT’S INCLUDED</p>
-        <h2 id="service-deliverables-title">{detail.deliverablesHeading}</h2>
-        <p>{detail.deliverablesSub}</p>
-      </header>
-      <div class="service-detail-deliverables-grid">
-        {detail.deliverables.map((item, index) => (
-          <article class="service-detail-deliverable">
-            <span class="service-detail-number">{String(index + 1).padStart(2, '0')}</span>
-            <h3>{item.title}</h3>
-            <p>{item.desc}</p>
-          </article>
-        ))}
-      </div>
-      <div class="service-detail-outcome"><strong>{detail.outcome.split(':')[0]}:</strong>{detail.outcome.split(':').slice(1).join(':')}</div>
-      <a class="service-detail-text-link service-detail-discuss-link" href="#service-enquiry"><span>Discuss this service</span> <span aria-hidden="true">→</span></a>
-    </div>
-  </section>
-
-  <section class="service-detail-section service-detail-problems content-section section-paper" aria-labelledby="service-problems-title">
-    <div class="page-container">
-      <header class="service-detail-section-heading">
-        <p class="service-detail-kicker">REAL BOTTLENECKS, PRACTICAL FIXES</p>
-        <h2 id="service-problems-title">Marketplace challenges this work helps address.</h2>
-      </header>
-      <div class="service-detail-problems-grid">
-        {detail.problems.map((item, index) => (
-          <article class="service-detail-problem">
-            <span class="service-detail-mini-label">THE SELLER HEADACHE · 0{index + 1}</span>
-            <h3>“{item.problem}”</h3>
-            <div class="service-detail-fix"><span class="service-detail-mini-label">THE GOPORTALS FIX</span><p>{item.fix}</p></div>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="service-detail-section service-detail-roadmap content-section" aria-labelledby="service-roadmap-title">
-    <div class="page-container">
-      <header class="service-detail-section-heading">
-        <p class="service-detail-kicker">HOW WE EXECUTE</p>
-        <h2 id="service-roadmap-title">How We Execute {detail.shortName}</h2>
-        <p>Clear milestones, dedicated point of contact, and full visibility inside our task management portal.</p>
-      </header>
-      <ol class="service-detail-timeline">
-        {detail.timeline.map((step, index) => (
-          <li>
-            <span class="service-detail-timeline-step">0{index + 1} · {step.step}</span>
-            <h3>{step.title}</h3>
-            <p>{step.desc}</p>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
-  <section class="service-detail-section service-detail-channels content-section section-white" aria-labelledby="service-channels-title">
-    <div class="page-container">
-      <div class="service-detail-channels-heading">
-        <header class="service-detail-section-heading">
-          <p class="service-detail-kicker">SUPPORTED CHANNELS</p>
-          <h2 id="service-channels-title">Platforms Covered Under This Service</h2>
-        </header>
-        <p class="service-detail-channel-coverage">India Marketplaces <span aria-hidden="true">•</span> 10-Min Quick Commerce <span aria-hidden="true">•</span> Global (US, UK, UAE)</p>
-      </div>
-      <ul class="service-detail-platforms">
-        {detail.platforms.map((platform) => (
-          <li title={platform}>
-            <span class="service-detail-platform-logos" aria-hidden="true">
-              {getChannelLogos(platform).map((logo) => <img src={`/sites/goportals/${logo.file}`} alt="" loading="lazy" decoding="async" />)}
-            </span>
-            <span class="sr-only">{platform}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
+  <ServiceStory index={Number(service.number) - 1} />
+  <ServiceSearchContext index={currentIndex} />
 
   <section class="service-detail-section service-detail-case content-section section-paper" aria-labelledby="service-case-title">
     <div class="page-container service-detail-case-card">
       <div>
-        <p class="service-detail-kicker">RELATED CLIENT GROWTH</p>
-        <h2 id="service-case-title">{detail.caseStudy.brand}</h2>
+        <p class="service-detail-kicker">{currentIndex < 4 ? 'RELATED CLIENT GROWTH' : 'COMPANY PROFILE CASE STUDY'}</p>
+        <h2 id="service-case-title">{currentIndex < 4 ? detail.caseStudy.brand : 'Rekha Maniyar Fashions'}</h2>
       </div>
       <div class="service-detail-case-copy">
-        <p class="service-detail-case-metric">{detail.caseStudy.metric}</p>
-        <p>{detail.caseStudy.summary}</p>
+        <p class="service-detail-case-metric">{currentIndex < 4 ? detail.caseStudy.metric : '₹6 L to ₹31.8 L monthly sales · +430% in 7 months'}</p>
+        <p>{currentIndex < 4 ? detail.caseStudy.summary : 'The 2026 company profile describes work on stock forecasting, brand registry, product information and advertising. This is a broader marketplace case example.'}</p>
         <a class="service-detail-text-link" href="/case-studies/">Explore client growth <span aria-hidden="true">→</span></a>
       </div>
     </div>
@@ -203,7 +94,7 @@ if (!detail) {
         <h2 id="service-faq-title">About {detail.shortName.replace(/^\d+\.\s*/, '')}.</h2>
       </header>
       <div class="service-detail-faq-list">
-        {detail.faqs.map((faq, index) => (
+        {serviceFaqs[currentIndex].map((faq, index) => (
           <details open={index === 0}>
             <summary>{faq.q}<span aria-hidden="true">+</span></summary>
             <p>{faq.a}</p>
@@ -215,7 +106,7 @@ if (!detail) {
 
   <section class="service-detail-bottom-cta content-section" aria-labelledby="service-bottom-cta-title">
     <div class="page-container service-detail-bottom-cta-inner">
-      <div><p class="service-detail-kicker">{service.stage} · SERVICE {service.number}</p><h2 id="service-bottom-cta-title">{detail.bottomCtaTitle}</h2></div>
+      <div><p class="service-detail-kicker">{service.stage} · SERVICE {service.number}</p><h2 id="service-bottom-cta-title">{serviceClosingTitles[currentIndex]}</h2></div>
       <a class="button" href="#service-enquiry">Start a conversation <span aria-hidden="true">→</span></a>
     </div>
   </section>
