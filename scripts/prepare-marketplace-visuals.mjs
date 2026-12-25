@@ -62,6 +62,8 @@ const serviceRows = services.map((service, index) => {
 }).join('');
 const overview = `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640"><rect width="960" height="640" rx="28" fill="#e5eddf"/><rect x="36" y="32" width="888" height="520" rx="24" fill="#103849"/><circle cx="62" cy="55" r="6" fill="#96c32c"/><circle cx="82" cy="55" r="6" fill="#77a5ae"/><circle cx="102" cy="55" r="6" fill="#77a5ae"/><rect x="56" y="76" width="848" height="458" rx="15" fill="white"/><g font-family="Arial,sans-serif"><text x="92" y="127" font-size="33" font-weight="700" fill="#103849">Marketplace services</text>${headerLogos.join('')}${serviceRows}${lowerLogos.join('')}<image href="${logo}" x="36" y="568" width="150" height="48" preserveAspectRatio="xMidYMid meet"/><text x="480" y="600" text-anchor="middle" font-size="24" font-weight="700" fill="#103849">Email: sales@goportals.co</text><text x="924" y="600" text-anchor="end" font-size="24" font-weight="700" fill="#176781">https://goportals.co/</text></g></svg>`;
 await writeFile(output + '/services-overview.svg', overview);
+await writeFile(output + '/services-overview.jpg', await sharp(Buffer.from(overview), { density: 144 })
+  .resize(1400, 933, { fit: 'fill' }).jpeg({ quality: 95, chromaSubsampling: '4:4:4' }).toBuffer());
 
 
 

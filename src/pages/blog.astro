@@ -22,13 +22,13 @@ const shortDate = (date: string) => new Intl.DateTimeFormat('en-US', { month: 's
       <div class="blog-reference-grid" id="blog-grid">
         {posts.map((post) => <a class="reference-card" href={`/blog/${post.slug}/`} data-title={post.title} data-date={post.date} data-search={`${post.title} ${post.description} ${post.category}`.toLowerCase()}>
           <div class="reference-card-art">
-            <img src={post.imageMedium} srcset={`${post.imageSmall} 480w, ${post.imageMedium} 960w, ${post.image} 1440w`} sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, (max-width: 1279px) 33vw, 25vw" width="1440" height="900" alt="" loading="lazy" />
+            <img src={post.imageVector ?? post.imageMedium} srcset={post.imageVector ? undefined : `${post.imageSmall} 480w, ${post.imageMedium} 960w, ${post.image} 1440w`} sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, (max-width: 1279px) 33vw, 25vw" width="1440" height="900" alt="" loading="lazy" />
             <span>{post.category} · {post.platform}</span>
           </div>
           <div class="reference-card-body">
             <div class="reference-card-meta"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>{post.minutes} min read</span><time datetime={post.date}>{shortDate(post.date)}</time></div>
             <h2>{post.title}</h2><p>{post.description}</p>
-            <div class="reference-card-footer"><span><b aria-hidden="true">GP</b> Editorial</span><strong>{post.platform}</strong></div>
+            <div class="reference-card-footer"><span><b aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20v-2a7 7 0 0 1 14 0v2"></path></svg></b> Editorial</span><strong>{post.platform}</strong></div>
           </div>
         </a>)}
       </div>

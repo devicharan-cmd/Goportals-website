@@ -21,6 +21,7 @@ export interface BlogPost {
   image: string;
   imageSmall: string;
   imageMedium: string;
+  imageVector?: string;
   imageAlt: string;
   sections: BlogSection[];
   faqs: { question: string; answer: string }[];
@@ -44,6 +45,7 @@ export const blogPosts: BlogPost[] = [{
   image: '/sites/goportals/blog-amazon-deal-fees-1440.webp',
   imageSmall: '/sites/goportals/blog-amazon-deal-fees-480.webp',
   imageMedium: '/sites/goportals/blog-amazon-deal-fees-960.webp',
+  imageVector: '/sites/goportals/blog-amazon-deal-fees-cover.svg',
   imageAlt: 'GoPortals guide to Amazon.in deal fees for January 2027, with a shopping deal illustration',
   sections: [
     {

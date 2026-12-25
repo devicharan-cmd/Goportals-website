@@ -39,7 +39,7 @@ const shareUrl = `https://wa.me/?text=${encodeURIComponent(post.title + ' https:
           </details>
           <div class="reference-prose">
             <h2 id="article-introduction">{post.title}</h2>
-            <img src={post.imageMedium} srcset={`${post.imageSmall} 480w, ${post.imageMedium} 960w, ${post.image} 1440w`} sizes="(max-width: 900px) 100vw, 800px" width="1440" height="900" alt={post.imageAlt} />
+            <img src={post.imageVector ?? post.imageMedium} srcset={post.imageVector ? undefined : `${post.imageSmall} 480w, ${post.imageMedium} 960w, ${post.image} 1440w`} sizes="(max-width: 900px) 100vw, 800px" width="1440" height="900" alt={post.imageAlt} />
             {post.sections.map((section, index) => <section id={sectionId(index)}>
               <h2>{section.title}</h2>
               {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
