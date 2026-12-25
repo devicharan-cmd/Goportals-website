@@ -5,19 +5,27 @@ import { marketplaceServices } from '../../../data/marketplaceServices';
 interface Props { index: number }
 const { index } = Astro.props;
 const entry = serviceSearchIntent[index];
-const labels: Record<string, string> = Object.fromEntries([
-  ...serviceOffers.map((service) => [service.href, service.body]),
-  ...marketplaceServices.map((service) => ['/services/' + service.slug + '/', service.body]),
+const destinations = Object.fromEntries([
+  ...serviceOffers.map((service) => [service.href, { label: service.body, description: service.summary }]),
+  ...marketplaceServices.map((service) => ['/services/' + service.slug + '/', { label: service.body, description: service.summary }]),
 ]);
 ---
-<section class="story-section" aria-labelledby="service-search-context">
-  <div class="story-wrap">
-    <h2 id="service-search-context">{entry.heading}</h2>
-    <p>{entry.terms}</p>
-    <h3>{entry.question}</h3>
-    <p>{entry.answer}</p>
-    <nav class="story-links" aria-label="Related support">
-      {entry.links.map((key) => <a href={searchLinkPaths[key]}>{labels[searchLinkPaths[key]] ?? key}</a>)}
+<section class="service-search-context" aria-labelledby="service-search-context-title">
+  <div class="page-container service-search-layout">
+    <div>
+      <p class="service-context-kicker">Service details</p>
+      <h2 id="service-search-context-title">{entry.heading}</h2>
+      <p>{entry.terms}</p>
+      <h3>{entry.question}</h3>
+      <p>{entry.answer}</p>
+    </div>
+    <nav class="service-related-cards" aria-label="Related services">
+      <h3>Explore related support</h3>
+      {entry.links.map((key) => {
+        const href = searchLinkPaths[key];
+        const destination = destinations[href];
+        return <a href={href}><span><strong>{destination.label}</strong><small>{destination.description}</small></span><span aria-hidden="true">→</span></a>;
+      })}
     </nav>
   </div>
 </section>

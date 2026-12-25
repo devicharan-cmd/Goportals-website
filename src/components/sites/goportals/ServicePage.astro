@@ -3,6 +3,8 @@ import { serviceOffers, siteContact } from '../../../data/website';
 import { servicePageContent } from '../../../data/servicePageContent';
 import ServiceStory from './ServiceStory.astro';
 import ServiceSearchContext from './ServiceSearchContext.astro';
+import ServiceRelatedLinks from './ServiceRelatedLinks.astro';
+import ServicePagination from './ServicePagination.astro';
 import { serviceFaqs, serviceClosingTitles } from '../../../data/serviceEditorial';
 import ContactForm from './ContactForm.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
@@ -24,8 +26,8 @@ const serviceHeadings: Record<string, string> = {
 };
 const detail = servicePageContent[Number(service.number) - 1];
 const currentIndex = Number(service.number) - 1;
-const previousService = serviceOffers[currentIndex - 1];
-const nextService = serviceOffers[currentIndex + 1];
+const previousService = serviceOffers[(currentIndex + serviceOffers.length - 1) % serviceOffers.length];
+const nextService = serviceOffers[(currentIndex + 1) % serviceOffers.length];
 if (!detail) {
   throw new Error(`Missing service page content for service ${service.number}`);
 }
@@ -64,26 +66,11 @@ if (!detail) {
   <ServiceStory index={Number(service.number) - 1} />
   <ServiceSearchContext index={currentIndex} />
 
-  <section class="service-detail-section service-detail-case content-section section-paper" aria-labelledby="service-case-title">
-    <div class="page-container service-detail-case-card">
-      <div>
-        <p class="service-detail-kicker">{currentIndex < 4 ? 'RELATED CLIENT GROWTH' : 'COMPANY PROFILE CASE STUDY'}</p>
-        <h2 id="service-case-title">{currentIndex < 4 ? detail.caseStudy.brand : 'Rekha Maniyar Fashions'}</h2>
-      </div>
-      <div class="service-detail-case-copy">
-        <p class="service-detail-case-metric">{currentIndex < 4 ? detail.caseStudy.metric : '₹6 L to ₹31.8 L monthly sales · +430% in 7 months'}</p>
-        <p>{currentIndex < 4 ? detail.caseStudy.summary : 'The 2026 company profile describes work on stock forecasting, brand registry, product information and advertising. This is a broader marketplace case example.'}</p>
-        <a class="service-detail-text-link" href="/case-studies/">Explore client growth <span aria-hidden="true">→</span></a>
-      </div>
-    </div>
-  </section>
 
   {service.number === '03' && <section class="content-section section-white">
     <div class="page-container section-stack">
       <div><p class="eyebrow">MARKETPLACE SUPPORT</p><h2>Account management by marketplace</h2></div>
-      <div class="marketplace-service-links">
-        {marketplaceServices.map((item) => <a href={`/services/${item.slug}/`}>{item.body}</a>)}
-      </div>
+      <ServiceRelatedLinks hrefs={marketplaceServices.map((item) => `/services/${item.slug}/`)} />
     </div>
   </section>}
 
@@ -111,9 +98,12 @@ if (!detail) {
     </div>
   </section>
 
-  <nav class="service-detail-pagination page-container" aria-label="Other service pages">
-    {previousService ? <a href={previousService.href}><span aria-hidden="true">←</span> <span class="service-pagination-label">{previousService.body}</span></a> : <span></span>}
-    <a href="/services/"><span class="service-pagination-label">All services</span></a>
-    {nextService ? <a href={nextService.href}><span class="service-pagination-label">{nextService.body}</span> <span aria-hidden="true">→</span></a> : <a href={siteContact.whatsapp}><span class="service-pagination-label">Talk on WhatsApp</span> <span aria-hidden="true">↗</span></a>}
-  </nav>
+  <ServicePagination
+    previous={{ label: previousService.body, href: previousService.href }}
+    next={{ label: nextService.body, href: nextService.href }}
+  />
 </div>
+
+
+
+

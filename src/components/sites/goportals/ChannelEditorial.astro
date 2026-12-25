@@ -1,67 +1,55 @@
 ---
-import '../../../styles/service-stories.css';
+import '../../../styles/service-experience.css';
+import { servicePhotos } from '../../../data/servicePhotos';
+import ServicePhoto from './ServicePhoto.astro';
 interface Props { slug: string }
 const { slug } = Astro.props;
 const amazon = slug === 'amazon-account-management';
 const flipkart = slug === 'flipkart-account-management';
-const rows = amazon ? [
+const steps = amazon ? [
   ['Catalogue', 'Check titles, attributes and variations against approved product data.'],
-  ['Account health', 'Review alerts and identify the responsible owner for each action.'],
+  ['Account health', 'Review alerts and identify the owner for each action.'],
   ['Orders and fulfilment', 'Coordinate stock and order exceptions with the brand.'],
-  ['Ads and reporting', 'Review agreed campaign data alongside availability and account issues.'],
+  ['Advertising and reporting', 'Review agreed campaign data alongside availability and account issues.'],
 ] : flipkart ? [
-  ['Everyday catalogue', 'Review product details, stock and account alerts with the brand.'],
-  ['Before an event', 'Confirm eligible products, approved prices and stock plans.'],
-  ['During an event', 'Monitor availability and record operational exceptions.'],
-  ['After an event', 'Review performance and assign unresolved actions.'],
+  ['Before the event', 'Confirm eligible products, approved prices, stock and campaign responsibilities.'],
+  ['During the event', 'Monitor availability and record operational exceptions for the responsible owner.'],
+  ['After the event', 'Review performance and assign unresolved catalogue or pricing actions.'],
 ] : [
-  ['Locations', 'Confirm the channels and locations in the agreed scope.'],
+  ['Location', 'Confirm the channels and locations in the agreed scope.'],
   ['Assortment', 'Review SKU identifiers, pack sizes and approved product information.'],
   ['Availability', 'Compare stock inputs by location and flag gaps for the responsible team.'],
-  ['Escalation', 'Record the issue, evidence, owner and next action.'],
 ];
 ---
-<section class:list={['channel-editorial', amazon ? 'channel-map' : flipkart ? 'channel-event' : 'channel-cycle']}>
-  <div class="page-container">
-    <p class="service-detail-kicker">{amazon ? 'OPERATING MAP' : flipkart ? 'EVENT READINESS' : 'LOCATION CYCLE'}</p>
-    <h2>{amazon ? 'A connected Amazon seller account' : flipkart ? 'Flipkart operations through the year' : 'Quick commerce operations, coordinated'}</h2>
-    <p>{amazon ? 'Catalogue, account health, orders and reporting influence each other. Agree responsibilities before changing a live account.' : flipkart ? 'Keep everyday operations visible alongside event preparation. Flipkart determines eligibility and participation.' : 'Availability depends on product data, location-level stock and platform workflows moving together.'}</p>
-    <div class="channel-diagram">
-      {rows.map(([label, text], i) => <article><span class="story-number">{String(i + 1).padStart(2, '0')}</span><div><h3>{label}</h3><p>{text}</p></div></article>)}
-    </div>
-    {amazon && <section class="channel-worked">
-      <p class="service-detail-kicker">ILLUSTRATIVE ACCOUNT REPORT</p><h3>Trace an issue across workstreams</h3>
-      <dl><div><dt>Signal</dt><dd>A variation is missing a size attribute.</dd></div>
-        <div><dt>Review</dt><dd>Catalogue owner checks the approved size chart.</dd></div>
-        <div><dt>Decision</dt><dd>Brand approves the correction before submission.</dd></div>
-        <div><dt>Report</dt><dd>Record the status and check the account alert at the next review.</dd></div></dl>
-    </section>}
-    {flipkart && <section class="channel-worked">
-      <p class="service-detail-kicker">ILLUSTRATIVE EVENT REVIEW</p><h3>Prepare an event decision</h3>
-      <div class="channel-event-record"><strong>Product A</strong><span>Price approved</span><span>Stock unconfirmed</span><span>Hold until the owner confirms availability</span></div>
-      <p>Record the decision before the event. Participation remains subject to Flipkart’s rules.</p>
-    </section>}
-    {!amazon && !flipkart && <section class="channel-worked">
-      <p class="service-detail-kicker">ILLUSTRATIVE LOCATION CHECK</p><h3>Separate stock gaps from listing issues</h3>
-      <dl><div><dt>Location A · SKU 1</dt><dd>Listing ready · Stock input available</dd></div>
-        <div><dt>Location B · SKU 1</dt><dd>Listing ready · Ask the stock owner about the gap</dd></div>
-        <div><dt>Location B · SKU 2</dt><dd>Listing under review · Confirm the catalogue issue first</dd></div></dl>
-    </section>}
-    <div class="story-editorial">
-      <div><h3>{amazon ? 'Keep issues in context' : flipkart ? 'Report decisions after the event' : 'Respond to exceptions'}</h3>
-      <p>{amazon ? 'A suppressed listing may reflect a missing attribute or policy issue. Record the evidence, owner and next action. Amazon decides approval and reinstatement.' : flipkart ? 'Compare the planned assortment with actual availability and record outstanding catalogue or pricing issues. Review the next actions with the brand team.' : 'Separate missing listing data from stock gaps. Share the affected SKU, location and evidence with the responsible contact. Coverage and delivery remain subject to platform arrangements.'}</p></div>
-      <aside><h4>Illustrative handoff</h4><p>Issue → owner → next action → review. Agree the review cadence and approvals with your team.</p></aside>
-    </div>
-    {amazon && <section class="market-comparison">
-      <h3>Planning for another Amazon store</h3>
-      <p>Review each destination separately before transferring listings. Store access and product requirements can differ.</p>
-      <dl>
-        <div><dt>US · Amazon.com</dt><dd>Review US product requirements, dollar pricing and fulfilment.</dd></div>
-        <div><dt>UK · Amazon.co.uk</dt><dd>Confirm UK requirements, sterling pricing and returns.</dd></div>
-        <div><dt>UAE · Amazon.ae</dt><dd>Check UAE eligibility, dirham pricing and fulfilment.</dd></div>
-      </dl>
+<section class:list={['service-experience', 'channel-experience', amazon ? 'channel-amazon' : flipkart ? 'channel-flipkart' : 'channel-quick']}>
+  <div class="experience-wrap">
+    <header class="experience-intro">
+      <div><p class="experience-kicker">{amazon ? 'Amazon operations' : flipkart ? 'Flipkart operations' : 'Quick commerce'}</p>
+        <h2>{amazon ? 'A connected Amazon seller account' : flipkart ? 'Flipkart operations through the year' : 'Quick commerce operations, coordinated'}</h2>
+        <p>{amazon ? 'Catalogue, account health, orders and reporting influence each other. Agree responsibilities before changing a live account.' : flipkart ? 'Keep everyday catalogue, stock and account checks visible alongside event preparation. Flipkart determines eligibility and participation.' : 'Availability depends on product data, location-level stock and platform workflows moving together.'}</p></div>
+      <ServicePhoto photo={servicePhotos[slug]} />
+    </header>
+    {amazon && <div class="channel-map-layout">
+      {steps.map(([title, body], i) => <article><span class="experience-kicker">Workstream {i + 1}</span><h3>{title}</h3><p>{body}</p></article>)}
+    </div>}
+    {flipkart && <div class="channel-event-layout">
+      <aside class="experience-dark"><p class="experience-kicker">Always on</p><h3>Daily account checks</h3><p>Review product details, stock, orders and account alerts with the brand. Clarify who owns each next action.</p></aside>
+      <section><h3>Event readiness</h3><ol class="experience-checklist">{steps.map(([title, body], i) => <li><span>0{i + 1}</span><div><h4>{title}</h4><p>{body}</p></div></li>)}</ol></section>
+    </div>}
+    {!amazon && !flipkart && <div class="channel-cycle-layout">
+      <section><h3>Location and assortment cycle</h3><ol class="experience-checklist">{steps.map(([title, body], i) => <li><span>0{i + 1}</span><div><h4>{title}</h4><p>{body}</p></div></li>)}</ol></section>
+      <aside class="experience-dark"><p class="experience-kicker">Exception handling</p><h3>Flag the affected SKU and location</h3><p>Separate a listing rejection from a stock gap. Share the evidence with the responsible contact and record the next action. Coverage and delivery depend on platform arrangements.</p></aside>
+    </div>}
+    <section class="channel-example">
+      <p class="experience-kicker">Illustrative example</p>
+      <h3>{amazon ? 'Trace a missing size attribute' : flipkart ? 'Decide whether a product is event-ready' : 'Separate stock gaps from listing issues'}</h3>
+      {amazon && <dl><div><dt>Signal</dt><dd>A variation is missing a size attribute.</dd></div><div><dt>Review</dt><dd>The catalogue owner checks the approved size chart.</dd></div><div><dt>Next action</dt><dd>Obtain brand approval, submit the correction and record the status. Amazon controls acceptance.</dd></div></dl>}
+      {flipkart && <dl><div><dt>Product A</dt><dd>Price approved, stock unconfirmed.</dd></div><div><dt>Decision</dt><dd>Hold the proposed promotion until the stock owner confirms availability. Participation remains subject to Flipkart’s rules.</dd></div></dl>}
+      {!amazon && !flipkart && <dl><div><dt>Location A · SKU 1</dt><dd>Listing ready, stock input available.</dd></div><div><dt>Location B · SKU 1</dt><dd>Listing ready, ask the stock owner about the gap.</dd></div><div><dt>Location B · SKU 2</dt><dd>Listing under review, confirm the catalogue issue first.</dd></div></dl>}
+    </section>
+    {amazon && <section class="channel-example"><p class="experience-kicker">International stores</p><h3>Review each destination separately</h3>
+      <dl><div><dt>US · Amazon.com</dt><dd>Review product requirements, dollar pricing and fulfilment options.</dd></div><div><dt>UK · Amazon.co.uk</dt><dd>Confirm local requirements, sterling pricing and returns.</dd></div><div><dt>UAE · Amazon.ae</dt><dd>Check eligibility, dirham pricing and fulfilment.</dd></div></dl>
       <a href="/services/amazon-global-account-management/">Explore Amazon Global support →</a>
     </section>}
-    <a class="button" href="/contact/">{amazon ? 'Discuss Amazon management' : flipkart ? 'Discuss Flipkart management' : 'Discuss quick commerce'} <span aria-hidden="true">→</span></a>
   </div>
 </section>

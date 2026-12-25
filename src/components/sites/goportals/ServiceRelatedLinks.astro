@@ -1,0 +1,20 @@
+---
+import { serviceOffers } from '../../../data/website';
+import { marketplaceServices } from '../../../data/marketplaceServices';
+import { platformGuides } from '../../../data/platformGuides';
+interface Props { hrefs: string[] }
+const { hrefs } = Astro.props;
+const destinations: Record<string, { label: string; description: string }> = Object.fromEntries([
+  ...serviceOffers.map((item) => [item.href, { label: item.body, description: item.summary }]),
+  ...marketplaceServices.map((item) => ['/services/' + item.slug + '/', { label: item.body, description: item.summary }]),
+  ...platformGuides.map((item) => ['/services/' + item.slug + '/', { label: item.name + ' support', description: item.focus + '. ' + item.review }]),
+  ['/insights/d2c-marketplace-launch-checklist/', { label: 'D2C marketplace launch checklist', description: 'Review the steps and inputs for a marketplace launch.' }],
+]);
+---
+<nav class="service-related-cards" aria-label="Related services and resources">
+  <h3>Related services and resources</h3>
+  {[...new Set(hrefs)].map((href) => {
+    const destination = destinations[href];
+    return destination && <a href={href}><span><strong>{destination.label}</strong><small>{destination.description}</small></span><span aria-hidden="true">→</span></a>;
+  })}
+</nav>

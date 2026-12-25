@@ -1,97 +1,90 @@
 ---
 import { serviceStories } from '../../../data/serviceStories';
-import { serviceEditorial } from '../../../data/serviceEditorial';
-import { platformGuides } from '../../../data/platformGuides';
-import ServiceExhibit from './ServiceExhibit.astro';
-import '../../../styles/service-compositions.css';
-import '../../../styles/service-stories.css';
+import { servicePhotos } from '../../../data/servicePhotos';
+import ServicePhoto from './ServicePhoto.astro';
+import '../../../styles/service-experience.css';
+
+interface Props { index: number }
 const { index } = Astro.props;
 const story = serviceStories[index];
-const editorial = serviceEditorial[index];
-const paths: Record<string, string> = {
-  onboarding: '/onboarding/',
-  'amazon-account-management': '/services/amazon-account-management/',
-  'flipkart-account-management': '/services/flipkart-account-management/',
-  'quick-commerce-management': '/services/quick-commerce-management/',
-};
+const serviceNames = ['Onboarding', 'Listing optimisation', 'Account management', 'Advertising', 'Custom support', 'Consultation', 'Training'];
+const photoKeys = ['onboarding', 'listing', 'account-management', 'ads-scaling', 'custom-on-demand', 'consultation', 'training'];
 ---
-<section class:list={['story-section', 'story-' + index]}>
-  <div class="story-wrap">
-    <header><p class="service-detail-kicker">SERVICE GUIDE</p><h2>{story.heading}</h2><p>{story.intro}</p></header>
-    <ServiceExhibit index={index} />
-    {index === 1 && <div class="listing-specimen">
-      <span class="specimen-image" aria-hidden="true">01</span>
-      <div><small>Illustrative product record</small><strong>Regular-fit cotton shirt</strong><span>Blue · Size M · Confirmed material</span></div>
-    </div>}
-    {index === 3 && <ol class="funnel-label" aria-label="Shopping journey"><li>Discovery</li><li>Consideration</li><li>Purchase</li></ol>}
-    {index === 6 && <div class="learning-path"><span>Assess</span><span>Practise</span><span>Review</span></div>}
-    <div class="story-scope">
-      <h3>{story.section}</h3>
-      <div class="story-items">
-        {story.labels.map((label, i) => <article><span class="story-number">{String(i + 1).padStart(2, '0')}</span><div><h4>{label}</h4><p>{story.notes[i]}</p></div></article>)}
+
+<section class:list={['service-experience', 'experience-' + index]} aria-labelledby="experience-heading">
+  <div class="experience-wrap">
+    <header class="experience-intro">
+      <div><p class="experience-kicker">{serviceNames[index]}</p><h2 id="experience-heading">{story.heading}</h2><p>{story.intro}</p>
+        {index === 6 && <div class="onboarding-intro-detail">
+          <p>Ecommerce marketplace training helps in-house teams practise catalogue updates, seller account checks and campaign reporting. Build familiarity with Amazon and Flipkart workflows using role-based exercises, operating procedures and daily checklists.</p>
+        </div>}
+        {index === 5 && <div class="onboarding-intro-detail">
+          <p>Marketplace consultation helps brands compare channel opportunities, review existing seller accounts and prioritise launch or growth decisions. An ecommerce audit can surface catalogue, advertising and margin questions to investigate before committing resources to a new marketplace.</p>
+        </div>}
+        {index === 4 && <div class="onboarding-intro-detail">
+          <p>Custom marketplace support can focus on a specific listing issue, catalogue update or seller account concern. Share the affected products, relevant notices and desired outcome so the scope and next actions can be agreed before work begins.</p>
+        </div>}
+        {index === 3 && <div class="onboarding-intro-detail">
+          <p>Marketplace advertising management connects keyword targeting, bids and budgets with product availability. For Amazon and Flipkart campaigns, review search terms and attributed sales alongside spend to identify where to adjust targeting and where further testing is useful.</p>
+        </div>}
+        {index === 2 && <div class="onboarding-intro-detail">
+          <p>Marketplace account management brings seller account health, catalogue accuracy, pricing and order issues into one review process. For Amazon and Flipkart accounts, agree who handles alerts, stock updates and reporting so your team can prioritise open actions.</p>
+        </div>}
+        {index === 1 && <div class="onboarding-intro-detail">
+          <p>For Amazon and Flipkart listing optimisation, align product titles, search terms, category attributes and images with the information shoppers need. Review size, colour and pack variations together so each catalogue entry accurately represents the product.</p>
+        </div>}
+        {index === 0 && <div class="onboarding-intro-detail">
+          <p>For Amazon seller registration or Flipkart marketplace setup, prepare business and bank details, applicable tax documents, product listings and a fulfilment plan. For international expansion, review each destination’s eligibility separately.</p>
+          <p>Explore <a href="/services/listing/">listing and catalogue management</a> and <a href="/services/account-management/">marketplace account management</a> for ongoing support.</p>
+        </div>}
       </div>
-      {index === 0 && <aside class="readiness-panel"><h4>Document review</h4><p>Check that the legal name, bank details and applicable tax records agree. Prepare product and brand documents for the selected channel.</p></aside>}
-      {index === 1 && <aside class="readiness-panel"><h4>Quality check</h4><p>Confirm factual accuracy, image requirements and variant relationships before submission.</p></aside>}
-    </div>
-    {index === 2 && <section class="story-matrix">
-      <h3>Daily, weekly and monthly responsibilities</h3>
-      <p>Illustrative cadence. Agree frequency and ownership for your account.</p>
-      <dl>
-        <div><dt>Daily · Operations</dt><dd>Review account alerts and stock inputs. Record issues for the responsible owner.</dd></div>
-        <div><dt>Weekly · Catalogue</dt><dd>Prioritise listing corrections and confirm product data with the brand.</dd></div>
-        <div><dt>Monthly · Brand lead</dt><dd>Review performance, open issues and decisions for the next cycle.</dd></div>
-      </dl>
+      <ServicePhoto photo={servicePhotos[photoKeys[index]]} />
+    </header>
+
+    {index === 0 && <div class="experience-readiness">
+      <section><h3>Launch readiness checklist</h3>
+        <ol class="experience-checklist">{story.labels.map((label, i) => <li><span>{String(i + 1).padStart(2, '0')}</span><div><h4>{label}</h4><p>{story.notes[i]}</p></div></li>)}</ol>
+      </section>
+      <aside class="experience-dark"><p class="experience-kicker">Document review</p><h3>Check the details before applying</h3><p>Match the legal business name, bank details and applicable tax records. Keep brand authorisation and product information ready for the selected channel.</p><p>{story.caveat}</p></aside>
+    </div>}
+
+    {index === 1 && <div class="experience-listing">
+      <section class="experience-product"><p class="experience-kicker">Illustrative listing</p><h3>Product record anatomy</h3>
+        <div class="experience-product-grid">
+          <dl>{story.labels.map((label, i) => <div><dt>{label}</dt><dd>{story.notes[i]}</dd></div>)}</dl>
+        </div>
+      </section>
+      <aside class="experience-dark"><p class="experience-kicker">Quality check</p><h3>Before submission</h3><p>Confirm the title, material, colour and size against the approved product record. Check that each variation uses the correct image.</p></aside>
+      <div class="experience-before"><div><p class="experience-kicker">Before</p><h4>Cotton shirt</h4><p>The title leaves out fit, colour and size.</p></div><div><p class="experience-kicker">After · illustrative</p><h4>Regular-fit cotton shirt</h4><p>Blue · Size M. Use only verified product attributes.</p></div></div>
+    </div>}
+
+    {index === 2 && <div class="experience-cadence">
+      <section><h3>Operating cadence</h3><div class="experience-rows">{story.labels.map((label, i) => <article><h4>{label}</h4><p>{story.notes[i]}</p></article>)}</div></section>
+      <aside class="experience-report"><p class="experience-kicker">Illustrative report</p><h3>One issue, one owner</h3><dl><div><dt>Issue</dt><dd>Missing size chart</dd></div><div><dt>Owner</dt><dd>Catalogue team</dd></div><div><dt>Next action</dt><dd>Confirm the approved chart with the brand</dd></div><div><dt>Status</dt><dd>Awaiting approval</dd></div></dl></aside>
+    </div>}
+
+    {index === 3 && <section class="experience-funnel"><div><p class="experience-kicker">Campaign review</p><h3>From discovery to purchase</h3><p>Review targeting, product readiness and attributed results together before changing spend.</p></div>
+      <ol>{story.labels.map((label, i) => <li><strong>{label}</strong><span>{story.notes[i]}</span></li>)}</ol>
     </section>}
-    {index === 1 && <section class="story-matrix">
-      <h3>Illustrative before and after</h3>
-      <dl>
-        <div><dt>Before · Cotton shirt</dt><dd>The title leaves out the fit, colour and size.</dd></div>
-        <div><dt>After · Regular-fit cotton shirt</dt><dd>Blue, size M. Confirm each attribute against the approved product record.</dd></div>
-      </dl>
-    </section>}
-    {index === 5 && <section class="story-matrix">
-      <h3>Turn questions into decisions</h3>
-      <dl>
-        <div><dt>Channel fit</dt><dd>Compare customer fit with the effort needed to prepare the catalogue.</dd></div>
-        <div><dt>Operational readiness</dt><dd>Check stock and fulfilment ownership before committing to a launch.</dd></div>
-        <div><dt>Marketing priorities</dt><dd>Review available measurement and budget before proposing a test.</dd></div>
-      </dl>
-    </section>}
-    {index === 6 && <section class="story-matrix">
-      <h3>Practice by skill level</h3>
-      <dl>
-        <div><dt>Foundation</dt><dd>Identify account responsibilities and the inputs needed for a listing.</dd></div>
-        <div><dt>Working practice</dt><dd>Review a product record, flag a missing attribute and prepare a correction.</dd></div>
-        <div><dt>Review</dt><dd>Explain the decision, check the evidence and record the next owner.</dd></div>
-      </dl>
-    </section>}
-    {index === 2 && <nav class="story-links" aria-label="Marketplace operations">
-      {platformGuides.map((guide) => <a href={'/services/' + guide.slug + '/'}>{guide.name}</a>)}
-      {['amazon-account-management', 'flipkart-account-management', 'quick-commerce-management'].map((slug) => <a href={paths[slug]}>{slug.replaceAll('-', ' ')}</a>)}
-    </nav>}
-    {index === 4 && <details class="story-note"><summary>Choose a task to discuss</summary>
-      <p>Reinstatement questions, catalogue corrections, creative briefs and research can be scoped individually. Platform decisions remain with the platform.</p>
-    </details>}
-    {index === 4 && <section class="story-matrix">
-      <h3>Agree the brief and sign-off</h3>
-      <dl>
-        <div><dt>Before work</dt><dd>Share the affected products or account issue and the desired result.</dd></div>
-        <div><dt>Quote</dt><dd>Confirm deliverables, dependencies, approvals and the proposed quote.</dd></div>
-        <div><dt>Acceptance</dt><dd>Review the delivered work against the agreed criteria and record open actions.</dd></div>
-      </dl>
-    </section>}
-    <div class="story-journey">
-      <h3>{story.journey}</h3>
-      <ol>{story.steps.map((step) => <li>{step}</li>)}</ol>
-    </div>
-    <div class="story-editorial">
-      <div><h3>{editorial.heading}</h3><p>{editorial.body}</p></div>
-      <aside><h4>{editorial.panel}</h4><p>{editorial.example}</p></aside>
-    </div>
-    {index === 3 ? <details class="story-note"><summary>Advertising metric definitions</summary><p>{story.caveat}</p></details> : <p class="story-note">{story.caveat}</p>}
-    <nav class="story-links" aria-label="Related services">
-      {story.links.map((slug) => <a href={paths[slug] ?? '/services/' + slug + '/'}>{slug.replaceAll('-', ' ')} →</a>)}
-    </nav>
-    <a class="button" href="#service-enquiry">{story.cta} <span aria-hidden="true">→</span></a>
+
+    {index === 4 && <section class="experience-tasks"><h3>Choose a focused task</h3><div class="experience-task-grid">{story.labels.map((label, i) => <article><span>{String(i + 1).padStart(2, '0')}</span><h4>{label}</h4><p>{story.notes[i]}</p></article>)}</div></section>}
+
+    {index === 5 && <div class="experience-decisions">
+      <section><h3>Questions to bring</h3><div class="experience-rows">{story.labels.map((label, i) => <article><h4>{label}</h4><p>{story.notes[i]}</p></article>)}</div></section>
+      <aside class="experience-report"><p class="experience-kicker">Illustrative decision</p><h3>Launch or resolve gaps first?</h3><p>Compare catalogue completeness and stock readiness. If specifications are missing, assign the catalogue owner to confirm the product file before expansion.</p></aside>
+    </div>}
+
+    {index === 6 && <section class="experience-learning"><h3>Learning paths by role</h3><div class="experience-task-grid">{story.labels.map((label, i) => <article><p class="experience-kicker">Role {i + 1}</p><h4>{label}</h4><p>{story.notes[i]}</p></article>)}</div><p>Practise with a product record, an account alert or a reporting example suited to the team’s experience. Review the decision and its evidence together.</p></section>}
+
+    <section class="experience-journey"><h3>{story.journey}</h3><ol>{story.steps.map((step, i) => <li><span>{String(i + 1).padStart(2, '0')}</span><strong>{step}</strong></li>)}</ol></section>
+    <p class="experience-note">{story.caveat}</p>
   </div>
 </section>
+
+
+
+
+
+
+
+

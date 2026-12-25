@@ -96,3 +96,26 @@ test('contact form accepts international phone text and clears only after a matc
   confirmation.querySelector('[data-contact-success-close]').click();
   assert.equal(confirmation.open, false);
 });
+
+test('blog enquiry uses the contact endpoint and shows confirmation only after a matching save response', async (t) => {
+  const { document, window } = await page(t, '/blog/amazon-india-deal-fees-2027/');
+  const form = document.querySelector('[data-contact-form]');
+  const phone = form.querySelector('[name="phone"]');
+  const email = form.querySelector('[name="email"]');
+  const confirmation = document.querySelector('[data-contact-success-dialog]');
+  assert.match(form.getAttribute('action'), /^https:\/\/script\.google\.com\/macros\/s\//);
+  assert.equal(form.target, document.querySelector('.contact-form-response').name);
+  assert.equal(phone.required, true);
+  phone.value = '+44 123 456 789';
+  email.value = 'test@example.com';
+  form.querySelector('[data-started-at]').value = String(Date.now() - 2000);
+  form.dispatchEvent(new window.Event('submit', { bubbles: true, cancelable: true }));
+  assert.equal(confirmation.open, false);
+  window.dispatchEvent(new window.MessageEvent('message', {
+    origin: 'https://n-test.script.googleusercontent.com',
+    data: { type: 'goportals-contact-result', requestId: form.querySelector('[data-request-id]').value, ok: true },
+  }));
+  assert.equal(phone.value, '');
+  assert.equal(email.value, '');
+  assert.equal(confirmation.open, true);
+});

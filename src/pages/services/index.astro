@@ -2,8 +2,6 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/sites/goportals/PageHero.astro';
 import WhereWeSell from '../../components/sites/goportals/WhereWeSell.astro';
-import MarketSearchContext from '../../components/sites/goportals/MarketSearchContext.astro';
-import BuyerServiceGuide from '../../components/sites/goportals/BuyerServiceGuide.astro';
 import { serviceOffers } from '../../data/website';
 import { marketplaceServices } from '../../data/marketplaceServices';
 
@@ -70,7 +68,7 @@ const marketplaceCardLogos: Record<string, { name: string; file: string }[]> = {
 };
 ---
 <BaseLayout title="E-commerce Marketplace Services" description="Explore GoPortals marketplace services for onboarding, product listing optimization, account management, advertising, consultation and training." canonicalPath="/services/">
-  <PageHero eyebrow="OUR SERVICES" title="Marketplace expertise for every stage of growth." breadcrumb="Services" description="From marketplace listings and account operations to advertising, SEO and brand guidance, choose the support your business needs." theme="services" showAudiences={true} />
+  <PageHero eyebrow="OUR SERVICES" title="Marketplace expertise for every stage of growth." breadcrumb="Services" description="From marketplace listings and account operations to advertising, SEO and brand guidance, choose the support your business needs." theme="services" image="marketplace-visuals/services-hero.svg" imageAlt="Illustrative GoPortals marketplace workspace for onboarding, catalogue management and advertising" showAudiences={true} />
   <section id="services" class="services-directory-section services-showcase">
     <div class="services-showcase-container">
       <header class="services-showcase-heading">
@@ -117,8 +115,6 @@ const marketplaceCardLogos: Record<string, { name: string; file: string }[]> = {
     </div>
   </section>
   <WhereWeSell />
-  <MarketSearchContext />
-  <BuyerServiceGuide />
   <section class="content-section section-white marketplace-cards-section" aria-labelledby="marketplace-cards-title">
     <div class="page-container section-stack">
       <div><p class="eyebrow">MARKETPLACE SUPPORT</p><h2 id="marketplace-cards-title">Explore services by marketplace</h2></div>
@@ -128,9 +124,34 @@ const marketplaceCardLogos: Record<string, { name: string; file: string }[]> = {
             {marketplaceCardLogos[service.slug].map((logo) => <img src={`/sites/goportals/${logo.file}`} alt={logo.name} width="135" height="64" loading="lazy" decoding="async" />)}
           </span>
           <span class="marketplace-card-title">{service.body}</span>
+          <span class="marketplace-card-description">{service.description}</span>
           <span class="marketplace-card-action">Explore service <span aria-hidden="true">→</span></span>
         </a>)}
       </nav>
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .services-showcase {
+    padding-block: clamp(32px, 4vw, 64px);
+  }
+
+  .marketplace-cards-section .marketplace-card {
+    padding: clamp(22px, 2.2vw, 34px);
+    gap: 16px;
+    min-height: 250px;
+  }
+  .marketplace-cards-section .marketplace-card-logos img {
+    width: clamp(70px, 6.5vw, 104px);
+    height: 46px;
+  }
+  .marketplace-cards-section .marketplace-card-title { font-size: clamp(22px, 1.8vw, 28px); }
+  .marketplace-card-description { color: #425e69; font-size: 16px; line-height: 1.55; }
+  .marketplace-cards-section .marketplace-card-action { font-size: 16px; padding-top: 6px; }
+  @media (max-width: 760px) {
+    .marketplace-cards-section .marketplace-card { min-height: 0; padding: 20px; gap: 12px; }
+  }
+</style>
+
+

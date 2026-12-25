@@ -20,7 +20,7 @@ export default defineConfig({
     '/training/': '/services/training/',
     '/custom-on-demand/': '/services/custom-on-demand/',
   },
-  server: { port: 4321, strictPort: true },
+  server: { host: '127.0.0.1', port: 4321, strictPort: true },
   build: { inlineStylesheets: 'always' },
   devToolbar: { enabled: false },
 });

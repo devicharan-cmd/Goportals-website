@@ -2,7 +2,7 @@
 import { siteContact } from '../../../data/website';
 
 interface Props {
-  variant?: 'contact' | 'service-audit';
+  variant?: 'contact' | 'service-audit' | 'blog';
   service?: string;
 }
 
@@ -12,13 +12,19 @@ const endpointConfigured = /^https:\/\/script\.google\.com\/macros\/s\/[^/?#]+\/
 const responseTarget = `goportals-contact-response-${variant}`;
 
 ---
-<form class="contact-form" id="contact-form" data-contact-form aria-label="GoPortals enquiry form" action={endpointConfigured ? contactEndpoint : undefined} method="post" target={responseTarget}>
-  <div class="form-heading"><p class="eyebrow">START WITH A CONVERSATION</p><h2>Tell us where you want to grow.</h2><p>Share a few details and we’ll show you what a first discussion can cover.</p></div>
+<form class={variant === 'blog' ? 'reference-contact-form' : 'contact-form'} id="contact-form" data-contact-form aria-label="GoPortals enquiry form" action={endpointConfigured ? contactEndpoint : undefined} method="post" target={responseTarget}>
+  {variant !== 'blog' && <div class="form-heading"><p class="eyebrow">START WITH A CONVERSATION</p><h2>Tell us where you want to grow.</h2><p>Share a few details and we’ll show you what a first discussion can cover.</p></div>}
   <input type="hidden" name="requestId" data-request-id />
   <input type="hidden" name="startedAt" data-started-at />
   {variant === 'service-audit' && service && <input type="hidden" name="service" value={service} />}
   <div class="form-honeypot" aria-hidden="true"><input type="text" name="companyWebsite" tabindex="-1" autocomplete="off" data-honeypot /></div>
-  {variant === 'service-audit' ? (
+  {variant === 'blog' ? (
+    <>
+      <label for="blog-contact-email">Email address<input id="blog-contact-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" /></label>
+      <label for="blog-contact-phone">Contact number *<input id="blog-contact-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+91 98765 43210" required aria-describedby="phone-error" /><span class="field-error" id="phone-error"></span></label>
+      <label for="blog-contact-message">Message <small>(optional)</small><textarea id="blog-contact-message" name="message" rows="3" placeholder="Tell us about your marketplace needs"></textarea></label>
+    </>
+  ) : variant === 'service-audit' ? (
     <div class="form-grid service-audit-form-grid">
       <div class="form-field"><label class="field-label" for="contact-name">Your Name</label><input id="contact-name" name="name" autocomplete="name" placeholder="e.g. Rohan Sharma" /></div>
       <div class="form-field"><label class="field-label" for="contact-brand">Brand / Store Name</label><input id="contact-brand" name="brandName" autocomplete="organization" placeholder="e.g. NaturePure Foods" /></div>
@@ -54,6 +60,6 @@ const responseTarget = `goportals-contact-response-${variant}`;
   ) : (
     <p class="form-privacy">This form is not connected yet. Contact us by <a href={siteContact.emailHref}>email</a> or <a href={siteContact.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a>.</p>
   )}
-  <div class="form-actions"><button class="button" type="submit" data-form-submit disabled={!endpointConfigured}>{variant === 'service-audit' ? 'Book Free Service Audit' : 'Submit enquiry'} <span class="button-icon" aria-hidden="true">→</span></button>{variant === 'contact' && <button class="contact-form-close" type="button" data-contact-modal-close>Close</button>}<p class="form-status" id="form-status" role="status" aria-live="polite"></p></div>
+  {variant === 'blog' ? <><button class="reference-primary" type="submit" data-form-submit disabled={!endpointConfigured}>Request call back</button><p class="reference-form-status" id="form-status" role="status" aria-live="polite"></p></> : <div class="form-actions"><button class="button" type="submit" data-form-submit disabled={!endpointConfigured}>{variant === 'service-audit' ? 'Book Free Service Audit' : 'Submit enquiry'} <span class="button-icon" aria-hidden="true">→</span></button>{variant === 'contact' && <button class="contact-form-close" type="button" data-contact-modal-close>Close</button>}<p class="form-status" id="form-status" role="status" aria-live="polite"></p></div>}
 </form>
 <iframe class="contact-form-response" name={responseTarget} title="Enquiry submission response" tabindex="-1" aria-hidden="true"></iframe>

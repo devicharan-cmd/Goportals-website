@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { blogPosts, formatBlogDate, type BlogPost } from '../../data/blogPosts';
+import { siteContact } from '../../data/website';
+import { insightGuides } from '../../data/insightGuides';
+import ContactForm from '../../components/sites/goportals/ContactForm.astro';
+import '../../styles/blog.css';
+
+export function getStaticPaths() {
+  return blogPosts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+interface Props { post: BlogPost }
+const { post } = Astro.props;
+const sectionId = (index: number) => `section-${index + 1}`;
+const shareUrl = `https://wa.me/?text=${encodeURIComponent(post.title + ' https://goportals.co/blog/' + post.slug + '/')}`;
+---
+<BaseLayout title={post.title} description={post.description} canonicalPath={`/blog/${post.slug}/`} ogImage={post.image} ogImageAlt={post.imageAlt} ogType="article" article={{ headline: post.title, datePublished: post.date, description: post.description }}>
+  <div class="blog-reference blog-detail">
+    <div class="blog-shell">
+      <a class="blog-back" href="/blog/">← <span>Back to Insights &amp; Articles</span></a>
+      <header class="reference-article-header">
+        <div class="reference-tags"><span>{post.category}</span><strong>{post.platform}</strong><small>◷ {post.minutes} min read</small></div>
+        <h1>{post.title}</h1>
+        <p>{post.description}</p>
+        <div class="reference-byline">
+          <div class="reference-author"><b aria-hidden="true">GP</b><div><strong>GoPortals Editorial</strong><small><time datetime={post.date}>{formatBlogDate(post.date)}</time> · {post.minutes} min read</small></div></div>
+          <a class="reference-share" href={shareUrl} target="_blank" rel="noopener noreferrer">↗ Share Article</a>
+        </div>
+      </header>
+      <div class="reference-article-grid">
+        <article class="reference-article-main">
+          <details class="reference-toc" open>
+            <summary>▤ &nbsp; Table of Contents <span>{post.sections.length + 2} sections</span></summary>
+            <nav aria-label="Table of contents">
+              <a href="#article-introduction">{post.title}</a>
+              {post.sections.map((section, index) => <a href={`#${sectionId(index)}`}>{section.title}</a>)}
+              <a href="#faqs">Frequently asked questions</a>
+            </nav>
+          </details>
+          <div class="reference-prose">
+            <h2 id="article-introduction">{post.title}</h2>
+            <img src={post.imageMedium} srcset={`${post.imageSmall} 480w, ${post.imageMedium} 960w, ${post.image} 1440w`} sizes="(max-width: 900px) 100vw, 800px" width="1440" height="900" alt={post.imageAlt} />
+            {post.sections.map((section, index) => <section id={sectionId(index)}>
+              <h2>{section.title}</h2>
+              {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+              {section.table && <div class="blog-table-wrap" tabindex="0" role="region" aria-label={section.title}><table><thead><tr>{section.table.headings.map((heading) => <th scope="col">{heading}</th>)}</tr></thead><tbody>{section.table.rows.map((row) => <tr>{row.map((cell) => <td>{cell}</td>)}</tr>)}</tbody></table></div>}
+              {section.bullets && <ol>{section.bullets.map((bullet) => <li>{bullet}</li>)}</ol>}
+            </section>)}
+            <section id="faqs"><h2>Frequently asked questions</h2>{post.faqs.map((faq) => <div><h3>{faq.question}</h3><p>{faq.answer}</p></div>)}</section>
+            <section><h2>Sources and related services</h2><ul>{post.sources.map((source) => <li><a href={source.href}>{source.label}</a></li>)}{post.related.map((link) => <li><a href={link.href}>{link.label}</a></li>)}</ul></section>
+            <section><h2>Talk to GoPortals</h2><p>Discuss your marketplace account, listings and advertising priorities with our team.</p><a href="/contact/">Contact our team →</a></section>
+          </div>
+          <div class="reference-article-nav">
+            {blogPosts.filter((item) => item.slug !== post.slug).slice(0, 2).map((item) => <a href={`/blog/${item.slug}/`}>Read article →<strong>{item.title}</strong></a>)}
+            <a href="/blog/">All articles →</a>
+          </div>
+        </article>
+        <aside class="reference-sidebar">
+          <div class="reference-side-card">
+            <span class="reference-side-tag">NEED HELP CALL US</span>
+            <h2>Speak with an Expert</h2>
+            <p>Share your contact details and our team will reach out.</p>
+            <ContactForm variant="blog" />
+            <div class="reference-or">OR</div>
+            <a class="reference-whatsapp" href={siteContact.whatsapp} target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.3-4.6A8.5 8.5 0 1 1 20.5 11.5Z"/><path d="M8.5 7.5c-.8.6-.7 2.2.7 4.1 1.5 2 3.8 3.6 5.1 3.4.8-.1 1.7-1 1.8-1.7l-2.5-1.2-1 1c-1.5-.7-2.7-1.8-3.4-3.1l.8-1.1-.9-1.8Z"/></svg>Message us on WhatsApp</a>
+            <a class="reference-side-link" href={siteContact.phoneHref}>Call {siteContact.phone}</a>
+          </div>
+          <section class="reference-side-card"><h2>Related Case Studies</h2><a href="/case-studies/">Explore client growth →</a></section>
+          <section class="reference-side-card"><h2>More Articles</h2>{insightGuides.map((guide) => <a class="reference-side-link" href={`/insights/${guide.slug}/`}>{guide.title}</a>)}</section>
+        </aside>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

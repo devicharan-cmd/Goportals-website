@@ -1,0 +1,31 @@
+---
+interface Props {
+  photo: { file: string; alt: string };
+}
+const { photo } = Astro.props;
+const hasPhoto = ['onboarding', 'listing', 'account-management', 'ads-scaling', 'custom-on-demand', 'consultation', 'training'].includes(photo.file);
+const src = '/sites/goportals/marketplace-visuals/' + photo.file + (hasPhoto ? '-photo.webp' : '.svg');
+---
+<figure class="service-photo">
+  <div class="service-photo-frame">
+    <img src={src} alt={photo.alt} width="960" height="640" loading="lazy" decoding="async" />
+    {hasPhoto && <>
+      <a class="illustration-email" href="mailto:sales@goportals.co" aria-label="Email sales at GoPortals"></a>
+      <a class="illustration-site" href="https://goportals.co/" aria-label="GoPortals homepage"></a>
+    </>}
+  </div>
+  <figcaption>{photo.alt} <span>· Illustrative workflow · Sample data</span></figcaption>
+</figure>
+
+<style>
+  .service-photo-frame { position: relative; }
+  .illustration-email, .illustration-site { position: absolute; bottom: 0; height: 12%; }
+  .illustration-email { left: 33%; width: 33%; }
+  .illustration-site { right: 2%; width: 25%; }
+  .illustration-email:focus-visible, .illustration-site:focus-visible { outline: 2px solid #176781; outline-offset: -2px; }
+</style>
+
+
+
+
+

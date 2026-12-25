@@ -1,5 +1,6 @@
 ---
 import Breadcrumbs from './Breadcrumbs.astro';
+
 import { journalHeroImageSrcset, journalHeroImageSizes } from '../../../data/journalHeroImage';
 
 interface Props {
@@ -67,16 +68,21 @@ const servicesAudiences = [
       </>}
       {theme !== 'about' && <div class="hero-actions"><a class="button button-arrow hero-audit-button" href="/contact/"><span class="eyebrow-dot hero-audit-dot" aria-hidden="true"></span><span>Contact us</span><span class="button-icon" aria-hidden="true">→</span></a><a class="underlined-link" href="/case-studies/">Explore client growth <span aria-hidden="true">→</span></a></div>}
     </div>
-    {image && <figure class="page-hero-visual">
+    {theme === 'services' && <figure class="page-hero-visual">
+      <img src="/sites/goportals/marketplace-visuals/services-overview.svg" alt="GoPortals services include onboarding, catalogue, account management, advertising, custom support, consultation and training. Marketplace logos and contact details accompany the service list." width="960" height="640" fetchpriority="high" />
+      <a class="workspace-home-link" href="https://goportals.co/" aria-label="GoPortals homepage"></a>
+      <a class="workspace-email-link" href="mailto:sales@goportals.co" aria-label="Email sales at GoPortals"></a>
+    </figure>}
+    {theme !== 'services' && image && <figure class="page-hero-visual">
       <picture>
         {image === 'mosaic-packing.jpg' && <source type="image/webp" srcset={journalHeroImageSrcset} sizes={journalHeroImageSizes} />}
         <img src={`/sites/goportals/${image}`} alt={imageAlt} width="1200" height="900" fetchpriority="high" />
       </picture>
       {visualLabel && <figcaption>{visualLabel}</figcaption>}
-      <span class="visual-index" aria-hidden="true">G / P</span>
+      {theme !== 'services' && <span class="visual-index" aria-hidden="true">G / P</span>}
     </figure>}
     {theme === 'about' && <div class="hero-actions page-hero-actions-below"><a class="button button-arrow hero-audit-button" href="/contact/"><span class="eyebrow-dot hero-audit-dot" aria-hidden="true"></span><span>Contact us</span><span class="button-icon" aria-hidden="true">→</span></a><a class="underlined-link" href="/case-studies/">Explore client growth <span aria-hidden="true">→</span></a></div>}
-    {!image && <div class="page-hero-wordmark" aria-hidden="true"><img src="/sites/goportals/puzzle.svg" alt="" width="90" height="90" /><span>Go beyond<br />limit.</span></div>}
+    {theme !== 'services' && !image && <div class="page-hero-wordmark" aria-hidden="true"><img src="/sites/goportals/puzzle.svg" alt="" width="90" height="90" /><span>Go beyond<br />limit.</span></div>}
     {theme === 'services' && showAudiences && <div class="services-audiences">
       <p class="eyebrow services-audiences-label">WHO WE WORK WITH</p>
       <div class="services-audience-grid">
@@ -89,3 +95,38 @@ const servicesAudiences = [
     </div>}
   </div>
 </section>
+
+<style>
+  @media (min-width: 901px) {
+    .theme-services .page-hero-grid {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+      column-gap: clamp(28px, 4vw, 64px);
+    }
+  }
+
+  .workspace-home-link, .workspace-email-link {
+    position: absolute;
+    bottom: 2%;
+    height: 9%;
+    border-radius: 4px;
+  }
+  .workspace-home-link { right: 3%; width: 25%; }
+  .workspace-email-link { left: 32%; width: 36%; }
+  .workspace-home-link:focus-visible, .workspace-email-link:focus-visible {
+    outline: 2px solid #176781;
+    outline-offset: 2px;
+  }
+
+  .theme-services .page-hero-visual {
+    aspect-ratio: 3 / 2;
+    min-height: 0;
+    border-radius: 18px;
+    align-self: start;
+  }
+</style>
+
+
+
+
+
+

@@ -21,6 +21,7 @@ interface Props {
   ogImage?: string;
   ogImageAlt?: string;
   ogType?: 'website' | 'article';
+  article?: { headline: string; datePublished: string; description: string };
 }
 
 const { title: suppliedTitle, description: suppliedDescription, canonicalPath = Astro.url.pathname, ogImage = '/sites/goportals/challenge-launch.jpg', ogImageAlt = 'Marketplace products being prepared for launch', ogType = 'website' } = Astro.props;
@@ -37,6 +38,7 @@ const pageService = [
 ].find((service) => service.href === canonicalPath);
 const platformGuide = platformGuides.find((guide) => '/services/' + guide.slug + '/' === canonicalPath);
 const pageImage = `${site}${ogImage}`;
+const article = Astro.props.article;
 const structuredData = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -63,6 +65,7 @@ const structuredData = {
     },
     { '@type': 'WebSite', '@id': `${site}/#website`, url: `${site}/`, name: 'GoPortals', publisher: { '@id': `${site}/#organization` }, inLanguage: 'en-IN' },
     { '@type': 'WebPage', '@id': `${canonical}#webpage`, url: canonical, name: fullTitle, description, isPartOf: { '@id': `${site}/#website` }, primaryImageOfPage: { '@type': 'ImageObject', url: pageImage }, inLanguage: 'en-IN' },
+    ...(article ? [{ '@type': 'BlogPosting', '@id': `${canonical}#article`, headline: article.headline, description: article.description, datePublished: article.datePublished, dateModified: article.datePublished, image: [pageImage], mainEntityOfPage: { '@id': `${canonical}#webpage` }, author: { '@id': `${site}/#organization` }, publisher: { '@id': `${site}/#organization` }, inLanguage: 'en-IN' }] : []),
     ...(pageService ? [{ '@type': 'Service', '@id': `${canonical}#service`, name: pageService.body, description: pageService.summary, url: canonical, provider: { '@id': `${site}/#organization` }, areaServed: ['India', 'United States', 'United Kingdom', 'United Arab Emirates'] }] : []),
     ...(platformGuide ? [{ '@type': 'Service', '@id': `${canonical}#service`, name: platformDepth[platformGuide.slug].title, description: platformDepth[platformGuide.slug].description, url: canonical, provider: { '@id': `${site}/#organization` } }] : []),
   ],

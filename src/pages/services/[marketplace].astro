@@ -5,6 +5,10 @@ import { marketplaceServices } from '../../data/marketplaceServices';
 import { platformGuides } from '../../data/platformGuides';
 import PlatformGuidePage from '../../components/sites/goportals/PlatformGuidePage.astro';
 import ChannelEditorial from '../../components/sites/goportals/ChannelEditorial.astro';
+import ServicePagination from '../../components/sites/goportals/ServicePagination.astro';
+import { channelPagination } from '../../data/channelPagination';
+import '../../styles/service-experience.css';
+import ServiceRelatedLinks from '../../components/sites/goportals/ServiceRelatedLinks.astro';
 import '../../styles/service-stories.css';
 import '../../styles/channel-compositions.css';
 
@@ -63,22 +67,16 @@ const path = `/services/${guide?.slug ?? service?.slug}/`;
       <div class="service-detail-faq-list">
         {service.questions.map((item) => <details><summary>{item.question}<span aria-hidden="true">+</span></summary><p>{item.answer}</p></details>)}
       </div>
-      <nav class="marketplace-service-links" aria-label="Related marketplace services">
-        <a href="/services/account-management/">Marketplace account management</a>
-        <a href="/services/listing/">Listing optimization</a>
-        <a href="/services/ads-scaling/">Marketplace advertising</a>
-        {marketplaceServices.filter((item) => item.slug !== service.slug).map((item) => <a href={`/services/${item.slug}/`}>{item.body}</a>)}
-      </nav>
+      <ServiceRelatedLinks hrefs={['/services/account-management/', '/services/listing/', '/services/ads-scaling/', ...marketplaceServices.filter((item) => item.slug !== service.slug).map((item) => `/services/${item.slug}/`)]} />
     </div>
   </section>
   <section class="story-section channel-close">
     <div class="story-wrap">
       <p class="story-note">Platform eligibility and approvals remain with the platform. Confirm scope and responsibilities before work begins.</p>
-      {service.slug === 'quick-commerce-management' && <nav class="story-links" aria-label="Quick commerce platforms">
-        {platformGuides.filter((g) => ['blinkit', 'zepto', 'instamart', 'flipkart-minutes', 'amazon-now'].some((key) => g.slug.startsWith(key))).map((g) => <a href={'/services/' + g.slug + '/'}>{g.name}</a>)}
-      </nav>}
+      {service.slug === 'quick-commerce-management' && <ServiceRelatedLinks hrefs={platformGuides.filter((g) => ['blinkit', 'zepto', 'instamart', 'flipkart-minutes', 'amazon-now'].some((key) => g.slug.startsWith(key))).map((g) => '/services/' + g.slug + '/')} />}
       <a class="button" href="/contact/">Discuss {service.body} →</a>
     </div>
   </section>
   </div>
+  <ServicePagination {...channelPagination(service.slug)} />
 </BaseLayout>}

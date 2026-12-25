@@ -66,14 +66,6 @@ export const searchLinkPaths: Record<string, string> = {
 // Editorial targets based on service scope and observed search intent. These are
 // not search volumes, rankings or a list of meta keywords.
 export const searchMetadata: Record<string, { title: string; description: string }> = {
-  '/': {
-    title: 'Ecommerce & Marketplace Management Agency',
-    description: 'GoPortals supports ecommerce brands with marketplace onboarding, listings, account management and advertising across India, the US, UK and UAE.',
-  },
-  '/services/': {
-    title: 'Ecommerce Marketplace Services & Consulting',
-    description: 'Explore marketplace seller onboarding, catalogue optimisation, account management, advertising, consulting and training for ecommerce brands.',
-  },
   '/onboarding/': {
     title: 'Marketplace Seller Onboarding & Registration',
     description: 'Plan ecommerce seller registration with support for marketplace selection, documents, brand protection and fulfilment preparation.',

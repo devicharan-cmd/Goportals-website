@@ -1,3 +1,89 @@
 ---
-return Astro.redirect('/insights/', 301);
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/sites/goportals/Breadcrumbs.astro';
+import { blogPosts } from '../data/blogPosts';
+import '../styles/blog.css';
+
+const posts = [...blogPosts].sort((a, b) => b.date.localeCompare(a.date));
+const shortDate = (date: string) => new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: '2-digit', timeZone: 'UTC' }).format(new Date(date + 'T00:00:00Z')).replace(', ', ", '");
 ---
+<BaseLayout title="Marketplace Blog and Playbooks" description="Practical GoPortals articles on Amazon seller fees, marketplace advertising, listings and e-commerce account management." canonicalPath="/blog/" ogImage="/sites/goportals/blog-amazon-deal-fees-1440.webp" ogImageAlt="GoPortals Amazon.in deal fees 2027 seller guide">
+  <div class="blog-reference blog-list">
+    <div class="blog-shell">
+      <Breadcrumbs current="Blog" />
+      <div class="blog-list-head">
+        <div><h1>Articles &amp; Playbooks</h1><p id="blog-count">Page 1 of {Math.max(1, Math.ceil(posts.length / 12))} · {posts.length} {posts.length === 1 ? 'article' : 'articles'}</p></div>
+        <form class="blog-tools" id="blog-tools" role="search">
+          <label class="blog-search"><span class="blog-sr">Search articles</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 5 5"></path></svg><input name="q" type="search" placeholder="Search articles..." /></label>
+          <label><span class="blog-sr">Sort articles</span><select name="sort"><option value="newest">Sort by: Newest</option><option value="oldest">Sort by: Oldest</option><option value="title-asc">Sort by: Title A-Z</option><option value="title-desc">Sort by: Title Z-A</option></select></label>
+          <button type="submit">Apply</button>
+        </form>
+      </div>
+      <div class="blog-reference-grid" id="blog-grid">
+        {posts.map((post) => <a class="reference-card" href={`/blog/${post.slug}/`} data-title={post.title} data-date={post.date} data-search={`${post.title} ${post.description} ${post.category}`.toLowerCase()}>
+          <div class="reference-card-art">
+            <img src={post.imageMedium} srcset={`${post.imageSmall} 480w, ${post.imageMedium} 960w, ${post.image} 1440w`} sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, (max-width: 1279px) 33vw, 25vw" width="1440" height="900" alt="" loading="lazy" />
+            <span>{post.category} · {post.platform}</span>
+          </div>
+          <div class="reference-card-body">
+            <div class="reference-card-meta"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>{post.minutes} min read</span><time datetime={post.date}>{shortDate(post.date)}</time></div>
+            <h2>{post.title}</h2><p>{post.description}</p>
+            <div class="reference-card-footer"><span><b aria-hidden="true">GP</b> Editorial</span><strong>{post.platform}</strong></div>
+          </div>
+        </a>)}
+      </div>
+      <p id="blog-empty" hidden>No articles match your search.</p>
+      <nav class="blog-pages" id="blog-pages" aria-label="Blog pages" hidden></nav>
+    </div>
+  </div>
+</BaseLayout>
+<script>
+  const form = document.querySelector<HTMLFormElement>('#blog-tools');
+  const grid = document.querySelector<HTMLElement>('#blog-grid');
+  const count = document.querySelector<HTMLElement>('#blog-count');
+  const empty = document.querySelector<HTMLElement>('#blog-empty');
+  const pages = document.querySelector<HTMLElement>('#blog-pages');
+  const cards = [...(grid?.querySelectorAll<HTMLElement>('.reference-card') ?? [])];
+  let currentPage = 1;
+  function renderBlog() {
+    if (!form || !grid || !count || !empty || !pages) return;
+    const data = new FormData(form);
+    const query = String(data.get('q') ?? '').trim().toLowerCase();
+    const sort = String(data.get('sort') ?? 'newest');
+    const matches = cards.filter((card) => card.dataset.search?.includes(query));
+    matches.sort((a, b) => sort === 'title-asc' ? (a.dataset.title ?? '').localeCompare(b.dataset.title ?? '') : sort === 'title-desc' ? (b.dataset.title ?? '').localeCompare(a.dataset.title ?? '') : sort === 'oldest' ? (a.dataset.date ?? '').localeCompare(b.dataset.date ?? '') : (b.dataset.date ?? '').localeCompare(a.dataset.date ?? ''));
+    const totalPages = Math.max(1, Math.ceil(matches.length / 12));
+    currentPage = Math.min(currentPage, totalPages);
+    cards.forEach((card) => { card.hidden = true; });
+    matches.forEach((card, index) => { card.hidden = Math.floor(index / 12) + 1 !== currentPage; grid.append(card); });
+    count.textContent = `Page ${currentPage} of ${totalPages} · ${matches.length} ${matches.length === 1 ? 'article' : 'articles'}`;
+    empty.hidden = matches.length > 0;
+    pages.replaceChildren();
+    pages.hidden = totalPages <= 1;
+    for (let page = 1; page <= totalPages; page++) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = String(page);
+      if (page === currentPage) button.setAttribute('aria-current', 'page');
+      button.addEventListener('click', () => { currentPage = page; renderBlog(); form.scrollIntoView({ block: 'start' }); });
+      pages.append(button);
+    }
+  }
+  if (form) {
+    const params = new URLSearchParams(location.search);
+    const search = form.elements.namedItem('q') as HTMLInputElement;
+    const sort = form.elements.namedItem('sort') as HTMLSelectElement;
+    search.value = params.get('q') ?? '';
+    sort.value = params.get('sort') ?? 'newest';
+    if (!sort.value) sort.value = 'newest';
+    renderBlog();
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      currentPage = 1;
+      const next = new URL(location.href);
+      next.search = new URLSearchParams({ q: search.value, sort: sort.value }).toString();
+      history.replaceState(null, '', next);
+      renderBlog();
+    });
+  }
+</script>

@@ -34,7 +34,7 @@ export const servicePageContent = [
         ],
         platforms: ["Amazon.in", "Flipkart", "Myntra", "Nykaa", "AJIO", "Tira", "JioMart", "Blinkit", "Zepto", "Swiggy Instamart", "Flipkart Minutes", "Amazon Now", "Amazon US/UK/UAE", "Walmart.com", "Etsy", "Noon.com", "Takealot"],
         caseStudy: {
-          brand: "Rekha Maniyar Fashions (Women's Fashion)",
+          brand: "Rekha Maniyar Fashions",
           metric: "Brand Registry Locked + +430% Revenue Growth",
           summary: "Unauthorized sellers were mapping onto their best-selling fashion listings. We secured Brand Registry, locked down their catalogue, and paired it with regional warehouse planning to scale sales from ₹6L to ₹31.8L/month."
         },
@@ -126,7 +126,7 @@ export const servicePageContent = [
         ],
         platforms: ["Amazon.in", "Flipkart", "Myntra", "Nykaa", "AJIO", "Tira", "JioMart", "Blinkit", "Zepto", "Swiggy Instamart", "Flipkart Minutes", "Amazon Now", "Amazon US/UK/UAE", "Walmart.com", "Etsy", "Noon.com", "Takealot"],
         caseStudy: {
-          brand: "Rekha Maniyar Fashions (Women's Fashion)",
+          brand: "Rekha Maniyar Fashions",
           metric: "₹6L → ₹31.8L/mo (+430% in 7 Months)",
           summary: "Poor stock planning and high returns were hurting profitability. Our dedicated team implemented warehouse-wise SKU forecasts, size charts, and post-sale follow-ups—boosting orders by +350%."
         },
@@ -322,3 +322,5 @@ export const servicePageContent = [
         bottomCtaTitle: "Ready to Make Your In-House Team Marketplace-Ready?"
       }
     ] as const;
+
+

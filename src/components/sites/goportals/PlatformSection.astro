@@ -14,8 +14,8 @@ const diagramIncludesRecords = ['nykaa', 'ajio', 'jiomart', 'zepto', 'instamart'
   'amazon-now', 'etsy', 'noon', 'takealot', 'amazon-global'].includes(guide.slug.replace('-account-management', ''));
 ---
 {section === 'problem' && <section class="platform-block platform-problem">
-  <div><p class="service-detail-kicker">SELLER CHALLENGE</p><h2>{guide.focus}</h2><p>{editorial.problem}</p></div>
-  <aside><h3>Inputs for the review</h3><p>{guide.inputs}</p></aside>
+  <div><p class="service-detail-kicker">REVIEW PREPARATION</p><h2>Inputs for the review</h2><p>{guide.inputs}</p></div>
+  <aside><h3>Responsibilities</h3><p>Share approved product information and account access needed for the agreed review. Platform approval remains with the platform.</p></aside>
 </section>}
 {section === 'diagram' && <PlatformVisual guide={guide} />}
 {section === 'scope' && <section class="platform-block platform-scope">

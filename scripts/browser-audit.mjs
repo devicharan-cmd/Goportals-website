@@ -7,7 +7,7 @@ import path from 'node:path';
 const root = path.resolve('dist');
 const output = path.resolve('artifacts/browser-qa');
 const chrome = process.env.CHROME_PATH ?? 'C:/Program Files/Google/Chrome/Application/chrome.exe';
-const routes = [
+const routes = process.env.AUDIT_BLOG === '1' ? ['/blog/', '/blog/amazon-india-deal-fees-2027/'] : [
   '/', '/services/',
   '/onboarding/', '/services/listing/', '/services/account-management/',
   '/services/ads-scaling/', '/services/custom-on-demand/', '/services/consultation/',
@@ -116,6 +116,21 @@ try {
         }).slice(0, 5).map(e => e.tagName + '.' + String(e.className).slice(0, 60))
       }))()`);
       results.push({ width, route, ...report });
+      if (process.env.AUDIT_BLOG === '1' && [375, 1440].includes(width)) {
+        const shot = await call('Page.captureScreenshot', { format: 'png' });
+        await writeFile(path.join(output, route.replaceAll('/', '-').replace(/^-|-$/g, '') + '-' + width + '.png'), Buffer.from(shot.data, 'base64'));
+      }
+      if (process.env.AUDIT_BLOG === '1' && route.includes('/blog/') && route !== '/blog/' && width === 1440) {
+        await evaluate("(() => { const scroller = document.querySelector('#page-scroll'); const grid = document.querySelector('.reference-article-grid'); scroller.scrollTop += grid.getBoundingClientRect().top - 120; })()");
+        await delay(400);
+        console.log('Blog sticky sidebar:', await evaluate("({headerBottom:document.querySelector('.site-header').getBoundingClientRect().bottom, sidebarTop:document.querySelector('.reference-sidebar').getBoundingClientRect().top, formFields:[...document.querySelectorAll('[data-contact-form] [name]')].map(e=>e.name)})"));
+      }
+      if (route === '/services/' && [375, 1440].includes(width)) {
+        await evaluate("document.querySelector('.marketplace-cards-section')?.scrollIntoView({block:'start'})");
+        await delay(200);
+        const shot = await call('Page.captureScreenshot', { format: 'png' });
+        await writeFile(path.join(output, 'services-cards-' + width + '.png'), Buffer.from(shot.data, 'base64'));
+      }
       if (route.includes('-account-management/') && [375, 1440].includes(width)) {
         const hasVisual = await evaluate("!!document.querySelector('.platform-visual')");
         if (hasVisual) {
@@ -132,7 +147,7 @@ try {
       if (['/onboarding/', '/services/listing/', '/services/amazon-account-management/',
         '/services/myntra-account-management/', '/services/quick-commerce-management/'].includes(route)
         && [375, 1440].includes(width)) {
-        await evaluate("document.querySelector('.story-section, .channel-editorial')?.scrollIntoView()");
+        await evaluate("document.querySelector('.service-experience, .channel-composition, .platform-guide')?.scrollIntoView({block:'start'})");
         await delay(150);
         const shot = await call('Page.captureScreenshot', { format: 'png' });
         await writeFile(path.join(output, route.replaceAll('/', '-').replace(/^-|-$/g, '') + '-' + width + '-body.png'), Buffer.from(shot.data, 'base64'));

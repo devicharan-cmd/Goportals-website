@@ -24,6 +24,7 @@ export const primaryNavigation = [
   { label: 'Home', href: '/' },
   { label: 'About Us', href: '/about/' },
   { label: 'Case studies', href: '/case-studies/' },
+  { label: 'Blog', href: '/blog/' },
   { label: 'Insights', href: '/insights/' },
   { label: 'Contact us', href: '/contact/' },
 ] as const;
