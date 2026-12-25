@@ -9,17 +9,9 @@ const encode = async (file) => 'data:image/png;base64,' + (await sharp(file).res
 const logo = await encode(root + '/logo.png');
 const escape = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const configs = {
-  onboarding: ['Seller onboarding', 'Business readiness', ['Business details', 'Category eligibility', 'Account review']],
-  listing: ['Catalogue review', 'Product listing', ['Product title', 'Images and attributes', 'Variation checks']],
-  'account-management': ['Account management', 'Seller workspace', ['Account alerts', 'Catalogue status', 'Orders and returns']],
-  'ads-scaling': ['Advertising review', 'Campaign workspace', ['Target keywords', 'Budget and bids', 'Performance review']],
-  'custom-on-demand': ['Focused support', 'Task workspace', ['Issue brief', 'Evidence review', 'Action handoff']],
-  consultation: ['Marketplace consultation', 'Strategy workspace', ['Channel comparison', 'Margin assumptions', 'Launch priorities']],
-  training: ['Seller training', 'Learning workspace', ['Console walkthrough', 'Practice exercise', 'Review checklist']],
   'amazon-account-management': ['Amazon operations', 'Seller workspace', ['Catalogue health', 'Account alerts', 'Campaign review'], 'amazon'],
   'flipkart-account-management': ['Flipkart operations', 'Seller workspace', ['Listing readiness', 'Event planning', 'Account review'], 'flipkart'],
   'quick-commerce-management': ['Quick-commerce review', 'Channel workspace', ['Location scope', 'Assortment review', 'Availability checks'], 'blinkit'],
-  'services-hero': ['Marketplace services', 'Channel workspace', ['Seller onboarding', 'Catalogue management', 'Advertising and growth'], 'amazon'],
 };
 for (const guide of platformGuides) {
   const platform = guide.slug.replace('-account-management', '');
