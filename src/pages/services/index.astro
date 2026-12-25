@@ -68,6 +68,7 @@ const marketplaceCardLogos: Record<string, { name: string; file: string }[]> = {
 };
 ---
 <BaseLayout title="E-commerce Marketplace Services" description="Explore GoPortals marketplace services for onboarding, product listing optimization, account management, advertising, consultation and training." canonicalPath="/services/" ogImage="/sites/goportals/marketplace-visuals/services-overview.jpg" ogImageAlt="GoPortals marketplace services overview with supported marketplace logos" >
+  <div class="services-overview">
   <PageHero eyebrow="OUR SERVICES" title="Marketplace expertise for every stage of growth." breadcrumb="Services" description="From marketplace listings and account operations to advertising, SEO and brand guidance, choose the support your business needs." theme="services" showAudiences={true} />
   <section id="services" class="services-directory-section services-showcase">
     <div class="services-showcase-container">
@@ -130,7 +131,60 @@ const marketplaceCardLogos: Record<string, { name: string; file: string }[]> = {
       </nav>
     </div>
   </section>
+  </div>
 </BaseLayout>
+
+<style is:global>
+  .services-overview :is(h1, h2, h3, h4, h5, h6) {
+    font-family: var(--font-display) !important;
+  }
+  .services-overview .services-audiences-label,
+  .services-overview .services-showcase-heading > span,
+  .services-overview .where-we-sell-section .section-heading > .eyebrow,
+  .services-overview .marketplace-cards-section .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: var(--blue);
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    line-height: 1.35;
+    text-transform: uppercase;
+  }
+  .services-overview .services-audiences-label::before,
+  .services-overview .services-showcase-heading > span::before,
+  .services-overview .where-we-sell-section .section-heading > .eyebrow::before,
+  .services-overview .marketplace-cards-section .eyebrow::before {
+    width: 48px;
+    height: 4px;
+    flex: 0 0 48px;
+    border-radius: 999px;
+    background: var(--green);
+    content: '';
+  }
+  @media (max-width: 650px) {
+    .services-overview .services-showcase-heading h2,
+    .services-overview .where-we-sell-section .section-heading h2,
+    .services-overview .marketplace-cards-section #marketplace-cards-title {
+      font-size: clamp(28px, 7.5vw, 38px) !important;
+      line-height: 1.12;
+      letter-spacing: -.7px;
+    }
+    .services-overview .services-audiences-label,
+    .services-overview .services-showcase-heading > span,
+    .services-overview .where-we-sell-section .section-heading > .eyebrow,
+    .services-overview .marketplace-cards-section .eyebrow {
+      font-size: 12px;
+      letter-spacing: .08em;
+    }
+  }
+</style>
 
 <style>
   .services-showcase {

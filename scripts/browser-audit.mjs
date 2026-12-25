@@ -7,7 +7,8 @@ import path from 'node:path';
 const root = path.resolve('dist');
 const output = path.resolve('artifacts/browser-qa');
 const chrome = process.env.CHROME_PATH ?? 'C:/Program Files/Google/Chrome/Application/chrome.exe';
-const routes = process.env.AUDIT_BLOG === '1' ? ['/blog/', '/blog/amazon-india-deal-fees-2027/'] : [
+const scrollAudit = process.env.AUDIT_SCROLL === '1';
+const routes = scrollAudit ? ['/', '/services/listing/', '/blog/amazon-india-deal-fees-2027/'] : process.env.AUDIT_BLOG === '1' ? ['/blog/', '/blog/amazon-india-deal-fees-2027/'] : [
   '/', '/services/',
   '/onboarding/', '/services/listing/', '/services/account-management/',
   '/services/ads-scaling/', '/services/custom-on-demand/', '/services/consultation/',
@@ -94,7 +95,7 @@ try {
   ` });
   await mkdir(output, { recursive: true });
   const results = [];
-  for (const width of [320, 375, 768, 1024, 1440]) {
+  for (const width of scrollAudit ? [720, 1440] : [320, 375, 768, 1024, 1440]) {
     await call('Emulation.setDeviceMetricsOverride', { width, height: 850, deviceScaleFactor: 1, mobile: width < 768 });
     for (const route of routes) {
       await call('Page.navigate', { url: origin + route });
@@ -116,12 +117,31 @@ try {
         }).slice(0, 5).map(e => e.tagName + '.' + String(e.className).slice(0, 60))
       }))()`);
       results.push({ width, route, ...report });
+      if (scrollAudit) {
+        if (width === 720 && route === '/') {
+          await evaluate("document.querySelector('.menu-toggle').click(); document.querySelector('.nav-group-services').open = true");
+          await delay(350);
+          const before = await evaluate("document.querySelector('.mobile-menu-heading').getBoundingClientRect().top");
+          await evaluate("document.querySelector('.main-navigation > .nav-list').scrollTop = 500");
+          const menu = await evaluate("({ top: document.querySelector('.mobile-menu-heading').getBoundingClientRect().top, scroll: document.querySelector('.main-navigation > .nav-list').scrollTop, close: document.querySelector('.mobile-menu-close').getBoundingClientRect().bottom })");
+          if (menu.top !== before || menu.scroll <= 0 || menu.close >= 200) throw new Error('Menu controls moved: ' + JSON.stringify(menu));
+          await evaluate("document.querySelector('.mobile-menu-close').click()");
+        }
+        await evaluate("window.scrollTo({ top: 0, behavior: 'instant' })");
+        await call('Input.dispatchMouseEvent', { type: 'mouseWheel', x: width / 2, y: 400, deltaX: 0, deltaY: 650 });
+        await delay(500);
+        const scroll = await evaluate("({ y: window.scrollY, documentScroller: document.scrollingElement === document.documentElement, pageOverflow: getComputedStyle(document.querySelector('#page-scroll')).overflowY })");
+        if (scroll.y <= 0 || !scroll.documentScroller || scroll.pageOverflow !== 'visible') {
+          throw new Error('Document scroll failed: ' + JSON.stringify({ width, route, scroll }));
+        }
+        console.log('Wheel scroll:', width, route, scroll.y);
+      }
       if (process.env.AUDIT_BLOG === '1' && [375, 1440].includes(width)) {
         const shot = await call('Page.captureScreenshot', { format: 'png' });
         await writeFile(path.join(output, route.replaceAll('/', '-').replace(/^-|-$/g, '') + '-' + width + '.png'), Buffer.from(shot.data, 'base64'));
       }
       if (process.env.AUDIT_BLOG === '1' && route.includes('/blog/') && route !== '/blog/' && width === 1440) {
-        await evaluate("(() => { const scroller = document.querySelector('#page-scroll'); const grid = document.querySelector('.reference-article-grid'); scroller.scrollTop += grid.getBoundingClientRect().top - 120; })()");
+        await evaluate("(() => { const grid = document.querySelector('.reference-article-grid'); window.scrollBy({ top: grid.getBoundingClientRect().top - 120, behavior: 'instant' }); })()");
         await delay(400);
         console.log('Blog sticky sidebar:', await evaluate("({headerBottom:document.querySelector('.site-header').getBoundingClientRect().bottom, sidebarTop:document.querySelector('.reference-sidebar').getBoundingClientRect().top, formFields:[...document.querySelectorAll('[data-contact-form] [name]')].map(e=>e.name)})"));
       }

@@ -331,6 +331,10 @@
   .service-search-layout { grid-template-columns: minmax(0, 1fr); }
 }
 
+@media (max-width: 650px) {
+  .service-search-context { padding-inline: var(--gutter); }
+}
+
 /* Align the onboarding introduction with its visual and balance section padding. */
 .service-experience.experience-0 {
   padding-block: clamp(28px, 3vw, 44px);
@@ -405,6 +409,23 @@
 .service-detail-pagination > a:hover,
 .service-detail-pagination > .service-next-link:hover {
   border-color: #96c32c;
+}
+
+@media (max-width: 760px) {
+  .service-detail-pagination > a,
+  .service-detail-pagination > .service-next-link {
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .service-pagination-button {
+    display: inline-block;
+    padding: 10px 16px;
+    border: 1px solid #c4d4ca;
+    border-radius: 12px;
+    background: #fff;
+  }
 }
 
 .service-experience.experience-2 { padding-block: clamp(28px, 3vw, 44px); }

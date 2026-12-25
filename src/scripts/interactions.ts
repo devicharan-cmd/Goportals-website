@@ -42,6 +42,7 @@ export function initInteractions(doc: Document, win: Pick<Window, 'matchMedia' |
   const header = doc.querySelector<HTMLElement>('.site-header');
   const navigation = doc.querySelector<HTMLElement>('#main-navigation');
   const menuToggle = doc.querySelector<HTMLButtonElement>('.menu-toggle');
+  const menuClose = doc.querySelector<HTMLButtonElement>('.mobile-menu-close');
   const navigationBackdrop = doc.querySelector<HTMLButtonElement>('.nav-backdrop');
   const groups = [...doc.querySelectorAll<HTMLDetailsElement>('.nav-group')];
 
@@ -54,12 +55,14 @@ export function initInteractions(doc: Document, win: Pick<Window, 'matchMedia' |
     navigation?.classList.toggle('is-open', open);
     doc.body.classList.toggle('menu-is-open', open);
     if (!open) closeGroups();
+    if (open) menuClose?.focus();
     if (restoreFocus) menuToggle?.focus();
   };
 
   if (menuToggle) listen(menuToggle, 'click', () => {
     setMenu(menuToggle.getAttribute('aria-expanded') !== 'true');
   });
+  if (menuClose) listen(menuClose, 'click', () => setMenu(false, true));
   if (navigationBackdrop) listen(navigationBackdrop, 'click', () => setMenu(false));
 
   groups.forEach((group) => {
@@ -99,6 +102,7 @@ export function initInteractions(doc: Document, win: Pick<Window, 'matchMedia' |
     }
     if (keyboard.key !== 'Tab' || menuToggle?.getAttribute('aria-expanded') !== 'true' || !header) return;
     const focusable = [...header.querySelectorAll<HTMLElement>('a[href], summary, button')].filter((element) => {
+      if (element === menuToggle && menuClose) return false;
       const closedGroup = element.closest('details:not([open])');
       return !closedGroup || element.tagName === 'SUMMARY';
     });
@@ -122,7 +126,7 @@ export function initInteractions(doc: Document, win: Pick<Window, 'matchMedia' |
     let scrollStart = 0;
     const syncContactForm = () => {
       if (contactMobile.matches) {
-        scrollStart = win.scrollY;
+        scrollStart = pageScroll?.scrollTop ?? 0;
       } else {
         if (contactDialog.open) contactDialog.close();
         if (contactContent.parentElement !== contactSlot) contactSlot.append(contactContent);
@@ -145,8 +149,8 @@ export function initInteractions(doc: Document, win: Pick<Window, 'matchMedia' |
       const click = event as MouseEvent;
       if (click.clientX < rect.left || click.clientX > rect.right || click.clientY < rect.top || click.clientY > rect.bottom) contactDialog.close();
     });
-    listen(win as Window, 'scroll', () => {
-      if (!autoOpened && contactMobile.matches && win.scrollY - scrollStart >= scrollThreshold) openContact();
+    listen(pageScroll, 'scroll', () => {
+      if (!autoOpened && contactMobile.matches && pageScroll.scrollTop - scrollStart >= scrollThreshold) openContact();
     });
     listen(contactMobile, 'change', syncContactForm);
     cleanups.push(() => {
@@ -157,12 +161,10 @@ export function initInteractions(doc: Document, win: Pick<Window, 'matchMedia' |
   if (backToTop) {
     let previousVisible = false;
     const updateBackToTop = () => {
-      const scrollTop = Math.max(pageScroll?.scrollTop ?? 0, win.scrollY);
+      const scrollTop = pageScroll?.scrollTop ?? win.scrollY;
       const visible = scrollTop > 320;
       if (visible) {
-        const scrollRange = pageScroll && !mobile.matches
-          ? pageScroll.scrollHeight - pageScroll.clientHeight
-          : doc.documentElement.scrollHeight - win.innerHeight;
+        const scrollRange = pageScroll ? pageScroll.scrollHeight - pageScroll.clientHeight : doc.documentElement.scrollHeight - win.innerHeight;
         const progress = scrollRange > 0 ? (scrollTop / scrollRange) * 100 : 0;
         backToTop.style.setProperty('--scroll-progress', `${Math.min(100, Math.max(0, progress))}%`);
       }
@@ -172,8 +174,7 @@ export function initInteractions(doc: Document, win: Pick<Window, 'matchMedia' |
       backToTop.setAttribute('aria-hidden', String(!visible));
       backToTop.tabIndex = visible ? 0 : -1;
     };
-    if (pageScroll) listen(pageScroll, 'scroll', updateBackToTop);
-    listen(win as Window, 'scroll', updateBackToTop);
+    listen(pageScroll ?? win as Window, 'scroll', updateBackToTop);
     listen(win as Window, 'resize', updateBackToTop);
     // Scroll and resize events update the control without forcing startup layout.
     listen(win as Window, 'pageshow', (event) => {

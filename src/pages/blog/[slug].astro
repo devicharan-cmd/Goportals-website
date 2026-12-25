@@ -24,7 +24,12 @@ const shareUrl = `https://wa.me/?text=${encodeURIComponent(post.title + ' https:
         <p>{post.description}</p>
         <div class="reference-byline">
           <div class="reference-author"><b aria-hidden="true">GP</b><div><strong>GoPortals Editorial</strong><small><time datetime={post.date}>{formatBlogDate(post.date)}</time> · {post.minutes} min read</small></div></div>
-          <a class="reference-share" href={shareUrl} target="_blank" rel="noopener noreferrer">↗ Share Article</a>
+          <a class="reference-share" href={shareUrl} target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4" />
+            </svg>
+            Share Article
+          </a>
         </div>
       </header>
       <div class="reference-article-grid">

@@ -46,6 +46,14 @@ export const insightGuides = [
     imageAlt: 'Ecommerce fulfilment warehouse with shelves of parcels',
     sections: [
       {
+        title: 'How big is the quick commerce market in India?',
+        body: 'Bain and Flipkart estimate India’s quick-commerce GMV at US$10–11 billion in calendar 2025 [1]. IBEF’s sectoral analysis explains the growth of quick-commerce platforms and local fulfilment [2]. For a separate fiscal-year estimate, Google and Redseer put the market at about US$13 billion in FY26 and project about US$90 billion by FY31 [3]. These figures use different periods and research methods, so they should not be treated as a single time series.\n\nGMV measures the value of goods sold through a channel. It does not measure platform profit or the revenue available to an individual seller. Forecasts describe possible outcomes and depend on assumptions about adoption, assortment and fulfilment economics.',
+      },
+      {
+        title: 'What does quick commerce market size across apps include?',
+        body: 'A market-wide estimate combines activity across the channels covered by the study. It cannot tell you how much any one app sells. Check whether the source measures order value, net revenue or another metric, and whether it covers grocery only or also non-grocery categories. Avoid adding platform figures to a market total that already includes them.\n\nFor a brand comparing Blinkit, Zepto or Swiggy Instamart, request current category availability, commercial terms and service areas from each operator. Compare the same period and product pack across channels. Public market estimates alone cannot establish a platform’s share or your expected sales.',
+      },
+      {
         title: 'The market in context',
         body: 'Bain and Flipkart estimate India’s quick-commerce gross merchandise value at $10–11 billion in 2025, representing 16–17% of e-retail GMV. Their report puts quick commerce at roughly $2.5 billion in 2023 and $4.8–5 billion in 2024 [1]. These are estimates of merchandise value, which differs from platform revenue or profit.\n\nThe report projects $65–70 billion by 2030. That figure is a forecast dependent on future adoption and execution. The authors also identify uncertainty around sustainable economics beyond leading metros and Tier 1 cities. A national forecast cannot establish demand for a particular brand in a particular postcode [1].',
       },
@@ -69,6 +77,7 @@ export const insightGuides = [
     sources: [
       { label: '[1] Bain and Flipkart — How India Shops Online 2026, figures 19–26', url: 'https://storage.googleapis.com/flipkart-stories-media/How_India_Shops_Online_2026_060094273e/How_India_Shops_Online_2026_060094273e.pdf' },
       { label: '[2] IBEF — Evolution of Quick Commerce in India', url: 'https://www.ibef.org/research/case-study/the-evolution-of-quick-commerce-in-india-a-sectoral-analysis' },
+      { label: '[3] Redseer and Google — Think Quick Commerce', url: 'https://redseer.com/reports/think-quick-commerce-unlocking-the-90bn-opportunity/' },
     ],
   },
   {

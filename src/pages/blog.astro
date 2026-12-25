@@ -22,7 +22,7 @@ const shortDate = (date: string) => new Intl.DateTimeFormat('en-US', { month: 's
       <div class="blog-reference-grid" id="blog-grid">
         {posts.map((post) => <a class="reference-card" href={`/blog/${post.slug}/`} data-title={post.title} data-date={post.date} data-search={`${post.title} ${post.description} ${post.category}`.toLowerCase()}>
           <div class="reference-card-art">
-            <img src={post.imageVector ?? post.imageMedium} srcset={post.imageVector ? undefined : `${post.imageSmall} 480w, ${post.imageMedium} 960w, ${post.image} 1440w`} sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, (max-width: 1279px) 33vw, 25vw" width="1440" height="900" alt="" loading="lazy" />
+            <img src={post.imageVector ?? post.imageMedium} srcset={post.imageVector ? undefined : `${post.imageSmall} 480w, ${post.imageMedium} 960w, ${post.image} 1440w`} sizes="(max-width: 359px) 100vw, (max-width: 1023px) 50vw, (max-width: 1279px) 33vw, 25vw" width="1440" height="900" alt="" loading="lazy" />
             <span>{post.category} · {post.platform}</span>
           </div>
           <div class="reference-card-body">

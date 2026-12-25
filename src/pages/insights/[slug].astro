@@ -25,6 +25,11 @@ const { guide } = Astro.props;
         <div class="article-body">
           {guide.sections.map((section, index) => <section id={`guide-section-${index + 1}`}><h2>{section.title}</h2>{section.body.split('\n\n').map((paragraph) => <p>{paragraph}</p>)}</section>)}
           <section><h2>Further reading</h2><ul>{guide.sources.map((source) => <li><a href={source.url}>{source.label}</a></li>)}</ul></section>
+          {guide.slug === 'india-quick-commerce-report' && <section class="article-conclusion">
+            <h2>Planning a quick-commerce launch?</h2>
+            <p>Review how GoPortals supports quick-commerce account management and evaluate the next steps for your brand.</p>
+            <a class="text-link" href="/services/quick-commerce-management/">Explore quick-commerce management <span aria-hidden="true">→</span></a>
+          </section>}
           <section class="article-conclusion"><h2>Explore more insights</h2><a class="text-link" href="/insights/">Back to Insights <span aria-hidden="true">→</span></a></section>
         </div>
       </div>

@@ -4,7 +4,7 @@ interface Props { previous: ServiceLink; next: ServiceLink }
 const { previous, next } = Astro.props;
 ---
 <nav class="service-detail-pagination page-container" aria-label="Other service pages">
-  <a href={previous.href}><span aria-hidden="true">←</span> <span class="service-pagination-label">{previous.label}</span></a>
-  <a href="/services/"><span class="service-pagination-label">All services</span></a>
-  <div class="service-next-link"><span>Next service · </span><a href={next.href}><span class="service-pagination-label">{next.label}</span> <span aria-hidden="true">→</span></a></div>
+  <a href={previous.href}><span class="service-pagination-button"><span aria-hidden="true">←</span> <span class="service-pagination-label">{previous.label}</span></span></a>
+  <a href="/services/"><span class="service-pagination-button"><span class="service-pagination-label">All services</span></span></a>
+  <a class="service-next-link" href={next.href}><span class="service-pagination-button"><span>Next service · </span><span class="service-pagination-label">{next.label}</span> <span aria-hidden="true">→</span></span></a>
 </nav>
