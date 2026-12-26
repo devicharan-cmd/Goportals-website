@@ -11,6 +11,8 @@ export default defineConfig({
     },
   }],
   redirects: {
+    '/projects/': '/case-studies/',
+    '/about-leaders/': '/about/',
     '/sale/': '/case-studies/',
     '/listing/': '/services/listing/',
     '/account-management/': '/services/account-management/',

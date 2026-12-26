@@ -1,0 +1,31 @@
+---
+import '../styles/global.css';
+---
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, follow" />
+    <title>Page not found | GoPortals</title>
+  </head>
+  <body class="not-found-page">
+    <main class="not-found-content">
+      <p class="eyebrow">GoPortals</p>
+      <h1>Page not found</h1>
+      <p>This page is unavailable. Explore our current services or return to the homepage.</p>
+      <nav aria-label="Continue browsing">
+        <a href="/">Home</a>
+        <a href="/services/">Explore services</a>
+      </nav>
+    </main>
+  </body>
+</html>
+
+<style>
+  .not-found-page { padding: 0; display: grid; place-items: center; min-height: 100vh; overflow: auto; }
+  .not-found-content { width: min(100% - 40px, 640px); padding: 32px; border: 1px solid #d0dcd3; border-radius: 20px; background: #fff; }
+  h1 { margin: 12px 0; font-family: var(--font-display); font-size: clamp(32px, 5vw, 48px); color: #103849; }
+  nav { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+  nav a { color: #103849; font-weight: 700; border: 1px solid #103849; border-radius: 12px; padding: 8px 14px; text-decoration: none; }
+</style>
