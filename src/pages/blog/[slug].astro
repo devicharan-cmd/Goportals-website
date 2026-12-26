@@ -18,33 +18,24 @@ const shareUrl = `https://wa.me/?text=${encodeURIComponent(post.title + ' https:
   <div class="blog-reference blog-detail">
     <div class="blog-shell">
       <a class="blog-back" href="/blog/">← <span>Back to Insights &amp; Articles</span></a>
-      <header class="reference-article-header">
-        <div class="reference-tags"><span>{post.category}</span><strong>{post.platform}</strong><small>◷ {post.minutes} min read</small></div>
-        <h1>{post.title}</h1>
-        <p>{post.description}</p>
-        <div class="reference-byline">
-          <div class="reference-author"><b aria-hidden="true">GP</b><div><strong>GoPortals Editorial</strong><small><time datetime={post.date}>{formatBlogDate(post.date)}</time> · {post.minutes} min read</small></div></div>
-          <a class="reference-share" href={shareUrl} target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4" />
-            </svg>
-            Share Article
-          </a>
-        </div>
-      </header>
       <div class="reference-article-grid">
         <article class="reference-article-main">
-          <details class="reference-toc" open>
-            <summary>▤ &nbsp; Table of Contents <span>{post.sections.length + 2} sections</span></summary>
-            <nav aria-label="Table of contents">
-              <a href="#article-introduction">{post.title}</a>
-              {post.sections.map((section, index) => <a href={`#${sectionId(index)}`}>{section.title}</a>)}
-              <a href="#faqs">Frequently asked questions</a>
-            </nav>
-          </details>
           <div class="reference-prose">
-            <h2 id="article-introduction">{post.title}</h2>
-            <img src={post.imageVector ?? post.imageMedium} srcset={post.imageVector ? undefined : `${post.imageSmall} 480w, ${post.imageMedium} 960w, ${post.image} 1440w`} sizes="(max-width: 900px) 100vw, 800px" width="1440" height="900" alt={post.imageAlt} />
+            <header class="reference-story-header" id="article-introduction">
+              <div class="reference-tags"><span>{post.category}</span><strong>{post.platform}</strong><small>◷ {post.minutes} min read</small></div>
+              <h1>{post.title}</h1>
+              <img src={post.imageVector ?? post.imageMedium} srcset={post.imageVector ? undefined : `${post.imageSmall} 480w, ${post.imageMedium} 960w, ${post.image} 1440w`} sizes="(max-width: 900px) 100vw, 800px" width="1440" height="900" alt={post.imageAlt} />
+              <p>{post.description}</p>
+              <div class="reference-byline">
+                <div class="reference-author"><b aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5" /><path d="M5 20v-2a7 7 0 0 1 14 0v2" /></svg></b><div><strong>GoPortals Editorial</strong><small><time datetime={post.date}>{formatBlogDate(post.date)}</time> · {post.minutes} min read</small></div></div>
+                <a class="reference-share" href={shareUrl} target="_blank" rel="noopener noreferrer" aria-label="Share article">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4" />
+                  </svg>
+                  <span>Share Article</span>
+                </a>
+              </div>
+            </header>
             {post.sections.map((section, index) => <section id={sectionId(index)}>
               <h2>{section.title}</h2>
               {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
@@ -56,11 +47,23 @@ const shareUrl = `https://wa.me/?text=${encodeURIComponent(post.title + ' https:
             <section><h2>Talk to GoPortals</h2><p>Discuss your marketplace account, listings and advertising priorities with our team.</p><a href="/contact/">Contact our team →</a></section>
           </div>
           <div class="reference-article-nav">
-            {blogPosts.filter((item) => item.slug !== post.slug).slice(0, 2).map((item) => <a href={`/blog/${item.slug}/`}>Read article →<strong>{item.title}</strong></a>)}
-            <a href="/blog/">All articles →</a>
+            {blogPosts.filter((item) => item.slug !== post.slug).slice(0, 2).map((item) => <a href={`/blog/${item.slug}/`}>Read article <span class="pagination-arrow" aria-hidden="true">→</span><strong>{item.title}</strong></a>)}
+            <a class="reference-all-articles" href="/blog/">All articles <span class="pagination-arrow" aria-hidden="true">→</span></a>
           </div>
         </article>
         <aside class="reference-sidebar">
+          <details class="reference-toc" open>
+            <summary>
+              <svg class="reference-toc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M3 6h2M3 12h2M3 18h2" /></svg>
+              Table of Contents <span>{post.sections.length + 2} sections</span>
+              <svg class="reference-toc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            </summary>
+            <nav aria-label="Table of contents">
+              <a href="#article-introduction">{post.title}</a>
+              {post.sections.map((section, index) => <a href={`#${sectionId(index)}`}>{section.title}</a>)}
+              <a href="#faqs">Frequently asked questions</a>
+            </nav>
+          </details>
           <div class="reference-side-card">
             <span class="reference-side-tag">NEED HELP CALL US</span>
             <h2>Speak with an Expert</h2>
@@ -77,3 +80,10 @@ const shareUrl = `https://wa.me/?text=${encodeURIComponent(post.title + ' https:
     </div>
   </div>
 </BaseLayout>
+<script>
+  const toc = document.querySelector<HTMLDetailsElement>('.reference-toc');
+  const mobileToc = window.matchMedia('(max-width: 767px)');
+  const syncToc = () => { if (toc) toc.open = !mobileToc.matches; };
+  syncToc();
+  mobileToc.addEventListener('change', syncToc);
+</script>

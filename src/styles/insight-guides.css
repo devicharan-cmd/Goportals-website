@@ -15,7 +15,7 @@
 .insight-guide-page .eyebrow { margin-top: 24px; }
 .insight-guide-page h1 { margin-block: 12px; font-size: clamp(34px, 5vw, 60px); line-height: 1.1; }
 .insight-guide-lede { max-width: 680px; font-size: 18px; }
-.insight-guide-cover { display: block; width: 100%; height: auto; max-height: 520px; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 18px; margin-block: 28px 40px; }
+.insight-guide-cover { display: block; width: 100%; max-width: 1000px; height: auto; border-radius: 18px; margin: 28px auto 40px; }
 .insight-guide-page .article-body section { margin-bottom: 30px; }
 @media (max-width: 850px) {
   .insight-guide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

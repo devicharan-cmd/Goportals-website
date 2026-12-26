@@ -400,33 +400,26 @@
 
 .service-detail-pagination > a,
 .service-detail-pagination > .service-next-link {
-  border: 1px solid #c4d4ca;
-  border-radius: 12px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #103849;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.service-pagination-button {
+  display: inline-block;
   padding: 10px 16px;
+  border: 2px solid #103849;
+  border-radius: 16px;
   background: #fff;
 }
 
-.service-detail-pagination > a:hover,
-.service-detail-pagination > .service-next-link:hover {
-  border-color: #96c32c;
-}
+.service-detail-pagination > a:hover .service-pagination-button { border-color: #176781; }
+.service-detail-pagination .pagination-arrow { font-family: inherit; font-size: 1.2em; font-weight: 800; line-height: 1; color: inherit; vertical-align: -.04em; }
 
-@media (max-width: 760px) {
-  .service-detail-pagination > a,
-  .service-detail-pagination > .service-next-link {
-    padding: 0;
-    border: 0;
-    background: transparent;
-  }
-
-  .service-pagination-button {
-    display: inline-block;
-    padding: 10px 16px;
-    border: 1px solid #c4d4ca;
-    border-radius: 12px;
-    background: #fff;
-  }
-}
 
 .service-experience.experience-2 { padding-block: clamp(28px, 3vw, 44px); }
 .service-experience.experience-2 .experience-intro { align-items: start; }
