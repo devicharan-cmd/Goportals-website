@@ -116,6 +116,7 @@
 .reference-article-nav strong { display: block; color: #103849; margin-top: 6px; }
 @media (max-width: 1279px) { .blog-reference-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 1023px) {
+  .reference-toc { display: none; }
   .blog-reference-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .reference-article-grid { grid-template-columns: minmax(0, 1fr) 260px; gap: 20px; }
 }

@@ -80,10 +80,3 @@ const shareUrl = `https://wa.me/?text=${encodeURIComponent(post.title + ' https:
     </div>
   </div>
 </BaseLayout>
-<script>
-  const toc = document.querySelector<HTMLDetailsElement>('.reference-toc');
-  const mobileToc = window.matchMedia('(max-width: 767px)');
-  const syncToc = () => { if (toc) toc.open = !mobileToc.matches; };
-  syncToc();
-  mobileToc.addEventListener('change', syncToc);
-</script>
