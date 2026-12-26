@@ -73,7 +73,7 @@
 .reference-toc nav { display: grid; padding: 10px 20px 18px; border-top: 1px solid #d8e2d9; }
 .reference-toc nav a { color: #526873; text-decoration: none; border-radius: 8px; padding: 6px 10px; font-size: 14px; }
 .reference-toc nav a:hover { background: #e8f1d5; color: #103849; }
-.reference-prose { border-radius: 24px; padding: 48px; color: #344f5b; font-size: 16px; line-height: 1.75; }
+.reference-prose { border-radius: 24px; padding: 32px; color: #344f5b; font-size: 16px; line-height: 1.75; }
 .reference-prose h2, .reference-prose h3 { color: #103849; line-height: 1.25; letter-spacing: -.025em; scroll-margin-top: 120px; }
 .reference-prose h2 { font-size: clamp(22px, 2.3vw, 32px); margin: 36px 0 16px; }
 .reference-prose > h2:first-child { margin-top: 0; }
@@ -134,7 +134,8 @@
   .reference-share span { display: none; }
   .blog-list { padding-top: 18px; }
   .blog-list-head h1 { font-size: 24px; line-height: 32px; }
-  .reference-article-header, .reference-prose { padding: 24px; }
+  .reference-article-header { padding: 24px; }
+  .reference-prose { padding: 18px; }
   .reference-article-header h1 { font-size: 24px; line-height: 1.25; }
   .reference-article-header > p { font-size: 16px; }
   .blog-list-head, .blog-tools { align-items: stretch; flex-direction: column; }
@@ -144,7 +145,8 @@
   .blog-back { margin-bottom: 16px; padding: 5px 9px; gap: 5px; font-size: 10px; line-height: 13px; }
 }
 @media (min-width: 640px) and (max-width: 767px) {
-  .reference-article-header, .reference-prose { padding: 32px; }
+  .reference-article-header { padding: 32px; }
+  .reference-prose { padding: 24px; }
   .reference-article-header h1 { font-size: 36px; }
   .blog-tools { flex-direction: row; align-items: center; }
 }
