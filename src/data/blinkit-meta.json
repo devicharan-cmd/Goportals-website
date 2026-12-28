@@ -1,0 +1,94 @@
+{
+  "toc": [
+    {
+      "id": "route",
+      "title": "Supplier or marketplace seller"
+    },
+    {
+      "id": "process",
+      "title": "The process on one map"
+    },
+    {
+      "id": "eligibility",
+      "title": "Who can apply"
+    },
+    {
+      "id": "documents",
+      "title": "Document checklist"
+    },
+    {
+      "id": "steps",
+      "title": "All eight steps"
+    },
+    {
+      "id": "pack",
+      "title": "Pack, barcode and image rules"
+    },
+    {
+      "id": "charges",
+      "title": "Charges and margin calculator"
+    },
+    {
+      "id": "rejections",
+      "title": "Rejections and fixes"
+    },
+    {
+      "id": "after",
+      "title": "After you go live"
+    },
+    {
+      "id": "agency",
+      "title": "What an agency can do"
+    },
+    {
+      "id": "faq",
+      "title": "Common questions"
+    },
+    {
+      "id": "sources",
+      "title": "Sources"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How do I register as a seller on Blinkit?",
+      "answer": "Go to seller.blinkit.com, sign up with your business email and mobile number, and enter your company, GST and category details. Upload your documents, then answer any queries. Registration only starts the review. Blinkit still has to accept your brand and approve each product."
+    },
+    {
+      "question": "What documents are needed for Blinkit seller registration?",
+      "answer": "Seller guides commonly list a GST certificate, PAN, cancelled cheque, business registration proof, and a trademark certificate or brand authorisation letter. Food brands also need FSSAI registration or a licence. Blinkit can ask for more, depending on your category and company type."
+    },
+    {
+      "question": "Can I sell on Blinkit without GST?",
+      "answer": "Plan on needing GST. The seller guides we checked list an active GST registration as a basic requirement."
+    },
+    {
+      "question": "Can a small or home-based brand sell on Blinkit?",
+      "answer": "A small brand can apply if it is a registered business with GST, compliant packs, barcodes and steady supply. A home kitchen also needs the right FSSAI registration. Blinkit decides whether the product fits its range."
+    },
+    {
+      "question": "How much does it cost to sell on Blinkit?",
+      "answer": "It depends on whether Blinkit buys your stock or you sell on the marketplace. Costs can include Blinkit’s margin or commission, ads, returns, freight and storage. Guides quote very different numbers, so use the Seller Hub fees page and your own agreement."
+    },
+    {
+      "question": "How long does Blinkit onboarding take?",
+      "answer": "We found no timeline published by Blinkit. Seller guides quote from 14 days to 60 days. Matching documents, ready barcodes and quick replies are the parts you control."
+    },
+    {
+      "question": "What is the difference between a Blinkit vendor and a Blinkit seller?",
+      "answer": "A vendor, or supplier, sells stock to Blinkit against a purchase order. A marketplace seller keeps ownership until a customer buys. Eternal said in October 2026 that about 90 to 95% of the business runs on stock Blinkit owns, so most brands work as vendors."
+    },
+    {
+      "question": "Do I need a trademark to sell on Blinkit?",
+      "answer": "If you own the brand, keep the certificate or the application receipt ready, because guides list one of the two. If you sell someone else’s brand, you need a signed authorisation letter from the brand owner."
+    },
+    {
+      "question": "Will my product be available in every city after approval?",
+      "answer": "No. Availability depends on the cities you agree and on stock at the stores that serve each area. Start with one or two cities you can refill on time."
+    },
+    {
+      "question": "Do I need an agency for Blinkit onboarding?",
+      "answer": "No. You can apply directly. An agency helps with documents, product data, margins and follow-ups, but the approval is always Blinkit’s decision."
+    }
+  ]
+}

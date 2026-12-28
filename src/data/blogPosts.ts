@@ -1,3 +1,8 @@
+import { rule14bArticle } from './rule14bArticle.ts';
+import rule14bMeta from './rule14b-meta.json' with { type: 'json' };
+import { blinkitArticle } from './blinkitArticle.ts';
+import blinkitMeta from './blinkit-meta.json' with { type: 'json' };
+
 export interface BlogTable {
   headings: string[];
   rows: string[][];
@@ -13,6 +18,8 @@ export interface BlogSection {
 export interface BlogPost {
   slug: string;
   title: string;
+  seoTitle?: string;
+  intro?: string;
   description: string;
   category: string;
   platform: string;
@@ -23,6 +30,8 @@ export interface BlogPost {
   imageMedium: string;
   imageVector?: string;
   imageAlt: string;
+  articleHtml?: string;
+  toc?: { id: string; title: string }[];
   sections: BlogSection[];
   faqs: { question: string; answer: string }[];
   sources: { label: string; href: string }[];
@@ -124,4 +133,42 @@ export const blogPosts: BlogPost[] = [{
     { label: 'Marketplace ads and scaling', href: '/services/ads-scaling/' },
     { label: 'Marketplace account management', href: '/services/account-management/' },
   ],
+}, {
+  slug: 'amazon-simplified-gst-registration-rule-14b',
+  title: 'GST in a new state without an office: how Rule 14B works for Amazon sellers',
+  description: 'How Amazon sellers can get GST in a new state without an office: who qualifies under Rule 14B, the ₹2.5 lakh limit, portal steps and what can go wrong.',
+  category: 'Amazon selling',
+  platform: 'Amazon.in',
+  date: '2026-12-26',
+  minutes: 8,
+  image: '/sites/goportals/blog-rule-14b-cover-1440.webp',
+  imageSmall: '/sites/goportals/blog-rule-14b-cover-480.webp',
+  imageMedium: '/sites/goportals/blog-rule-14b-cover-960.webp',
+  imageAlt: 'GoPortals guide to GST in new states for Amazon sellers, showing a fulfilment centre and Rule 14B checklist',
+  articleHtml: rule14bArticle,
+  toc: rule14bMeta.toc,
+  sections: [],
+  faqs: rule14bMeta.faqs,
+  sources: [],
+  related: [],
+}, {
+  slug: 'blinkit-seller-onboarding-process',
+  title: 'Blinkit seller onboarding, step by step',
+  seoTitle: 'Blinkit Seller Onboarding Process 2026: Step-by-Step Guide',
+  intro: 'What to prepare, who decides, and how stock reaches its first order.',
+  description: 'How to sell on Blinkit in 2026: eligibility, documents, barcodes, charges, warehouse checks and going live, with a checklist and margin calculator.',
+  category: 'Quick commerce',
+  platform: 'Blinkit',
+  date: '2026-12-28',
+  minutes: 12,
+  image: '/sites/goportals/blog-blinkit-cover-1440.webp',
+  imageSmall: '/sites/goportals/blog-blinkit-cover-480.webp',
+  imageMedium: '/sites/goportals/blog-blinkit-cover-960.webp',
+  imageAlt: 'Blinkit seller onboarding guide by GoPortals, with store shelves and a GoPortals carton',
+  articleHtml: blinkitArticle,
+  toc: blinkitMeta.toc,
+  sections: [],
+  faqs: blinkitMeta.faqs,
+  sources: [],
+  related: [],
 }];

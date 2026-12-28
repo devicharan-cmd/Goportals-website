@@ -83,6 +83,23 @@
 .reference-story-header h1 { margin: 20px 0; color: #103849; font-family: var(--font-display); font-size: clamp(28px, 3.2vw, 48px); line-height: 1.12; letter-spacing: -.025em; font-weight: 800; }
 .reference-story-header img { display: block; width: 100%; height: auto; border-radius: 16px; }
 .reference-story-header > p { margin: 20px 0 0; color: #526873; font-size: 18px; line-height: 1.6; }
+.imported-article .pic { display: block; width: 100%; height: auto; border-radius: 16px; margin: 0 0 20px; }
+.imported-article p { margin: 0 0 20px; }
+.imported-article .frame, .imported-article .faqs { background: #eef4e8; padding: 20px; border-radius: 16px; margin: 20px 0; overflow-x: auto; }
+.imported-article .frame h3, .imported-article .faqs h2 { margin-top: 0; }
+.imported-article table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.5; }
+.imported-article th, .imported-article td { padding: 10px 12px; border: 1px solid #d0dcd3; text-align: left; vertical-align: top; }
+.imported-article thead th { background: #103849; color: white; }
+.imported-article tbody th { color: #103849; }
+.imported-article blockquote { margin: 0 0 20px; padding: 8px 16px; border-left: 3px solid #96c32c; }
+.imported-article blockquote p { margin-bottom: 6px; font-weight: 700; }
+.imported-article summary { cursor: pointer; color: #103849; font-weight: 700; padding: 12px 0; }
+.imported-article details + details { border-top: 1px solid #cbd9bd; }
+.imported-article .cta { background: #103849; color: white; border-radius: 16px; padding: 24px; }
+.imported-article .cta h2 { color: white; margin-top: 0; }
+.imported-article .cta a { display: inline-block; background: #96c32c; color: #103849; padding: 8px 16px; border-radius: 10px; text-decoration: none; }
+.imported-article .small, .imported-article .src { font-size: 14px; }
+.imported-article sup { font-size: 11px; line-height: 0; }
 .reference-prose a, .reference-side-card a { color: #176781; font-weight: 700; }
 .blog-table-wrap { overflow-x: auto; border: 1px solid #cbd8d0; border-radius: 10px; }
 .blog-table-wrap table { width: 100%; border-collapse: collapse; font-size: 14px; white-space: nowrap; }

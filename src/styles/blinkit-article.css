@@ -1,0 +1,53 @@
+.imported-blinkit .sec { margin: 30px 0; scroll-margin-top: 100px; }
+.imported-blinkit .container { min-width: 0; width: 100%; }
+.imported-blinkit .split, .imported-blinkit .pair, .imported-blinkit .two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.imported-blinkit .split > h2 { grid-column: 1 / -1; }
+.imported-blinkit .photo { margin: 16px 0; }
+.imported-blinkit .photo img { display: block; width: 100%; height: auto; border-radius: 14px; }
+.imported-blinkit figcaption, .imported-blinkit .fine { font-size: 13px; color: #506875; }
+.imported-blinkit .tw { overflow-x: auto; }
+.imported-blinkit .t { width: 100%; border-collapse: collapse; }
+.imported-blinkit .firm, .imported-blinkit .note, .imported-blinkit .check, .imported-blinkit .calc, .imported-blinkit .map {
+  background: #eef3e8;
+  border: 1px solid #cbd9c5;
+  border-radius: 14px;
+  padding: 16px;
+  margin: 14px 0;
+}
+.imported-blinkit .fields, .imported-blinkit .calc__out {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.imported-blinkit .fields label { display: grid; gap: 5px; min-width: 0; }
+.imported-blinkit .fields input {
+  width: 100%;
+  border: 1px solid #b7cbc3;
+  border-radius: 8px;
+  background: white;
+  padding: 9px;
+  color: #103849;
+}
+.imported-blinkit .check label { display: flex; align-items: baseline; gap: 9px; padding: 5px 0; }
+.imported-blinkit input[type=checkbox] { accent-color: #176781; }
+.imported-blinkit .acts { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+.imported-blinkit .btn, .imported-blinkit #gpWa {
+  display: inline-block;
+  border: 1px solid #176781;
+  border-radius: 10px;
+  padding: 8px 14px;
+  color: #103849;
+  font-weight: 700;
+}
+.imported-blinkit .btn--primary { background: #103849; color: white; }
+.imported-blinkit .map, .imported-blinkit .steps, .imported-blinkit .rows { padding-left: 20px; }
+.imported-blinkit .faq details { padding: 8px 0; }
+.imported-blinkit .close { background: #eef3e8; padding: 18px; border-radius: 14px; }
+@media (max-width: 767px) {
+  .imported-blinkit .split, .imported-blinkit .pair, .imported-blinkit .two { grid-template-columns: 1fr; }
+  .imported-blinkit .sec { margin: 22px 0; }
+}

@@ -1,0 +1,62 @@
+{
+  "toc": [
+    {
+      "id": "address",
+      "title": "Why has a new state always needed a new address?"
+    },
+    {
+      "id": "qualify",
+      "title": "Can your brand use Rule 14B?"
+    },
+    {
+      "id": "limit",
+      "title": "What does the ₹2.5 lakh limit really count?"
+    },
+    {
+      "id": "apply",
+      "title": "How do you apply on the GST portal?"
+    },
+    {
+      "id": "wait",
+      "title": "What happens after you submit?"
+    },
+    {
+      "id": "upkeep",
+      "title": "What will the new GSTIN ask of you?"
+    },
+    {
+      "id": "state",
+      "title": "Which state should you open first?"
+    },
+    {
+      "id": "home",
+      "title": "Get the home address right first"
+    },
+    {
+      "id": "faqs",
+      "title": "FAQs"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can I take two Rule 14B registrations in the same state?",
+      "answer": "No. The rule allows one per PAN in each state or union territory. You can add more warehouses of the same operator to it as additional places of business."
+    },
+    {
+      "question": "Can I bill my own website orders from this GSTIN?",
+      "answer": "No. It is only for supplies through an e-commerce operator. If you plan to sell directly in that state, you need a different registration."
+    },
+    {
+      "question": "My home GSTIN is under Rule 14A. Can I still apply?",
+      "answer": "Not until you leave Rule 14A. File FORM GST REG-32 to withdraw from it first, then apply under Rule 14B."
+    },
+    {
+      "question": "I already have a virtual office GSTIN in that state. Should I switch?",
+      "answer": "You cannot add a Rule 14B registration in a state where you hold an active regular one. Your existing registration continues as it is. Speak to your CA before you surrender a working GSTIN."
+    },
+    {
+      "question": "Do I need a name board at the Amazon warehouse?",
+      "answer": "No. The rule says the name board requirement does not apply to these registrations."
+    }
+  ]
+}

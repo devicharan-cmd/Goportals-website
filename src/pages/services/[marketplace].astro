@@ -73,6 +73,7 @@ const path = `/services/${guide?.slug ?? service?.slug}/`;
   <section class="story-section channel-close">
     <div class="story-wrap">
       <p class="story-note">Platform eligibility and approvals remain with the platform. Confirm scope and responsibilities before work begins.</p>
+      {['blinkit-account-management', 'quick-commerce-management'].includes(service.slug) && <p><a href="/blog/blinkit-seller-onboarding-process/">Blinkit seller onboarding process →</a></p>}
       {service.slug === 'quick-commerce-management' && <ServiceRelatedLinks hrefs={platformGuides.filter((g) => ['blinkit', 'zepto', 'instamart', 'flipkart-minutes', 'amazon-now'].some((key) => g.slug.startsWith(key))).map((g) => '/services/' + g.slug + '/')} />}
       <a class="button" href="/contact/">Discuss {service.body} →</a>
     </div>
