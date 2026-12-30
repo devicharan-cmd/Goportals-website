@@ -1,0 +1,54 @@
+{
+  "toc": [
+    {
+      "id": "section-1",
+      "title": "The short answer"
+    },
+    {
+      "id": "section-2",
+      "title": "What changed, and when"
+    },
+    {
+      "id": "section-3",
+      "title": "The ₹1,000 cliff on Amazon"
+    },
+    {
+      "id": "section-4",
+      "title": "Where your margin goes now"
+    },
+    {
+      "id": "section-5",
+      "title": "What Amazon changes in early 2027"
+    },
+    {
+      "id": "section-6",
+      "title": "Five checks to run this week"
+    },
+    {
+      "id": "section-7",
+      "title": "Mistakes that quietly cost money"
+    },
+    {
+      "id": "faqs",
+      "title": "Frequently asked questions"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Has Amazon or Flipkart announced a fee increase for 2027?",
+      "answer": "Amazon.in has, with changes from 5 January and 1 February 2027. We found no Flipkart announcement as of 30 December 2026."
+    },
+    {
+      "question": "Is Amazon’s referral fee really zero below ₹1,000?",
+      "answer": "Yes, on eligible products priced under ₹1,000 since 16 March 2026. Closing fee, shipping and GST on fees still apply."
+    },
+    {
+      "question": "Does Flipkart charge commission on fashion above ₹1,000?",
+      "answer": "No. Since 8 July 2026 all fashion products carry zero commission."
+    },
+    {
+      "question": "Should I price every product at ₹999?",
+      "answer": "No. It matters most for SKUs close to ₹1,000. A product that can sell well above the break-even price can earn more at the higher price."
+    }
+  ]
+}

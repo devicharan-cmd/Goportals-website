@@ -2,6 +2,8 @@ import { rule14bArticle } from './rule14bArticle.ts';
 import rule14bMeta from './rule14b-meta.json' with { type: 'json' };
 import { blinkitArticle } from './blinkitArticle.ts';
 import blinkitMeta from './blinkit-meta.json' with { type: 'json' };
+import { feeWarsArticle } from './feeWarsArticle.ts';
+import feeWarsMeta from './feeWars-meta.json' with { type: 'json' };
 
 export interface BlogTable {
   headings: string[];
@@ -169,6 +171,26 @@ export const blogPosts: BlogPost[] = [{
   toc: blinkitMeta.toc,
   sections: [],
   faqs: blinkitMeta.faqs,
+  sources: [],
+  related: [],
+}, {
+  slug: 'marketplace-fee-wars-2027-seller-margins',
+  title: 'Marketplace Fee Wars 2027: How Zero-Referral & Commission Shifts Actually Impact Seller Margins',
+  seoTitle: 'Marketplace Fee Wars 2027: Amazon & Flipkart Seller Margins',
+  intro: 'Commission is zero on most products under ₹1,000. Here is what still comes out of each order, what Amazon changes in early 2027, and how to price around it.',
+  description: 'How zero referral fees and zero commission change seller margins on Amazon.in and Flipkart: the ₹1,000 cliff, hidden costs, 2027 changes and five checks.',
+  category: 'Marketplace strategy',
+  platform: 'Amazon & Flipkart',
+  date: '2026-12-30',
+  minutes: 6,
+  image: '/sites/goportals/blog-fee-wars-cover-1440.webp',
+  imageSmall: '/sites/goportals/blog-fee-wars-cover-480.webp',
+  imageMedium: '/sites/goportals/blog-fee-wars-cover-960.webp',
+  imageAlt: 'GoPortals guide to marketplace fees on Amazon and Flipkart in 2027',
+  articleHtml: feeWarsArticle,
+  toc: feeWarsMeta.toc,
+  sections: [],
+  faqs: feeWarsMeta.faqs,
   sources: [],
   related: [],
 }];

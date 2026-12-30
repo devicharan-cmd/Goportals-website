@@ -1,0 +1,36 @@
+.fee-wars .fw-note {
+  border: 1px solid #cbd9bd;
+  border-left: 4px solid #96c32c;
+  border-radius: 12px;
+  background: #eef4e8;
+  padding: 16px 20px;
+  margin: 20px 0;
+}
+.fee-wars .fw-note p { margin: 6px 0 0; }
+.fee-wars .fw-bars, .fee-wars .fw-photo { margin: 20px 0; }
+.fee-wars .fw-bars {
+  border: 1px solid #d0dcd3;
+  border-radius: 14px;
+  padding: 16px;
+  background: #eef4e8;
+}
+.fee-wars .fw-bars figcaption { font-weight: 700; margin-bottom: 12px; }
+.fee-wars .fw-bars > div {
+  display: grid;
+  grid-template-columns: minmax(95px, 1fr) minmax(0, 2fr) auto;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0;
+}
+.fee-wars .fw-bars i { display: block; height: 12px; border-radius: 6px; background: #176781; }
+.fee-wars .fw-bars i.alt { background: #96c32c; }
+.fee-wars .fw-bars small, .fee-wars .fw-photo figcaption { font-size: 13px; color: #526873; }
+.fee-wars .fw-photo img { display: block; width: 100%; height: auto; border-radius: 14px; }
+.fee-wars .fw-photo figcaption { margin-top: 6px; }
+.fee-wars .fw-steps li { padding: 6px 0; }
+.fee-wars .blog-table-wrap table { white-space: normal; min-width: 480px; }
+@media (max-width: 600px) {
+  .fee-wars .fw-bars > div { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 8px; }
+  .fee-wars .fw-bars i { grid-column: 1 / -1; grid-row: 2; }
+  .fee-wars .fw-bars b { grid-column: 2; grid-row: 1; }
+}
