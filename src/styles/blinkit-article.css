@@ -69,6 +69,17 @@
   text-decoration: none;
 }
 .reference-prose .imported-blinkit a.btn--primary:hover { background: #176781; }
+.reference-prose .imported-blinkit #gpWa {
+  color: #087a46;
+  background: #e5f6ec;
+  border: 1px solid #79c99c;
+}
+.reference-prose .imported-blinkit #gpWa:hover,
+.reference-prose .imported-blinkit #gpWa:focus-visible {
+  color: #065c35;
+  background: #d3efdf;
+  border-color: #39a96a;
+}
 .imported-blinkit .map, .imported-blinkit .steps, .imported-blinkit .rows { padding-left: 20px; }
 .imported-blinkit .faq details { padding: 8px 0; }
 .imported-blinkit .close { background: #eef3e8; padding: 18px; border-radius: 14px; }
