@@ -127,16 +127,16 @@
   align-items: center;
   justify-content: center;
   gap: 7px;
-  color: #176781;
-  background: #e5f2eb;
-  border: 1px solid #a6d9bb;
+  color: #087a46;
+  background: #e5f6ec;
+  border: 1px solid #79c99c;
   text-decoration: none;
 }
 .reference-side-card .reference-whatsapp:hover,
 .reference-side-card .reference-whatsapp:focus-visible {
-  color: #103849;
-  background: #d9ece2;
-  border-color: #82c8a1;
+  color: #065c35;
+  background: #d3efdf;
+  border-color: #39a96a;
 }
 .reference-whatsapp svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; flex: none; }
 .reference-or { text-align: center; margin-top: 12px; font-size: 11px; color: #526873; }
