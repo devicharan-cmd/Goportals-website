@@ -122,7 +122,22 @@
 .reference-contact-form .form-privacy, .reference-form-status { margin: 0; font-size: 11px; line-height: 16px; color: #526873; }
 .reference-form-status:empty { display: none; }
 .reference-contact-form .field-error:empty { display: none; }
-.reference-side-card .reference-whatsapp { display: flex; align-items: center; justify-content: center; gap: 7px; }
+.reference-side-card .reference-whatsapp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  color: #176781;
+  background: #e5f2eb;
+  border: 1px solid #a6d9bb;
+  text-decoration: none;
+}
+.reference-side-card .reference-whatsapp:hover,
+.reference-side-card .reference-whatsapp:focus-visible {
+  color: #103849;
+  background: #d9ece2;
+  border-color: #82c8a1;
+}
 .reference-whatsapp svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; flex: none; }
 .reference-or { text-align: center; margin-top: 12px; font-size: 11px; color: #526873; }
 .reference-side-link { display: block; padding: 9px 0; font-size: 14px; }
