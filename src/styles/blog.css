@@ -141,6 +141,8 @@
 .reference-whatsapp svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; flex: none; }
 .reference-or { text-align: center; margin-top: 12px; font-size: 11px; color: #526873; }
 .reference-side-link { display: block; padding: 9px 0; font-size: 14px; }
+.reference-side-link.reference-call { display: inline-flex; align-items: center; gap: 8px; }
+.reference-call svg { width: 16px; height: 16px; flex: none; }
 .reference-article-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .reference-article-nav a { border: 2px solid #103849; background: white; border-radius: 16px; padding: 16px; color: #103849; font-size: 16px; font-weight: 700; text-decoration: none; }
 .reference-article-nav .reference-all-articles { justify-self: start; width: fit-content; border: 2px solid #103849; padding: 10px 16px; color: #103849; text-decoration: none; }
