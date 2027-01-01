@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Breadcrumbs from '../../components/sites/goportals/Breadcrumbs.astro';
+import PageHero from '../../components/sites/goportals/PageHero.astro';
 import { insightGuides } from '../../data/insightGuides';
 import { relatedEditorialResources } from '../../data/relatedResources';
 import EditorialResources from '../../components/sites/goportals/EditorialResources.astro';
@@ -13,13 +13,9 @@ export function getStaticPaths() {
 const { guide } = Astro.props;
 ---
 <BaseLayout title={guide.title} description={guide.description} canonicalPath={`/insights/${guide.slug}/`} ogType="article" ogImage={`/sites/goportals/${guide.image}`} ogImageAlt={guide.imageAlt} article={{ headline: guide.title, description: guide.description }}>
+  <PageHero eyebrow={guide.category} title={guide.title} description={guide.description} breadcrumb={guide.title} parent={{ label: 'Insights', href: '/insights/' }} image={guide.image} imageAlt={guide.imageAlt} theme="insight" showActions={false} />
   <section class="content-section section-paper insight-guide-page">
     <div class="page-container">
-      <Breadcrumbs current={guide.title} parent={{ label: 'Insights', href: '/insights/' }} />
-      <p class="eyebrow hero-eyebrow-pill">{guide.category}</p>
-      <h1>{guide.title}</h1>
-      <p class="insight-guide-lede">{guide.description}</p>
-      <img class="insight-guide-cover" src={`/sites/goportals/${guide.image}`} srcset={`/sites/goportals/${guide.imageSmall} 640w, /sites/goportals/${guide.image} ${guide.image.startsWith('guide-amazon') ? 1200 : 1000}w`} sizes="(max-width: 850px) 100vw, 1000px" alt={guide.imageAlt} width="1000" height="667" />
       <div class="article-layout insights-article-layout">
         <aside class="article-aside"><p class="eyebrow">IN THIS GUIDE</p><nav aria-label="Guide sections">
           {guide.sections.map((section, index) => <a href={`#guide-section-${index + 1}`}>{section.title}</a>)}
