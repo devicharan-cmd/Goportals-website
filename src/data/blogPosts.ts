@@ -229,7 +229,7 @@ export const blogPosts: BlogPost[] = [{
   image: '/sites/goportals/blog-quick-compare-cover-1440.webp',
   imageSmall: '/sites/goportals/blog-quick-compare-cover-480.webp',
   imageMedium: '/sites/goportals/blog-quick-compare-cover-960.webp',
-  imageAlt: 'Three doors sized by store count for Blinkit, Instamart and Flipkart Minutes',
+  imageAlt: 'GoPortals quick-commerce guide comparing Blinkit, Swiggy Instamart and Flipkart Minutes by demand, category and city',
   articleHtml: quickCompareArticle,
   toc: quickCompareMeta.toc,
   sections: [],

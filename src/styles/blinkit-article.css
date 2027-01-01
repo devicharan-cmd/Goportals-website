@@ -74,6 +74,7 @@
 .reference-prose .imported-blinkit a.btn--whatsapp:hover,
 .reference-prose .imported-blinkit a.btn--whatsapp:focus-visible {
   background: #128c46;
+  border-color: #128c46;
   color: #fff;
 }
 .reference-prose .imported-blinkit a.btn--primary,

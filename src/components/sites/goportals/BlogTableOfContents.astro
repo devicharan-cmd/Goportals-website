@@ -19,3 +19,38 @@ const items = post.toc ?? [
     {items.map((item) => <a href={`#${item.id}`}>{item.title}</a>)}
   </nav>
 </details>
+<script>
+  const scrollArea = document.querySelector<HTMLElement>('#page-scroll');
+  const menus = Array.from(document.querySelectorAll<HTMLElement>('.reference-toc nav'));
+  if (scrollArea && menus.length) {
+    const links = Array.from(menus[0].querySelectorAll<HTMLAnchorElement>('a[href^="#"]'));
+    const sections = links.map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))));
+    let pending = false;
+    let active = -1;
+    const update = () => {
+      pending = false;
+      const threshold = scrollArea.getBoundingClientRect().top + 100;
+      let current = 0;
+      sections.forEach((section, index) => {
+        if (section && section.getBoundingClientRect().top <= threshold) current = index;
+      });
+      if (current === active) return;
+      active = current;
+      menus.forEach((menu) => menu.querySelectorAll<HTMLAnchorElement>('a').forEach((link, index) => {
+        link.classList.toggle('is-read', index < current);
+        if (index === current) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }));
+    };
+    const schedule = () => {
+      if (!pending) {
+        pending = true;
+        requestAnimationFrame(update);
+      }
+    };
+    scrollArea.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    window.addEventListener('load', schedule);
+    update();
+  }
+</script>
