@@ -2,6 +2,7 @@
 import { serviceOffers, siteContact } from '../../../data/website';
 import { servicePageContent } from '../../../data/servicePageContent';
 import ServiceStory from './ServiceStory.astro';
+import AdvertisingGuide from './AdvertisingGuide.astro';
 import ServiceSearchContext from './ServiceSearchContext.astro';
 import ServiceRelatedLinks from './ServiceRelatedLinks.astro';
 import ServicePagination from './ServicePagination.astro';
@@ -67,6 +68,7 @@ if (!detail) {
   </section>
 
   <ServiceStory index={Number(service.number) - 1} />
+  {service.number === '04' && <AdvertisingGuide />}
   <ServiceSearchContext index={currentIndex} />
   <section class="content-section section-paper">
     <div class="page-container">

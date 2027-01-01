@@ -1,0 +1,57 @@
+---
+const formats = [
+  { title: 'Sponsored Products', copy: 'Promote individual listings. Review search terms and product targets to see which clicks lead to attributed sales.' },
+  { title: 'Sponsored Brands', copy: 'Introduce a brand or product collection through eligible brand campaigns. Check account and marketplace eligibility before planning creative.' },
+  { title: 'Display ads', copy: 'Explore audience or contextual placements where available. Choose a goal and measurement window that fits the campaign.' },
+];
+---
+
+<section class="content-section ad-guide" aria-labelledby="ad-guide-title">
+  <div class="page-container">
+    <p class="eyebrow">MARKETPLACE PPC GUIDE</p>
+    <h2 id="ad-guide-title">How we plan marketplace advertising</h2>
+    <p class="guide-intro">Start with eligible products, a clear sales or awareness goal, and a budget the brand can sustain. Campaign availability and settings vary by marketplace and account.</p>
+    <div class="guide-grid">
+      {formats.map((format) => <article class="guide-card"><h3>{format.title}</h3><p>{format.copy}</p></article>)}
+    </div>
+    <div class="guide-panel guide-example">
+      <h3>ACOS and ROAS, with an example</h3>
+      <p>In this illustrative example, ₹2,000 in ad spend produces ₹10,000 in attributed sales. ACOS is spend divided by attributed sales, or 20%. ROAS is attributed sales divided by spend, or 5×.</p>
+      <p>Compare ACOS with your contribution margin before advertising, after product costs, marketplace fees and fulfilment. Attribution windows and returns can change the final picture.</p>
+    </div>
+    <div class="guide-panel">
+      <h3>Budget, bids and reporting</h3>
+      <ol>
+        <li>Set a test budget by product and goal. Check stock and listing readiness before increasing spend.</li>
+        <li>Review search terms, bids and spend. Exclude irrelevant targets where supported and give new tests enough time to collect data.</li>
+        <li>Report spend, attributed sales, ACOS, ROAS and conversion alongside the actions taken. Review awareness campaigns against their own objectives.</li>
+      </ol>
+      <p>For platform definitions and available formats, see <a href="https://advertising.amazon.com/library/guides/acos-advertising-cost-of-sales">Amazon Ads’ ACOS guide</a> and <a href="https://advertising.amazon.com/library/guides/display-ads-guide">display ads guide</a>.</p>
+    </div>
+    <p><a href="/case-studies/">Explore GoPortals case studies</a> · <a href="#service-enquiry">Discuss your advertising requirements</a></p>
+  </div>
+</section>
+
+<style>
+  .ad-guide { background: #fff; border-block: 1px solid #d6e1df; }
+  .ad-guide .eyebrow { display: flex; align-items: center; gap: .7rem; color: #176781; }
+  .ad-guide .eyebrow::before { content: ''; width: 2.5rem; height: 4px; border-radius: 99px; background: #96c32c; }
+  .ad-guide h2 { margin: .6rem 0; color: #103849; }
+  .guide-intro, .guide-panel p, .guide-panel ol { max-width: 78ch; line-height: 1.65; }
+  .guide-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+  .guide-card, .guide-panel { border: 1px solid #d4dfd5; border-radius: 1rem; padding: clamp(1rem, 2vw, 1.5rem); background: #f5f6ef; color: #103849; }
+  .guide-card { border-top: 4px solid #96c32c; background: #fff; }
+  .guide-card:nth-child(2) { border-top-color: #176781; }
+  .guide-card:nth-child(3) { border-top-color: #b7cf72; }
+  .guide-card p, .guide-panel p, .guide-panel ol { color: #375866; }
+  .guide-example { background: #eaf3dc; border-color: #c8dda8; color: #103849; }
+  .guide-example h3 { color: #2f5c0d; }
+  .guide-example p { color: #375866; }
+  .guide-panel { margin: 1rem 0; }
+  .guide-card h3, .guide-panel h3 { margin-top: 0; }
+  .guide-panel a, .ad-guide > div > p a { color: #176781; text-decoration: underline; }
+  .guide-panel li + li { margin-top: .5rem; }
+  @media (max-width: 760px) {
+    .guide-grid { grid-template-columns: 1fr; }
+  }
+</style>
