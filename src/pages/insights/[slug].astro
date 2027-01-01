@@ -2,6 +2,8 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/sites/goportals/Breadcrumbs.astro';
 import { insightGuides } from '../../data/insightGuides';
+import { relatedEditorialResources } from '../../data/relatedResources';
+import EditorialResources from '../../components/sites/goportals/EditorialResources.astro';
 import '../../styles/insight-guides.css';
 
 export function getStaticPaths() {
@@ -10,7 +12,7 @@ export function getStaticPaths() {
 
 const { guide } = Astro.props;
 ---
-<BaseLayout title={guide.title} description={guide.description} canonicalPath={`/insights/${guide.slug}/`} ogType="article" ogImage={`/sites/goportals/${guide.image}`} ogImageAlt={guide.imageAlt}>
+<BaseLayout title={guide.title} description={guide.description} canonicalPath={`/insights/${guide.slug}/`} ogType="article" ogImage={`/sites/goportals/${guide.image}`} ogImageAlt={guide.imageAlt} article={{ headline: guide.title, description: guide.description }}>
   <section class="content-section section-paper insight-guide-page">
     <div class="page-container">
       <Breadcrumbs current={guide.title} parent={{ label: 'Insights', href: '/insights/' }} />
@@ -31,6 +33,7 @@ const { guide } = Astro.props;
             <a class="text-link" href="/services/quick-commerce-management/">Explore quick-commerce management <span aria-hidden="true">→</span></a>
           </section>}
           <section class="article-conclusion"><h2>Explore more insights</h2><a class="text-link" href="/insights/">Back to Insights <span aria-hidden="true">→</span></a></section>
+          <EditorialResources resources={relatedEditorialResources(guide.slug)} />
         </div>
       </div>
     </div>

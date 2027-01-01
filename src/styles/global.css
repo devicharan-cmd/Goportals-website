@@ -1336,6 +1336,21 @@ html:has(.contact-enquiry-dialog[open]) { overflow: hidden; }
 .founder-grid-compact .eyebrow { color: var(--blue); font-size: 9px; }
 .founder-grid-compact h3 { margin: 2px 0 5px; color: var(--ink); font-size: 17px; }
 .founder-grid-compact a { color: var(--blue); font-size: 12px; }
+.contact-founders .founder-grid-compact article { grid-template-columns: 34% minmax(0, 1fr); }
+.contact-founders .founder-grid-compact img { width: 100%; }
+.contact-founders .founder-grid-compact article > div { container-type: inline-size; padding-inline: 8px; }
+.contact-founders .founder-grid-compact .eyebrow {
+  font-size: 9px !important;
+  line-height: 1.2;
+  letter-spacing: .04em;
+  margin: 2px 0;
+}
+.contact-founders .founder-grid-compact .founder-email {
+  font-size: clamp(10px, 8cqw, 15px);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
 .contact-founders { margin-top: 28px; }
 .about-cta { display: grid; grid-template-columns: 1fr .8fr; gap: 50px; align-items: center; }.about-cta h2 { margin-top: 12px; font-family: Outfit, Arial, sans-serif; font-size: clamp(38px,5vw,62px); line-height: 1; font-weight: 500; }.about-cta > div:last-child p { margin-bottom: 18px; }
 .contact-page-section { padding-top: 24px; }
@@ -2481,7 +2496,6 @@ body ::-moz-selection { color: #17323c !important; background-color: #96c32c !im
 @media (max-width: 650px) {
   .contact-founders .founder-grid-compact h3 { font-size: 15px; line-height: 1.2; }
   .contact-founders .founder-grid-compact .eyebrow { margin: 2px 0; font-size: 9px !important; line-height: 1.2; letter-spacing: .04em; }
-  .contact-founders .founder-grid-compact .founder-email { font-size: 13px; }
   .contact-founders .founder-grid-compact .founder-link { font-size: 11px; }
   .founder-profile-column { overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: #fff; box-shadow: 0 8px 20px rgba(16,56,73,.08); }
   .founder-profile-column .founder-grid-featured article { grid-template-columns: clamp(112px, 38%, 132px) minmax(0, 1fr); border: 0; border-radius: 0; box-shadow: none; }

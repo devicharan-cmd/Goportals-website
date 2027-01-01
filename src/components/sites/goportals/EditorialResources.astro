@@ -1,0 +1,50 @@
+---
+interface Props {
+  resources: { title: string; description: string; href: string }[];
+}
+const { resources } = Astro.props;
+---
+{resources.length > 0 && <nav class="editorial-resources" aria-label="Related articles and guides">
+  <h3>Related articles and guides</h3>
+  {resources.map((resource) => <a href={resource.href}>
+    <span><strong>{resource.title}</strong><small>{resource.description}</small></span>
+    <span aria-hidden="true">→</span>
+  </a>)}
+</nav>}
+
+<style>
+  .editorial-resources {
+    display: grid;
+    gap: 10px;
+    margin-block: 24px;
+  }
+  .editorial-resources h3 {
+    margin: 0;
+    color: #103849;
+    font-size: 1.2rem;
+  }
+  .editorial-resources a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 16px;
+    border: 1px solid #cbd9d2;
+    border-radius: 12px;
+    background: #f5f6ef;
+    color: #103849;
+    text-decoration: none;
+  }
+  .editorial-resources small {
+    display: block;
+    margin-top: 4px;
+    color: #425e69;
+    font-size: 0.9rem;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+  .editorial-resources a:hover, .editorial-resources a:focus-visible {
+    border-color: #176781;
+    outline-color: #176781;
+  }
+</style>

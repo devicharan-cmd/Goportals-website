@@ -4,6 +4,8 @@ import { blogPosts, formatBlogDate, type BlogPost } from '../../data/blogPosts';
 import { siteContact } from '../../data/website';
 import { insightGuides } from '../../data/insightGuides';
 import ContactForm from '../../components/sites/goportals/ContactForm.astro';
+import EditorialResources from '../../components/sites/goportals/EditorialResources.astro';
+import { relatedEditorialResources } from '../../data/relatedResources';
 import '../../styles/blog.css';
 import '../../styles/blinkit-article.css';
 import '../../styles/fee-wars.css';
@@ -55,7 +57,7 @@ const articleHtml = post.articleHtml?.replace(/href="https?:\/\/(?:www\.)?goport
             </>}
           </div>
           <div class="reference-article-nav">
-            {blogPosts.filter((item) => item.slug !== post.slug).slice(0, 2).map((item) => <a href={`/blog/${item.slug}/`}>Read article <span class="pagination-arrow" aria-hidden="true">→</span><strong>{item.title}</strong></a>)}
+            <EditorialResources resources={relatedEditorialResources(post.slug)} />
             <a class="reference-all-articles" href="/blog/">All articles <span class="pagination-arrow" aria-hidden="true">→</span></a>
           </div>
         </article>

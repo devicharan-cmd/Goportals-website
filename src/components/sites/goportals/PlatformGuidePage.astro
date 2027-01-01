@@ -12,6 +12,8 @@ import ServicePhoto from './ServicePhoto.astro';
 import ServicePagination from './ServicePagination.astro';
 import { channelPagination } from '../../../data/channelPagination';
 import ServiceRelatedLinks from './ServiceRelatedLinks.astro';
+import EditorialResources from './EditorialResources.astro';
+import { resourcesForTopic } from '../../../data/relatedResources';
 import { platformPhoto } from '../../../data/servicePhotos';
 import '../../../styles/service-experience.css';
 import '../../../styles/service-stories.css';
@@ -64,6 +66,7 @@ const source = platformSources[guide.slug];
         ...(['blinkit', 'zepto', 'instamart', 'flipkart-minutes', 'amazon-now'].some((key) => guide.slug.startsWith(key)) ? ['/services/quick-commerce-management/'] : []),
         ...platformGuides.filter((item) => item.slug !== guide.slug && item.slug.split('-')[0] === guide.slug.split('-')[0]).map((item) => '/services/' + item.slug + '/'),
       ]} />
+      <EditorialResources resources={resourcesForTopic(guide.slug)} />
       <a class="button" href="/contact/">Discuss {guide.name} management →</a>
     </div>
   </section>

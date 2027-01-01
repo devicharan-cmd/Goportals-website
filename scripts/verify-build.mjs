@@ -21,6 +21,8 @@ const localRoutes = [...routes, ...redirectRoutes];
 const sitemapRoutes = routes;
 const localFiles = new Set();
 const titles = new Set();
+const descriptions = new Set();
+const inboundRoutes = new Set();
 for (const route of routes) {
   const relativeFile = route === '/' ? 'index.html' : `${route.slice(1)}index.html`;
   const html = await readFile(new URL(relativeFile, output), 'utf8');
@@ -31,7 +33,12 @@ for (const route of routes) {
     assert.equal(doc.querySelectorAll('h1').length, 1, `${route} must have one primary heading`);
     assert.equal(doc.querySelectorAll('main').length, 1, `${route} must have one main landmark`);
     assert.ok(doc.title.includes('GoPortals'), `${route} needs a branded title`);
-    assert.ok(doc.querySelector('meta[name="description"]')?.content.length > 50, `${route} needs a useful description`);
+    const description = doc.querySelector('meta[name="description"]')?.content;
+    assert.ok(description?.length > 50, `${route} needs a useful description`);
+    assert.ok(!descriptions.has(description), `Duplicate page description: ${route}`);
+    descriptions.add(description);
+    assert.match(doc.querySelector('meta[name="robots"]')?.content ?? '', /\bindex\b/, `${route} must allow indexing`);
+    assert.equal(doc.querySelector('meta[property="og:url"]')?.content, `https://goportals.co${route}`, `${route} needs a matching social URL`);
     assert.equal(doc.querySelector('link[rel="canonical"]')?.href, `https://goportals.co${route}`, `${route} canonical must match the route`);
     assert.ok(!titles.has(doc.title), `Duplicate page title: ${doc.title}`);
     titles.add(doc.title);
@@ -44,6 +51,7 @@ for (const route of routes) {
       if (href?.startsWith('/')) {
         const destination = href.split('#')[0];
         assert.ok(localRoutes.includes(destination), `${route} links to an unlisted local route: ${href}`);
+        if (destination !== route) inboundRoutes.add(destination);
       }
       assert.doesNotMatch(href ?? '', /^https?:\/\/(www\.)?goportals\.co\/(?!$)/, `Internal link should be local: ${href}`);
     }
@@ -61,6 +69,8 @@ for (const route of routes) {
     await window.happyDOM.close();
   }
 }
+
+for (const route of routes) assert.ok(inboundRoutes.has(route), `Canonical route has no incoming internal links: ${route}`);
 
 for (const file of [...localFiles]) {
   if (!file.endsWith('.css')) continue;

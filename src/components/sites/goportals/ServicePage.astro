@@ -9,6 +9,9 @@ import { serviceFaqs, serviceClosingTitles } from '../../../data/serviceEditoria
 import ContactForm from './ContactForm.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
 import { marketplaceServices } from '../../../data/marketplaceServices';
+import EditorialResources from './EditorialResources.astro';
+import { resourcesForTopic } from '../../../data/relatedResources';
+import { serviceDecisionGuides } from '../../../data/serviceDecisionGuides';
 
 interface Props {
   service: typeof serviceOffers[number];
@@ -65,6 +68,17 @@ if (!detail) {
 
   <ServiceStory index={Number(service.number) - 1} />
   <ServiceSearchContext index={currentIndex} />
+  <section class="content-section section-paper">
+    <div class="page-container">
+      <h2>{serviceDecisionGuides[currentIndex].question}</h2>
+      <ol class="service-decision-steps">
+        {serviceDecisionGuides[currentIndex].steps.map((step) => <li>{step}</li>)}
+      </ol>
+    </div>
+  </section>
+  {resourcesForTopic(service.href).length > 0 && <div class="page-container">
+    <EditorialResources resources={resourcesForTopic(service.href)} />
+  </div>}
   {service.number === '01' && <div class="page-container"><a href="/blog/blinkit-seller-onboarding-process/">Blinkit seller onboarding process →</a></div>}
 
 
@@ -104,6 +118,15 @@ if (!detail) {
     next={{ label: nextService.body, href: nextService.href }}
   />
 </div>
+
+<style>
+  .service-decision-steps {
+    max-width: 75ch;
+    padding-left: 1.5rem;
+    line-height: 1.65;
+  }
+  .service-decision-steps li + li { margin-top: 0.65rem; }
+</style>
 
 
 
