@@ -95,7 +95,8 @@ for (const redirect of vercelConfig.redirects) {
 for (const path of ['/hello-world/', '/projects/', '/about-leaders/']) {
   assert.ok(!sitemap.includes(`https://goportals.co${path}</loc>`), `Legacy URL must not be in sitemap: ${path}`);
 }
-for (const [source, destination] of [['/projects/', '/case-studies/'], ['/about-leaders/', '/about/']]) {
+assert.ok(!vercelConfig.redirects.some((redirect) => ['/projects', '/projects/'].includes(redirect.source)), 'The retired projects URL must not redirect');
+for (const [source, destination] of [['/about-leaders/', '/about/']]) {
   assert.equal(vercelConfig.redirects.find((redirect) => redirect.source === source)?.destination, destination, `Missing legacy redirect: ${source}`);
 }
 const notFound = await readFile(new URL('404.html', output), 'utf8');

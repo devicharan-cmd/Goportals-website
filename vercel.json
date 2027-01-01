@@ -3,8 +3,6 @@
   "redirects": [
     { "source": "/our-customers", "destination": "/case-studies/", "permanent": true },
     { "source": "/our-customers/", "destination": "/case-studies/", "permanent": true },
-    { "source": "/projects", "destination": "/case-studies/", "permanent": true },
-    { "source": "/projects/", "destination": "/case-studies/", "permanent": true },
     { "source": "/training", "destination": "/services/training/", "permanent": true },
     { "source": "/training/", "destination": "/services/training/", "permanent": true },
     { "source": "/listing", "destination": "/services/listing/", "permanent": true },
