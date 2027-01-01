@@ -18,8 +18,6 @@
     { "source": "/custom-on-demand", "destination": "/services/custom-on-demand/", "permanent": true },
     { "source": "/custom-on-demand/", "destination": "/services/custom-on-demand/", "permanent": true },
     { "source": "/sale", "destination": "/case-studies/", "permanent": true },
-    { "source": "/sale/", "destination": "/case-studies/", "permanent": true },
-    { "source": "/about-leaders", "destination": "/about/", "permanent": true },
-    { "source": "/about-leaders/", "destination": "/about/", "permanent": true }
+    { "source": "/sale/", "destination": "/case-studies/", "permanent": true }
   ]
 }

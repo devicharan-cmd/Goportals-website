@@ -96,9 +96,7 @@ for (const path of ['/hello-world/', '/projects/', '/about-leaders/']) {
   assert.ok(!sitemap.includes(`https://goportals.co${path}</loc>`), `Legacy URL must not be in sitemap: ${path}`);
 }
 assert.ok(!vercelConfig.redirects.some((redirect) => ['/projects', '/projects/'].includes(redirect.source)), 'The retired projects URL must not redirect');
-for (const [source, destination] of [['/about-leaders/', '/about/']]) {
-  assert.equal(vercelConfig.redirects.find((redirect) => redirect.source === source)?.destination, destination, `Missing legacy redirect: ${source}`);
-}
+assert.ok(!vercelConfig.redirects.some((redirect) => ['/about-leaders', '/about-leaders/'].includes(redirect.source)), 'The retired about leaders URL must not redirect');
 const notFound = await readFile(new URL('404.html', output), 'utf8');
 assert.match(notFound, /name="robots" content="noindex, follow"/, 'The 404 page must not be indexed');
 console.log(`Verified ${routes.length} content routes, ${redirectRoutes.length} redirects, ${localFiles.size} local resources, ${manifest.assets.length} source assets, metadata, links and structured data.`);
