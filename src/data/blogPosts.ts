@@ -4,6 +4,8 @@ import { blinkitArticle } from './blinkitArticle.ts';
 import blinkitMeta from './blinkit-meta.json' with { type: 'json' };
 import { feeWarsArticle } from './feeWarsArticle.ts';
 import feeWarsMeta from './feeWars-meta.json' with { type: 'json' };
+import { quickCompareArticle } from './quickCompareArticle.ts';
+import quickCompareMeta from './quick-compare-meta.json' with { type: 'json' };
 
 export interface BlogTable {
   headings: string[];
@@ -191,6 +193,26 @@ export const blogPosts: BlogPost[] = [{
   toc: feeWarsMeta.toc,
   sections: [],
   faqs: feeWarsMeta.faqs,
+  sources: [],
+  related: [],
+}, {
+  slug: 'blinkit-vs-instamart-vs-flipkart-minutes',
+  title: 'Blinkit vs Swiggy Instamart vs Flipkart Minutes: Which is best for your category and city?',
+  seoTitle: 'Blinkit vs Instamart vs Flipkart Minutes: Best for Sellers?',
+  intro: 'Blinkit, Swiggy Instamart or Flipkart Minutes? Compare stores, cities, stock rules and category fit, then use our flowchart to pick your first platform.',
+  description: 'Blinkit, Swiggy Instamart or Flipkart Minutes? Compare stores, cities, stock rules and category fit, then use our flowchart to pick your first platform.',
+  category: 'Quick commerce',
+  platform: 'Blinkit, Instamart & Flipkart Minutes',
+  date: '2026-12-31',
+  minutes: 17,
+  image: '/sites/goportals/blog-quick-compare-cover-1440.webp',
+  imageSmall: '/sites/goportals/blog-quick-compare-cover-480.webp',
+  imageMedium: '/sites/goportals/blog-quick-compare-cover-960.webp',
+  imageAlt: 'Three doors sized by store count for Blinkit, Instamart and Flipkart Minutes',
+  articleHtml: quickCompareArticle,
+  toc: quickCompareMeta.toc,
+  sections: [],
+  faqs: quickCompareMeta.faqs,
   sources: [],
   related: [],
 }];

@@ -1,0 +1,90 @@
+{
+  "toc": [
+    {
+      "id": "short-answer",
+      "title": "Which one should you open first?"
+    },
+    {
+      "id": "comparison",
+      "title": "How do the three compare for a seller?"
+    },
+    {
+      "id": "stock",
+      "title": "Who buys your stock, and why does it matter?"
+    },
+    {
+      "id": "category",
+      "title": "Which platform suits your category?"
+    },
+    {
+      "id": "city",
+      "title": "Which platform suits your city?"
+    },
+    {
+      "id": "flowchart",
+      "title": "Three questions that settle it"
+    },
+    {
+      "id": "papers",
+      "title": "What about fees, papers and timelines?"
+    },
+    {
+      "id": "mindmap",
+      "title": "Everything to weigh, on one page"
+    },
+    {
+      "id": "mistakes",
+      "title": "Seven mistakes that cost sellers money"
+    },
+    {
+      "id": "goportals",
+      "title": "How GoPortals can help"
+    },
+    {
+      "id": "faq",
+      "title": "Common seller questions"
+    },
+    {
+      "id": "sources",
+      "title": "Sources"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Which is best for a new brand: Blinkit, Instamart or Flipkart Minutes?",
+      "answer": "Blinkit suits most everyday products in metros, because it has the most stores. If you sell protein, health or organic food, look at Instamart first. If your buyers are in smaller cities, check Flipkart Minutes first."
+    },
+    {
+      "question": "Can I sell on Blinkit, Instamart and Flipkart Minutes together?",
+      "answer": "You can apply to all three. But launch on one, keep it in stock for 30 days, then add the next. A new brand rarely has enough stock to keep three networks filled."
+    },
+    {
+      "question": "How many dark stores does each platform have?",
+      "answer": "Blinkit had 2,751 and Swiggy Instamart had 1,240 on 30 September 2026. Flipkart Minutes reported nearly 1,200 on 11 September 2026. These counts change every quarter."
+    },
+    {
+      "question": "How many cities do they cover?",
+      "answer": "Swiggy reported 133 cities for Instamart at the end of September 2026. Flipkart reported 150+ cities for Minutes the same month. Swiggy’s partner page says 130+, which fits. Its help page still said 30 on 30 December 2026, so treat that one as old. Eternal’s latest letter does not give a city count for Blinkit."
+    },
+    {
+      "question": "Is Flipkart Minutes good for smaller cities?",
+      "answer": "It is the first one to check. Flipkart says its customer base in Tier 2 and smaller cities grew nearly 25 times in a year. Confirm that your buyers’ pincodes are served before you plan stock."
+    },
+    {
+      "question": "Is there a fee to start selling on Blinkit?",
+      "answer": "There is no registration fee. A Product ID activation fee applies when you activate a product for sale, and Blinkit credits that amount to your ads wallet for sponsored ads. Check the current amount in your Seller Hub login."
+    },
+    {
+      "question": "What commission do Blinkit, Instamart and Flipkart Minutes charge?",
+      "answer": "We could not confirm one public rate for any of them. Blinkit says its commission changes with category and pricing, and you see exact charges after you log in to the Seller Hub. Swiggy says its commission is agreed in advance with merchants. Ask each platform for your category rate, ad spend, storage and return charges in writing."
+    },
+    {
+      "question": "Do I need GST to sell on quick-commerce apps?",
+      "answer": "Plan on having one. Flipkart’s seller app asks for a regular GST number for everything except books. Ask Blinkit and Instamart about their rule for your category and state."
+    },
+    {
+      "question": "How long does it take to go live?",
+      "answer": "We found no fixed number of days promised in public by any of the three. Swiggy says Instamart onboarding time depends on the product, the brand and how well you meet its rules. Your own slowest item, such as barcodes, brand papers or fresh stock, often decides the date."
+    }
+  ]
+}

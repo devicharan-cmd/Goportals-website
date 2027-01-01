@@ -7,6 +7,7 @@ import ContactForm from '../../components/sites/goportals/ContactForm.astro';
 import '../../styles/blog.css';
 import '../../styles/blinkit-article.css';
 import '../../styles/fee-wars.css';
+import '../../styles/quick-compare.css';
 
 export function getStaticPaths() {
   return blogPosts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
@@ -38,7 +39,7 @@ const shareUrl = `https://wa.me/?text=${encodeURIComponent(post.title + ' https:
                 </a>
               </div>
             </header>
-            {post.articleHtml && <div class:list={['imported-article', { 'imported-blinkit': post.slug === 'blinkit-seller-onboarding-process', 'fee-wars': post.slug === 'marketplace-fee-wars-2027-seller-margins' }]} set:html={post.articleHtml} />}
+            {post.articleHtml && <div class:list={['imported-article', { 'imported-blinkit': post.slug === 'blinkit-seller-onboarding-process', 'fee-wars': post.slug === 'marketplace-fee-wars-2027-seller-margins', 'imported-quick-compare': post.slug === 'blinkit-vs-instamart-vs-flipkart-minutes' }]} set:html={post.articleHtml} />}
             {post.slug === 'amazon-india-deal-fees-2027' && <section><h2>Related article</h2><a href="/blog/marketplace-fee-wars-2027-seller-margins/">Marketplace Fee Wars 2027: Amazon &amp; Flipkart Seller Margins</a></section>}
             {!post.articleHtml && <>
             {post.sections.map((section, index) => <section id={sectionId(index)}>
@@ -104,6 +105,7 @@ const shareUrl = `https://wa.me/?text=${encodeURIComponent(post.title + ' https:
 </BaseLayout>
 <script>
   import '../../scripts/blinkitArticle';
+  import '../../scripts/quickCompare';
   const form = document.querySelector<HTMLFormElement>('#rule14b-contact');
   form?.addEventListener('submit', (event) => {
     event.preventDefault();
