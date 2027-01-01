@@ -17,7 +17,7 @@ const { post } = Astro.props;
 const sectionId = (index: number) => `section-${index + 1}`;
 const shareUrl = `https://wa.me/?text=${encodeURIComponent(post.title + ' https://goportals.co/blog/' + post.slug + '/')}`;
 ---
-<BaseLayout title={post.seoTitle ?? post.title} description={post.description} canonicalPath={`/blog/${post.slug}/`} ogImage={post.image} ogImageAlt={post.imageAlt} ogType="article" article={{ headline: post.title, datePublished: post.date, description: post.description }} faqs={post.faqs}>
+<BaseLayout title={post.seoTitle ?? post.title} description={post.description} canonicalPath={`/blog/${post.slug}/`} ogImage={post.image} ogImageAlt={post.imageAlt} imageSize={post.slug === 'amazon-india-deal-fees-2027' ? { width: 1440, height: 900 } : undefined} ogType="article" article={{ headline: post.title, datePublished: post.date, description: post.description }} faqs={post.faqs}>
   <div class="blog-reference blog-detail">
     <div class="blog-shell">
       <a class="blog-back" href="/blog/">← <span>Back to Insights &amp; Articles</span></a>

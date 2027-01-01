@@ -115,8 +115,10 @@ const structuredData = {
     <meta property="og:image" content={pageImage} />
     <meta property="og:image:alt" content={ogImageAlt} />
     <meta property="og:image:type" content={ogImage.endsWith('.webp') ? 'image/webp' : 'image/jpeg'} />
-    {!ogImage.endsWith('.webp') && <meta property="og:image:width" content="1400" />}
-    {!ogImage.endsWith('.webp') && <meta property="og:image:height" content="933" />}
+    {pageImageSize && <meta property="og:image:width" content={String(pageImageSize.width)} />}
+    {pageImageSize && <meta property="og:image:height" content={String(pageImageSize.height)} />}
+    {!pageImageSize && !ogImage.endsWith('.webp') && <meta property="og:image:width" content="1400" />}
+    {!pageImageSize && !ogImage.endsWith('.webp') && <meta property="og:image:height" content="933" />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
