@@ -92,10 +92,11 @@ for (const redirect of vercelConfig.redirects) {
   assert.ok(sitemapRoutes.includes(redirect.destination), `Redirect target must be a canonical content route: ${redirect.destination}`);
   assert.ok((await stat(new URL(`${redirect.destination.slice(1)}index.html`, output))).size > 0);
 }
-for (const path of ['/hello-world/', '/projects/', '/about-leaders/']) {
+for (const path of ['/hello-world/', '/projects/', '/about-leaders/', '/our-customers/']) {
   assert.ok(!sitemap.includes(`https://goportals.co${path}</loc>`), `Legacy URL must not be in sitemap: ${path}`);
 }
 assert.ok(!vercelConfig.redirects.some((redirect) => ['/projects', '/projects/'].includes(redirect.source)), 'The retired projects URL must not redirect');
+assert.ok(!vercelConfig.redirects.some((redirect) => ['/our-customers', '/our-customers/'].includes(redirect.source)), 'The retired customers URL must not redirect');
 assert.ok(!vercelConfig.redirects.some((redirect) => ['/about-leaders', '/about-leaders/'].includes(redirect.source)), 'The retired about leaders URL must not redirect');
 const notFound = await readFile(new URL('404.html', output), 'utf8');
 assert.match(notFound, /name="robots" content="noindex, follow"/, 'The 404 page must not be indexed');
