@@ -4,12 +4,15 @@ import { blogPosts, formatBlogDate, type BlogPost } from '../../data/blogPosts';
 import { siteContact } from '../../data/website';
 import { insightGuides } from '../../data/insightGuides';
 import ContactForm from '../../components/sites/goportals/ContactForm.astro';
-import EditorialResources from '../../components/sites/goportals/EditorialResources.astro';
-import { relatedEditorialResources } from '../../data/relatedResources';
+import BlogTableOfContents from '../../components/sites/goportals/BlogTableOfContents.astro';
+import BlogRelatedPosts from '../../components/sites/goportals/BlogRelatedPosts.astro';
+import BlogContactBanner from '../../components/sites/goportals/BlogContactBanner.astro';
+import { relatedBlogPosts } from '../../data/relatedResources';
 import '../../styles/blog.css';
 import '../../styles/blinkit-article.css';
 import '../../styles/fee-wars.css';
 import '../../styles/quick-compare.css';
+import '../../styles/myntra-returns.css';
 
 export function getStaticPaths() {
   return blogPosts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
@@ -42,7 +45,13 @@ const articleHtml = post.articleHtml?.replace(/href="https?:\/\/(?:www\.)?goport
                 </a>
               </div>
             </header>
-            {articleHtml && <div class:list={['imported-article', { 'imported-blinkit': post.slug === 'blinkit-seller-onboarding-process', 'fee-wars': post.slug === 'marketplace-fee-wars-2027-seller-margins', 'imported-quick-compare': post.slug === 'blinkit-vs-instamart-vs-flipkart-minutes' }]} set:html={articleHtml} />}
+            <BlogTableOfContents post={post} mobile />
+            {articleHtml && <div class:list={['imported-article', { 'imported-blinkit': post.slug === 'blinkit-seller-onboarding-process', 'fee-wars': post.slug === 'marketplace-fee-wars-2027-seller-margins', 'imported-quick-compare': post.slug === 'blinkit-vs-instamart-vs-flipkart-minutes', 'myntra-returns': post.slug === 'myntra-listing-return-reduction-rto' }]} set:html={articleHtml} />}
+            {post.slug === 'myntra-listing-return-reduction-rto' && <section class="myntra-returns-contact">
+              <h2>Review your Myntra return reasons</h2>
+              <p>Share the styles, sizes and return reasons you want to investigate with the GoPortals team.</p>
+              <a href="/contact/">Get a free audit →</a>
+            </section>}
             {post.slug === 'amazon-india-deal-fees-2027' && <section><h2>Related article</h2><a href="/blog/marketplace-fee-wars-2027-seller-margins/">Marketplace Fee Wars 2027: Amazon &amp; Flipkart Seller Margins</a></section>}
             {!post.articleHtml && <>
             {post.sections.map((section, index) => <section id={sectionId(index)}>
@@ -56,26 +65,9 @@ const articleHtml = post.articleHtml?.replace(/href="https?:\/\/(?:www\.)?goport
             <section><h2>Talk to GoPortals</h2><p>Discuss your marketplace account, listings and advertising priorities with our team.</p><a href="/contact/">Contact our team →</a></section>
             </>}
           </div>
-          <div class="reference-article-nav">
-            <EditorialResources resources={relatedEditorialResources(post.slug)} />
-            <a class="reference-all-articles" href="/blog/">All articles <span class="pagination-arrow" aria-hidden="true">→</span></a>
-          </div>
         </article>
         <aside class="reference-sidebar">
-          <details class="reference-toc" open>
-            <summary>
-              <svg class="reference-toc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M3 6h2M3 12h2M3 18h2" /></svg>
-              Table of Contents <span>{post.toc?.length ?? post.sections.length + 2} sections</span>
-              <svg class="reference-toc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
-            </summary>
-            <nav aria-label="Table of contents">
-              {post.toc ? post.toc.map(item => <a href={`#${item.id}`}>{item.title}</a>) : <>
-                <a href="#article-introduction">{post.title}</a>
-                {post.sections.map((section, index) => <a href={`#${sectionId(index)}`}>{section.title}</a>)}
-                <a href="#faqs">Frequently asked questions</a>
-              </>}
-            </nav>
-          </details>
+          <BlogTableOfContents post={post} />
           {post.slug === 'amazon-simplified-gst-registration-rule-14b' ? <div class="reference-side-card">
             <h2>Planning a new state?</h2>
             <p>Leave your number and our team will call you back.</p>
@@ -103,8 +95,10 @@ const articleHtml = post.articleHtml?.replace(/href="https?:\/\/(?:www\.)?goport
           </>}
         </aside>
       </div>
+      <BlogRelatedPosts posts={relatedBlogPosts(post.slug)} />
     </div>
   </div>
+  <BlogContactBanner />
 </BaseLayout>
 <script>
   import '../../scripts/blinkitArticle';

@@ -3,6 +3,7 @@ import { insightGuides } from './insightGuides';
 
 // Editorial links connect resources to the services that address the same task.
 const resourceTopics: Record<string, string[]> = {
+  'myntra-listing-return-reduction-rto': ['myntra', 'listing', 'account-management'],
   'amazon-india-deal-fees-2027': ['amazon', 'ads-scaling', 'account-management'],
   'amazon-simplified-gst-registration-rule-14b': ['amazon', 'onboarding'],
   'blinkit-seller-onboarding-process': ['blinkit', 'quick-commerce', 'onboarding'],
@@ -44,4 +45,17 @@ export function relatedEditorialResources(slug: string) {
     .sort((a, b) => b.overlap - a.overlap)
     .slice(0, 3)
     .map((item) => item.resource);
+}
+
+export function relatedBlogPosts(slug: string) {
+  const topics = resourceTopics[slug] ?? [];
+  return blogPosts
+    .filter((post) => post.slug !== slug)
+    .map((post) => ({
+      post,
+      overlap: (resourceTopics[post.slug] ?? []).filter((topic) => topics.includes(topic)).length,
+    }))
+    .sort((a, b) => b.overlap - a.overlap || b.post.date.localeCompare(a.post.date))
+    .slice(0, 3)
+    .map(({ post }) => post);
 }

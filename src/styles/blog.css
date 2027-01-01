@@ -51,8 +51,8 @@
 .reference-article-header > p { margin: 0; max-width: 896px; color: #526873; font-size: 20px; line-height: 1.625; }
 .reference-byline { justify-content: space-between; border-top: 1px solid #d8e2d9; margin-top: 24px; padding-top: 24px; }
 .reference-author { flex-wrap: nowrap; }
-.reference-author b { width: 40px; height: 40px; background: #176781; color: white; font-size: 14px; }
-.reference-author b svg { width: 20px; height: 20px; }
+.reference-author b { width: 32px; height: 32px; flex: 0 0 32px; background: #e8f1d5; color: #176781; border: 1px solid #c7d1d4; }
+.reference-author b svg { width: 16px; height: 16px; }
 .reference-author strong, .reference-author small { display: block; }
 .reference-author strong { font-size: 14px; }
 .reference-author small { font-size: 12px; color: #526873; margin-top: 3px; }
@@ -106,7 +106,18 @@
 .blog-table-wrap th, .blog-table-wrap td { padding: 10px 12px; text-align: left; }
 .blog-table-wrap th { background: #103849; color: white; }
 .blog-table-wrap tr:nth-child(even) { background: #eaf0e9; }
-.reference-sidebar { position: static; align-self: start; gap: 16px; }
+.reference-sidebar {
+  position: sticky;
+  top: 16px;
+  align-self: start;
+  gap: 16px;
+  max-height: calc(100dvh - var(--header-height) - 32px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #b5c8b3 transparent;
+}
+.reference-sidebar .reference-toc { display: block; }
+.blog-mobile-toc { display: none; }
 .reference-side-card { border-radius: 20px; padding: 20px; }
 .reference-side-card h2 { font-size: 20px; margin: 10px 0 6px; }
 .reference-side-card p { font-size: 14px; color: #526873; }
@@ -147,9 +158,52 @@
 .reference-article-nav .reference-all-articles { display: inline-flex; align-items: center; gap: 8px; justify-self: start; width: fit-content; border: 2px solid #103849; border-radius: 16px; background: white; padding: 10px 16px; color: #103849; font-size: 16px; font-weight: 700; text-decoration: none; }
 .reference-article-nav .reference-all-articles:hover, .reference-article-nav .reference-all-articles:focus-visible { background: #eaf3dc; outline-color: #176781; }
 .reference-article-nav .pagination-arrow { font-family: inherit; font-size: 1.2em; font-weight: 800; line-height: 1; color: inherit; vertical-align: -.04em; }
+
+.blog-related-posts { margin-top: clamp(32px, 5vw, 72px); }
+.blog-related-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.blog-related-heading h2 { margin: 0; color: #103849; font-family: var(--font-display); font-size: clamp(24px, 2.5vw, 36px); }
+.blog-related-heading a { color: #176781; font-size: 15px; font-weight: 700; text-underline-offset: 3px; }
+.blog-related-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.blog-related-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #d0dcd3;
+  border-radius: 20px;
+  background: #fff;
+  color: #103849;
+  text-decoration: none;
+  box-shadow: 0 2px 8px #1038490d;
+}
+.blog-related-card:hover, .blog-related-card:focus-visible { border-color: #176781; box-shadow: 0 6px 18px #10384920; }
+.blog-related-card img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.blog-related-card > div { display: flex; flex-direction: column; align-items: flex-start; flex: 1; padding: 20px; }
+.blog-related-meta { color: #526873; font-size: 13px; }
+.blog-related-card h3 { margin: 8px 0; font-family: var(--font-display); font-size: 21px; line-height: 1.25; }
+.blog-related-card p { margin: 0 0 16px; color: #526873; font-size: 15px; line-height: 1.55; }
+.blog-related-read { margin-top: auto; color: #176781; font-size: 15px; font-weight: 700; }
+.blog-contact-banner { position: relative; isolation: isolate; overflow: hidden; background: #103849; color: white; }
+.blog-banner-waves { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+.blog-banner-content {
+  max-width: var(--content-width);
+  min-height: 240px;
+  margin: 0 auto;
+  padding: clamp(32px, 5vw, 72px) var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.blog-banner-content p { margin: 0 0 10px; color: #cbe69a; font-size: 13px; font-weight: 700; letter-spacing: .1em; }
+.blog-banner-content h2 { max-width: 650px; margin: 0; color: white; font-family: var(--font-display); font-size: clamp(28px, 3.5vw, 50px); line-height: 1.12; }
+.blog-banner-content a { flex: none; border-radius: 12px; background: #96c32c; color: #103849; padding: 14px 22px; font-weight: 800; text-decoration: none; }
+.blog-banner-content a:hover, .blog-banner-content a:focus-visible { background: #b4db51; }
+@media (max-width: 767px) {
+  .blog-related-grid { grid-template-columns: minmax(0, 1fr); }
+  .blog-banner-content { min-height: 0; align-items: flex-start; flex-direction: column; }
+}
 @media (max-width: 1279px) { .blog-reference-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 1023px) {
-  .reference-toc { display: none; }
   .blog-reference-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .reference-article-grid { grid-template-columns: minmax(0, 1fr) 260px; gap: 20px; }
 }
@@ -158,8 +212,6 @@
   .blog-detail { padding-top: 16px; }
   .reference-byline { flex-wrap: nowrap; gap: 8px; margin-top: 16px; padding-top: 12px; }
   .reference-author { min-width: 0; gap: 8px; }
-  .reference-author b { width: 36px; height: 36px; flex: 0 0 36px; background: #e8f1d5; color: #176781; }
-  .reference-author b svg { width: 20px; height: 20px; }
   .reference-author strong { font-size: 12px; }
   .reference-author small { font-size: 11px; }
   .reference-share { flex: none; justify-content: center; width: 36px; height: 36px; padding: 0; }
@@ -174,7 +226,9 @@
   .blog-list-head, .blog-tools { align-items: stretch; flex-direction: column; }
   .blog-tools input, .blog-tools select { width: 100%; }
   .reference-article-grid { grid-template-columns: minmax(0, 1fr); }
-  .reference-sidebar { position: static; }
+  .reference-sidebar { position: static; max-height: none; overflow: visible; }
+  .reference-sidebar .reference-toc { display: none; }
+  .reference-toc.blog-mobile-toc { display: block; margin: 20px 0; }
   .blog-back { margin-bottom: 16px; padding: 5px 9px; gap: 5px; font-size: 10px; line-height: 13px; }
 }
 @media (min-width: 640px) and (max-width: 767px) {

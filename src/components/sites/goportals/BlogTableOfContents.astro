@@ -1,0 +1,21 @@
+---
+import type { BlogPost } from '../../../data/blogPosts';
+
+interface Props { post: BlogPost; mobile?: boolean }
+const { post, mobile = false } = Astro.props;
+const items = post.toc ?? [
+  { id: 'article-introduction', title: post.title },
+  ...post.sections.map((section, index) => ({ id: `section-${index + 1}`, title: section.title })),
+  { id: 'faqs', title: 'Frequently asked questions' },
+];
+---
+<details class:list={['reference-toc', { 'blog-mobile-toc': mobile }]} open={!mobile}>
+  <summary>
+    <svg class="reference-toc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M3 6h2M3 12h2M3 18h2" /></svg>
+    Table of Contents <span>{items.length} sections</span>
+    <svg class="reference-toc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+  </summary>
+  <nav aria-label="Table of contents">
+    {items.map((item) => <a href={`#${item.id}`}>{item.title}</a>)}
+  </nav>
+</details>

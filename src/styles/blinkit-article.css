@@ -61,6 +61,21 @@
   font-weight: 700;
 }
 .imported-blinkit .btn--primary { background: #103849; color: white; }
+.reference-prose .imported-blinkit a.btn--whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #20b85a;
+  border-color: #159447;
+  color: #fff;
+  text-decoration: none;
+}
+.reference-prose .imported-blinkit a.btn--whatsapp svg { width: 20px; height: 20px; flex: none; }
+.reference-prose .imported-blinkit a.btn--whatsapp:hover,
+.reference-prose .imported-blinkit a.btn--whatsapp:focus-visible {
+  background: #128c46;
+  color: #fff;
+}
 .reference-prose .imported-blinkit a.btn--primary,
 .reference-prose .imported-blinkit a.btn--primary:hover,
 .reference-prose .imported-blinkit a.btn--primary:focus-visible {

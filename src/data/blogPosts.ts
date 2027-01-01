@@ -6,6 +6,7 @@ import { feeWarsArticle } from './feeWarsArticle.ts';
 import feeWarsMeta from './feeWars-meta.json' with { type: 'json' };
 import { quickCompareArticle } from './quickCompareArticle.ts';
 import quickCompareMeta from './quick-compare-meta.json' with { type: 'json' };
+import { myntraReturnsArticle, myntraReturnsToc, myntraReturnsFaqs } from './myntraReturnsArticle.ts';
 
 export interface BlogTable {
   headings: string[];
@@ -48,6 +49,26 @@ export function formatBlogDate(date: string): string {
 
 // Add new posts here. The index and static article routes use the same collection.
 export const blogPosts: BlogPost[] = [{
+  slug: 'myntra-listing-return-reduction-rto',
+  title: 'Myntra Listing and Return Reduction: Fashion RTO Playbook',
+  seoTitle: 'Myntra Listing & Return Reduction: Fashion RTO Guide',
+  intro: 'Practical steps for fashion sellers to improve size charts, investigate returns and reduce undelivered orders.',
+  description: 'Reduce Myntra fashion returns and RTO with better listings, size charts, return reason analysis, a cost example and a 30 day action plan.',
+  category: 'Fashion selling',
+  platform: 'Myntra',
+  date: '2027-01-01',
+  minutes: 10,
+  image: '/sites/goportals/myntra-returns-cover-1440.webp',
+  imageSmall: '/sites/goportals/myntra-returns-cover-480.webp',
+  imageMedium: '/sites/goportals/myntra-returns-cover-960.webp',
+  imageAlt: 'GoPortals Myntra fashion returns playbook showing a kurta listing, size chart and return reasons',
+  articleHtml: myntraReturnsArticle,
+  toc: myntraReturnsToc,
+  sections: [],
+  faqs: myntraReturnsFaqs,
+  sources: [],
+  related: [],
+}, {
   slug: 'amazon-india-deal-fees-2027',
   title: 'Amazon.in Deal Fees from January 2027: What Sellers Should Know',
   description: 'Understand the ₹25 daily upfront fee, 0.25% variable fee and ₹500 cap, with worked examples and practical ways to budget for Amazon India deals.',
@@ -165,10 +186,10 @@ export const blogPosts: BlogPost[] = [{
   platform: 'Blinkit',
   date: '2026-12-28',
   minutes: 12,
-  image: '/sites/goportals/blog-blinkit-cover-1440.webp',
-  imageSmall: '/sites/goportals/blog-blinkit-cover-480.webp',
-  imageMedium: '/sites/goportals/blog-blinkit-cover-960.webp',
-  imageAlt: 'Blinkit seller onboarding guide by GoPortals, with store shelves and a GoPortals carton',
+  image: '/sites/goportals/blog-blinkit-onboarding-cover-1440.webp',
+  imageSmall: '/sites/goportals/blog-blinkit-onboarding-cover-480.webp',
+  imageMedium: '/sites/goportals/blog-blinkit-onboarding-cover-960.webp',
+  imageAlt: 'Blinkit seller onboarding guide by GoPortals, showing documents, product labels and submission for review',
   articleHtml: blinkitArticle,
   toc: blinkitMeta.toc,
   sections: [],

@@ -1,0 +1,78 @@
+.myntra-returns {
+  overflow-wrap: break-word;
+}
+
+.myntra-returns > section {
+  margin-block: 32px;
+}
+
+.myntra-returns p, .myntra-returns h3 {
+  max-width: 70ch;
+}
+
+.myntra-returns h3 {
+  margin-top: 26px;
+}
+
+.myntra-returns .gx {
+  margin: 22px 0;
+}
+
+.myntra-returns .gx img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+
+.myntra-returns .fw-note {
+  padding: 16px 20px;
+  background: #eef4e8;
+  border: 1px solid #cbd9bd;
+  border-left: 4px solid #96c32c;
+  border-radius: 12px;
+}
+
+.myntra-returns .fw-note p {
+  margin: 6px 0 0;
+}
+
+.myntra-returns .blog-table-wrap table {
+  white-space: normal;
+  min-width: 440px;
+}
+
+.myntra-returns .gf {
+  border-bottom: 1px solid #d0dcd3;
+  padding: 12px 0;
+}
+
+.myntra-returns .gf summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: #103849;
+}
+
+.myntra-returns .gf p {
+  margin: 10px 0 0;
+}
+
+.myntra-returns-contact {
+  background: #eef4e8;
+  border: 1px solid #cbd9bd;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.myntra-returns-contact h2 {
+  margin-top: 0;
+}
+
+.myntra-returns-contact a {
+  display: inline-block;
+  background: #103849;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 10px;
+  text-decoration: none;
+}
