@@ -2,11 +2,11 @@ import sharp from 'sharp';
 import { readFile, writeFile } from 'node:fs/promises';
 
 const root = 'public/sites/goportals';
-const embedded = async (file) => `data:image/png;base64,${(await sharp(await readFile(`${root}/${file}`)).png().toBuffer()).toString('base64')}`;
+const embedded = async (file) => `data:image/png;base64,${(await sharp(await readFile(file)).png().toBuffer()).toString('base64')}`;
 const [logo, skin, dal] = await Promise.all([
-  embedded('logo-476w.webp'),
-  embedded('ai-aplus/chilli-skin.webp'),
-  embedded('ai-aplus/chilli-dal.webp'),
+  embedded(`${root}/logo-476w.webp`),
+  embedded('src/assets/ai-aplus/chilli-skin.webp'),
+  embedded('src/assets/ai-aplus/chilli-dal.webp'),
 ]);
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="900" viewBox="0 0 1440 900">
 <defs>

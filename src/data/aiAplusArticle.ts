@@ -19,7 +19,7 @@ export const aiAplusFaqs = [
   { question: 'What image size should I use?', answer: 'Choose the module first and follow the dimensions and file rules displayed in your account. Keep high resolution originals so you can export each required size. Preview each export on a phone to check readability.' },
 ];
 
-const photo = (file: string, alt: string, caption: string) =>
+const figure = (file: string, alt: string, caption: string) =>
   `<figure class="aplus-figure"><img src="/sites/goportals/ai-aplus/${file}.webp" alt="${alt}" loading="lazy" decoding="async"><figcaption>${caption}</figcaption></figure>`;
 
 const diagram = (title: string, steps: [string, string][]) =>
@@ -58,7 +58,7 @@ ${diagram('From product information to a useful listing', [
 <h3>Give each image a job</h3>
 <p>A close view can show the size and shape of the pods. A serving photo can explain how to use them. When the image and the words answer the same question, shoppers can scan the page and find the detail they need.</p>
 <p>For each photo, write down the question it answers. A photo of a serving bowl can show a use for the product, while the pack photo tells the buyer what will arrive. If the serving bowl contains extra ingredients, explain that they are serving suggestions.</p>
-${photo('chilli-dal', 'Dal served with two dried red chillies', 'A serving photo illustrates one possible use for whole dried chillies.')}
+${figure('figure-serving', 'Serving example showing how a photo of dal can explain the use of whole dried chillies', 'Use a serving example to answer how the product is used.')}
 </section>
 <section id="platforms" class="aplus-tint"><h2>Amazon A+ vs Flipkart RPD</h2>
 <p>Amazon offers A+ Content to eligible brands through Brand Registry. Flipkart lists Rich Product Description among its Premium Catalogue Services. Check your account or ask Seller Support about availability, pricing and the current submission process.</p>
@@ -81,10 +81,7 @@ ${photo('chilli-dal', 'Dal served with two dried red chillies', 'A serving photo
 </section>
 <section id="images" class="aplus-tint"><h2>Plan images and check sizes</h2>
 <p>Choose the module in your seller account before exporting an image. Record the required width, height, file format and size limit shown on the upload screen. Keep a large original and crop a separate copy for each slot.</p>
-<div class="aplus-photo-pair">
-${photo('chilli-skin', 'Close view of dried chilli skin and stem', 'Detail view — shows the skin and stem.')}
-${photo('chilli-bowl', 'Whole dried red chillies in a glass bowl', 'Product view — shows the whole pods.')}
-</div>
+${figure('figure-images', 'Product view and close detail of dried chilli skin and stem', 'Pair a product overview with a detail view of the texture.')}
 <h3>Check the mobile crop</h3>
 <p>A wide banner can lose important details on a narrow screen. Keep the product near the centre of the frame and preview the module on a phone. Place essential wording in the module text field when available, so it can wrap naturally.</p>
 <p>Try looking at the preview without zooming in. Can you read the headline and see the full pack? If a label sits near the edge, make another crop with more space around it. Keep both versions until the preview looks right.</p>
@@ -110,7 +107,7 @@ ${diagram('Image preparation checklist', [
 </section>
 <section id="example" class="aplus-tint"><h2>A worked product example</h2>
 <p>Imagine a listing for a 100 g pack of whole dried red chillies. The fact sheet confirms the pack weight and product form. It does not confirm a heat rating or drying method, so those claims stay out of the draft.</p>
-${photo('chilli-hero', 'Dried red chillies laid out with their stems', 'An overview shows the product form and provides a reference for the detail images.')}
+${figure('figure-overview', 'Listing example with an overview of whole dried red chillies', 'An overview shows the product form and provides a reference for the detail images.')}
 <h3>Show the product, then its use</h3>
 <p>Start with the pack and its contents. Follow with a close view of the pods and a cooking example. A headline such as “Whole chillies for tadka” is useful when the product is suitable for that use. The supporting sentence can explain how the buyer might prepare them.</p>
 <p>Think about what the shopper learns from each block. The pack photo answers how much they will receive. The close view shows the form of the chilli, and the cooking photo gives context for using it at home.</p>
@@ -120,7 +117,7 @@ ${photo('chilli-hero', 'Dried red chillies laid out with their stems', 'An overv
 <p>For this example, the first block introduces the whole pods. The next shows their size beside a familiar kitchen utensil if the photo accurately reflects the pack. A serving block can then show the tempering step. Finish with storage guidance taken from the label.</p>
 <p>Write a short headline for each block and give the designer a photo reference. If two blocks answer the same question, combine them. Leave space for the product to remain visible when the module is viewed on a smaller screen.</p>
 <p>Review the sequence from top to bottom as a shopper would. If the storage instructions appear before the buyer has seen the product, move them later. Put the details needed to choose the item near the beginning.</p>
-${photo('chilli-powder', 'Ground red chilli in a ceramic jar', 'A separate powder variant can be compared with whole pods when both are in the catalogue.')}
+${figure('figure-variants', 'Product variant graphic showing ground chilli and whole dried pods', 'Compare the form of each variant when both are in the catalogue.')}
 <p>Only compare variants that actually exist in your catalogue. If you sell whole and ground versions, explain the difference in preparation and pack size using verified details.</p>
 </section>
 <section id="publish"><h2>Upload and review your content</h2>

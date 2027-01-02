@@ -107,7 +107,7 @@
 .aplus-article section:first-child h2 { margin-top: 0; }
 .aplus-article p, .aplus-article li { font-size: 16px; line-height: 1.75; }
 .aplus-figure { margin: 20px 0 26px; }
-.aplus-figure img { display: block; max-width: 100%; width: 640px; max-height: 480px; object-fit: contain; object-position: left center; border-radius: 16px; }
+.aplus-figure img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 16px; }
 .aplus-figure figcaption { margin-top: 8px; font-size: 14px; color: #526873; }
 .aplus-prompts { padding-left: 24px; }
 .aplus-prompts li { padding: 10px 0 4px 6px; border-bottom: 1px solid #d0dcd3; }
@@ -128,9 +128,6 @@
 .aplus-diagram li span { display: block; color: #176781; font-size: 13px; font-weight: 800; margin-bottom: 5px; }
 .aplus-diagram li strong { display: block; color: #103849; font-size: 16px; line-height: 1.35; }
 .aplus-diagram li p { margin: 6px 0 0; font-size: 14px; line-height: 1.55; }
-.aplus-photo-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.aplus-photo-pair .aplus-figure { margin: 0 0 18px; }
-.aplus-photo-pair .aplus-figure img { width: 100%; height: auto; max-height: none; }
 .aplus-note { background: #fff2ce; border-left: 4px solid #e5ac16; padding: 16px 20px; border-radius: 0 12px 12px 0; margin: 20px 0; }
 .aplus-note p, .aplus-copy-example p { margin: 4px 0 0; }
 .aplus-copy-example { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 20px 0; }
@@ -147,7 +144,6 @@
 @media (max-width: 640px) {
   .aplus-diagram ol, .aplus-copy-example, .aplus-platforms { grid-template-columns: 1fr; }
   .aplus-diagram li:not(:last-child)::after { content: '↓'; right: 50%; top: auto; bottom: -23px; }
-  .aplus-photo-pair { gap: 10px; }
 }
 .reference-prose a, .reference-side-card a { color: #176781; font-weight: 700; }
 .blog-table-wrap { overflow-x: auto; border: 1px solid #cbd8d0; border-radius: 10px; }
