@@ -7,6 +7,7 @@ import feeWarsMeta from './feeWars-meta.json' with { type: 'json' };
 import { quickCompareArticle } from './quickCompareArticle.ts';
 import quickCompareMeta from './quick-compare-meta.json' with { type: 'json' };
 import { myntraReturnsArticle, myntraReturnsToc, myntraReturnsFaqs } from './myntraReturnsArticle.ts';
+import { aiAplusArticle, aiAplusToc, aiAplusFaqs } from './aiAplusArticle.ts';
 
 export interface BlogTable {
   headings: string[];
@@ -49,6 +50,26 @@ export function formatBlogDate(date: string): string {
 
 // Add new posts here. The index and static article routes use the same collection.
 export const blogPosts: BlogPost[] = [{
+  slug: 'ai-a-plus-content-amazon-flipkart',
+  title: 'AI A+ Content for Amazon and Flipkart: A Seller Guide',
+  seoTitle: 'AI A+ Content for Amazon & Flipkart: Seller Guide',
+  intro: 'Plan product images, write useful A+ content and prepare seven practical AI prompts for Amazon and Flipkart listings.',
+  description: 'Learn how to plan AI assisted A+ content for Amazon India and Flipkart, with image guidance, seven prompts, upload steps and conversion measurement.',
+  category: 'Listing optimisation',
+  platform: 'Amazon & Flipkart',
+  date: '2027-01-02',
+  minutes: 9,
+  image: '/sites/goportals/ai-aplus/cover-1440.webp',
+  imageSmall: '/sites/goportals/ai-aplus/cover-480.webp',
+  imageMedium: '/sites/goportals/ai-aplus/cover-960.webp',
+  imageAlt: 'GoPortals AI A+ content guide for Amazon and Flipkart with dried chilli product and serving photos',
+  articleHtml: aiAplusArticle,
+  toc: aiAplusToc,
+  sections: [],
+  faqs: aiAplusFaqs,
+  sources: [],
+  related: [],
+}, {
   slug: 'myntra-listing-return-reduction-rto',
   title: 'Myntra Listing and Return Reduction: Fashion RTO Playbook',
   seoTitle: 'Myntra Listing & Return Reduction: Fashion RTO Guide',

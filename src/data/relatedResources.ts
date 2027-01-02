@@ -3,6 +3,7 @@ import { insightGuides } from './insightGuides';
 
 // Editorial links connect resources to the services that address the same task.
 const resourceTopics: Record<string, string[]> = {
+  'ai-a-plus-content-amazon-flipkart': ['amazon', 'flipkart', 'listing'],
   'myntra-listing-return-reduction-rto': ['myntra', 'listing', 'account-management'],
   'amazon-india-deal-fees-2027': ['amazon', 'ads-scaling', 'account-management'],
   'amazon-simplified-gst-registration-rule-14b': ['amazon', 'onboarding'],
